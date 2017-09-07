@@ -6,7 +6,7 @@ If you are used to file managers with single column directory views (e.g. midnig
     set ratios 1
     set info size:time
 
-If you also want to have dual panes, you need to use a terminal multiplexer or a windows manager. For `tmux` you may consider using a shell alias to automatically create dual panes: 
+If you also want to have dual panes, you need to utilize a terminal multiplexer or your window manager. For `tmux` you may consider using a shell alias to automatically create dual panes: 
 
     alias mc='tmux split -h lf; lf'
 
