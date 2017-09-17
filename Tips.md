@@ -34,3 +34,62 @@ By default `lf` saves the names of files to be copied or moved on the server fir
     map y $cp -R $fs $(pwd)
     map d $mv $fs $(pwd)
     map p
+
+# Do not overwrite files when copying or moving
+
+Unfortunately POSIX `cp` and `mv` commands do not define an option related to file overwriting. However most implementations support `-n` option to avoid overwriting files with the same name. You can define a custom `put` command to use this option:
+
+    cmd put ${{
+        load=$(lf -remote 'load')
+        mode=$(echo "$load" | sed -n '1p')
+        list=$(echo "$load" | sed '1d')
+        if [ $mode = 'copy' ]; then
+            cp -n -r $list .
+        elif [ $mode = 'move' ]; then
+            mv -n $list .
+        fi
+    }}
+
+GNU implementation also support `--backup` option to rename files with the same name which you can use instead of `-n`. See `man mv` to see which options are supported on your system.
+
+# Asynchronous file copying and moving
+
+You can define an asynchronous put command to do file copying and moving asynchronously:
+
+    cmd put-async &{{
+        load=$(lf -remote 'load')
+        mode=$(echo "$load" | sed -n '1p')
+        list=$(echo "$load" | sed '1d')
+        if [ $mode = 'copy' ]; then
+            cp -r $list .
+        elif [ $mode = 'move' ]; then
+            mv $list .
+        fi
+        lf -remote "send $id renew"
+    }}
+    map P put-async
+
+This is useful when you are working with big files or slow disks.
+
+# Show progress for file copying
+
+You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
+
+    cmd put-async &{{
+        load=$(lf -remote 'load')
+        mode=$(echo "$load" | sed -n '1p')
+        list=$(echo "$load" | sed '1d')
+        if [ $mode = 'copy' ]; then
+            rsync -av --progress $list . \
+            | stdbuf -i0 -o0 -e0 tr '\r' '\n' \
+            | while read line; do
+                lf -remote "send $id echo $line"
+            done
+        elif [ $mode = 'move' ]; then
+            mv $list .
+        fi
+        lf -remote "send $id renew"
+    }}
+    map P put-async
+
+Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
