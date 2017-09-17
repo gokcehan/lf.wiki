@@ -35,7 +35,7 @@ By default `lf` saves the names of files to be copied or moved on the server fir
     map d $mv $fs $(pwd)
     map p
 
-# Do not overwrite files when copying or moving
+# Don't overwrite files when copying or moving
 
 Unfortunately POSIX `cp` and `mv` commands do not define an option related to file overwriting. However most implementations support `-n` option to avoid overwriting files with the same name. You can define a custom `put` command to use this option:
 
@@ -52,7 +52,7 @@ Unfortunately POSIX `cp` and `mv` commands do not define an option related to fi
 
 GNU implementation also support `--backup` option to rename files with the same name which you can use instead of `-n`. See `man mv` to see which options are supported on your system.
 
-# Asynchronous file copying and moving
+# Copy and move files asynchronously
 
 You can define an asynchronous put command to do file copying and moving asynchronously:
 
