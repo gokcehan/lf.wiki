@@ -31,8 +31,8 @@ You can check the terminal width on startup and set number of columns accordingl
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and put them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
 
-    map y $cp -R $fs $(pwd)
-    map d $mv $fs $(pwd)
+    map y $cp -R $fs .
+    map d $mv $fs .
     map p
 
 # Don't overwrite files when copying or moving
