@@ -53,13 +53,13 @@ Unfortunately POSIX `cp` and `mv` commands do not define an option to backup exi
         lf -remote "send sync"
     }}
 
-See `man cp` or `man mv` to see more information.
+See `man cp` or `man mv` for more information.
 
 # Copy and move files asynchronously
 
 You can define an asynchronous put command to do file copying and moving asynchronously:
 
-    cmd put-async &{{
+    cmd put &{{
         load=$(lf -remote 'load')
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
@@ -72,15 +72,14 @@ You can define an asynchronous put command to do file copying and moving asynchr
         lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote "send sync"
     }}
-    map P put-async
 
-This may be useful when you are working with big files or slow disks.
+You can also define this command with a different name (e.g. `cmd put-async &{{ .. }}`) and then bind it to a different key (e.g. `map P put-async`) to only use it for big files.
 
 # Show progress for file copying
 
 You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
 
-    cmd put-async &{{
+    cmd put &{{
         load=$(lf -remote 'load')
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
@@ -97,6 +96,5 @@ You can use an alternative file copying program that provides progress informati
         lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote "send sync"
     }}
-    map P put-async
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
