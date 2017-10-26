@@ -73,7 +73,7 @@ You can define an asynchronous put command to do file copying and moving asynchr
         lf -remote "send sync"
     }}
 
-You can also define this command with a different name (e.g. `cmd put-async &{{ .. }}`) and then bind it to a different key (e.g. `map P put-async`) to only use it for big files.
+You can also define this command with a different name (e.g. `cmd put-async &{{ .. }}`) and then bind it to a different key (e.g. `map P put-async`) to use it selectively.
 
 # Show progress for file copying
 
