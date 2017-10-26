@@ -31,26 +31,29 @@ You can check the terminal width on startup and set number of columns accordingl
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and put them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
 
-    map y $cp -R $fs .
-    map d $mv $fs .
+    map y $cp -R -n $fs .
+    map d $mv -n $fs .
     map p
 
-# Don't overwrite files when copying or moving
+# Make backups when copying or moving
 
-Unfortunately POSIX `cp` and `mv` commands do not define an option related to file overwriting. However most implementations support `-n` option to avoid overwriting files with the same name. You can define a custom `put` command to use this option:
+Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, so the builtin `put` command just skips existing files. However, if you have the GNU implementation, you can define a custom `put` command to use `--backup` option with these commands:
 
     cmd put ${{
         load=$(lf -remote 'load')
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
         if [ $mode = 'copy' ]; then
-            cp -n -r $list .
+            cp -R --backup=numbered $list .
         elif [ $mode = 'move' ]; then
-            mv -n $list .
+            mv --backup=numbered $list .
         fi
+        lf -remote "send $id renew"
+        lf -remote "$(printf 'save\nmove\n\n')"
+        lf -remote "send sync"
     }}
 
-GNU implementation also support `--backup` option to rename files with the same name which you can use instead of `-n`. See `man mv` to see which options are supported on your system.
+See `man cp` or `man mv` to see more information.
 
 # Copy and move files asynchronously
 
@@ -61,15 +64,17 @@ You can define an asynchronous put command to do file copying and moving asynchr
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
         if [ $mode = 'copy' ]; then
-            cp -r $list .
+            cp -R -n $list .
         elif [ $mode = 'move' ]; then
-            mv $list .
+            mv -n $list .
         fi
         lf -remote "send $id renew"
+        lf -remote "$(printf 'save\nmove\n\n')"
+        lf -remote "send sync"
     }}
     map P put-async
 
-This is useful when you are working with big files or slow disks.
+This may be useful when you are working with big files or slow disks.
 
 # Show progress for file copying
 
@@ -80,15 +85,17 @@ You can use an alternative file copying program that provides progress informati
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
         if [ $mode = 'copy' ]; then
-            rsync -av --progress $list . \
+            rsync -av --ignore-existing --progress $list . \
             | stdbuf -i0 -o0 -e0 tr '\r' '\n' \
             | while read line; do
                 lf -remote "send $id echo $line"
             done
         elif [ $mode = 'move' ]; then
-            mv $list .
+            mv -n $list .
         fi
         lf -remote "send $id renew"
+        lf -remote "$(printf 'save\nmove\n\n')"
+        lf -remote "send sync"
     }}
     map P put-async
 
