@@ -2,6 +2,18 @@ Code contributions are always welcomed in lf. If you are going to introduce a ne
 
 Below are some guides given for common tasks.
 
+# Bug reports
+
+Currently `lf` removes client log files on successful exit to not clutter the environment. If you are reporting a crash, please first check if you have the log file left in the system's temporary directory from the crashing session and whether or not it has some relevant information regarding the bug. You may include this information in the issue.
+
+If it is not a crashing bug and you still want to view the log file to track the bug while the client is still running, you may want to add a mapping to your config file such as the following:
+
+    map ` $less /tmp/lf.${USER}.${id}.log
+
+If you are having an issue with the server, you may try to kill all `lf` processes including the server and manually remove the socket file and then start a client again to see if the issue persists:
+
+    killall lf; rm /tmp/lf.${USER}.sock
+
 # Adding a new option
 
 Adding a new option usually requires the following steps:
