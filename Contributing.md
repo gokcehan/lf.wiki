@@ -29,14 +29,15 @@ Adding a new option usually requires the following steps:
 
 Options are currently grouped by their types (i.e. boolean-integer-string) and sorted alphabetically. When in doubt, you can use the surrounding code as reference.
 
-# Adding a new command
+# Adding a new builtin command
 
 Adding a new command usually requires the following steps:
 
 - Add command to `callExpr.eval` in `eval.go`
 - Add default key if any to `init` function in `opts.go`
+- Add command evaluation logic to `callExpr.eval` in `eval.go`
 - Implement the command somewhere in the code
-- Add option name to `gOptWords` in `comp.go` for tab completion
+- Add command name to `gCmdWords` in `comp.go` for tab completion
 - Add command name to `Reference` section in `doc.go`
 - Run `go generate` to update the documentation
 - Commit your changes and send a pull request
