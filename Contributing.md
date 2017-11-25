@@ -33,7 +33,6 @@ Options are currently grouped by their types (i.e. boolean-integer-string) and s
 
 Adding a new command usually requires the following steps:
 
-- Add command to `callExpr.eval` in `eval.go`
 - Add default key if any to `init` function in `opts.go`
 - Add command evaluation logic to `callExpr.eval` in `eval.go`
 - Implement the command somewhere in the code
