@@ -1,4 +1,4 @@
-1. Installation:
+# 1. Installation:
 - Download the binary at: https://github.com/gokcehan/lf/releases
     
     For system with go installed: `go get -u github.com/gokcehan/lf`
@@ -10,11 +10,11 @@
     Alternatively, just download or clone the repository, and then copy the lfrc.example file: `git clone https://github.com/gokcehan/lf`
 
 
-2. Config - copy example config to ~/.config/lf/lfrc: `mkdir -p ~/.config/lf/ && cp lfrc.example ~/.config/lf/lfrc`
+# 2. Config - copy example config to ~/.config/lf/lfrc: `mkdir -p ~/.config/lf/ && cp lfrc.example ~/.config/lf/lfrc`
 
     The example lfrc. example is already very nice, it would be nice to add some more commonly used mappings, so that it will be easier/as well as instrumental.
 
-3. Some directly available functions with the sample lfrc:
+# 3. Some directly available functions with the sample lfrc:
 
 - move up/down in current folder:    `j/k`
 - move to upper level/lower level of folder:    `h/l`
