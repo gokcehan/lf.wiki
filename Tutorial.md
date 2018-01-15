@@ -10,7 +10,9 @@
     Alternatively, just download or clone the repository, and then copy the lfrc.example file: `git clone https://github.com/gokcehan/lf`
 
 
-# 2. Config - copy example config to ~/.config/lf/lfrc: `mkdir -p ~/.config/lf/ && cp lfrc.example ~/.config/lf/lfrc`
+# 2. Config - copy example config to ~/.config/lf/lfrc: 
+
+    `mkdir -p ~/.config/lf/ && cp lfrc.example ~/.config/lf/lfrc`
 
     The example lfrc. example is already very nice, it would be nice to add some more commonly used mappings, so that it will be easier/as well as instrumental.
 
