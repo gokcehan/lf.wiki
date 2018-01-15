@@ -16,9 +16,9 @@
 
 3. Some directly available functions with the sample lfrc:
 
-- move up/down in current folder: j/k
-- move to upper level/lower level of folder: h/l
-- Show/hide hidden files: zh
-- run shell command: <enter>
-- select files/toggle: <space>
-- remove command `:remove` - Remove the selected files with confirmation prompt.
+- move up/down in current folder:    `j/k`
+- move to upper level/lower level of folder:    `h/l`
+- Show/hide hidden files:   `zh`
+- run shell command:   `<enter>`
+- select files/toggle:   `<space>`
+- remove command:   `:remove` - Remove the selected files with confirmation prompt.
