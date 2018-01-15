@@ -1,6 +1,6 @@
 Welcome to the lf wiki!
 
-* [Tutorial](Tutorial for New User)
+* [Tutorial for New Users](Tutorial)
 * [Contributing](Contributing)
 * [FAQ](FAQ)
 * [Integrations](Integrations)
