@@ -1,8 +1,14 @@
 1. Installation:
 - Download the binary at: https://github.com/gokcehan/lf/releases
-- Download the example setting file with command such as: `wget https://raw.githubusercontent.com/gokcehan/lf/master/etc/lfrc.example`
+    
+    For system with go installed: `go get -u github.com/gokcehan/lf`
 
-    Alternatively, just download the repository, can copy the lfrc.example file: `git clone https://github.com/gokcehan/lf`
+- Download the example setting file with command such as: 
+
+    `wget https://raw.githubusercontent.com/gokcehan/lf/master/etc/lfrc.example`
+
+    Alternatively, just download or clone the repository, and then copy the lfrc.example file: `git clone https://github.com/gokcehan/lf`
+
 
 2. Config - copy example config to ~/.config/lf/lfrc: `mkdir -p ~/.config/lf/ && cp lfrc.example ~/.config/lf/lfrc`
 
