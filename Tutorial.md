@@ -1,9 +1,11 @@
 1. Installation:
 - Download the binary at: https://github.com/gokcehan/lf/releases
 - Download the example setting file with command such as: `wget https://raw.githubusercontent.com/gokcehan/lf/master/etc/lfrc.example`
+
     Alternatively, just download the repository, can copy the lfrc.example file: `git clone https://github.com/gokcehan/lf`
 
 2. Config - copy example config to ~/.config/lf/lfrc: `mkdir -p ~/.config/lf/ && cp lfrc.example ~/.config/lf/lfrc`
+
     The example lfrc. example is already very nice, it would be nice to add some more commonly used mappings, so that it will be easier/as well as instrumental.
 
 3. Some directly available functions with the sample lfrc:
