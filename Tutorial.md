@@ -24,4 +24,5 @@ The example lfrc. example is already very nice, it would be nice to add some mor
 - run shell command:   `<enter>`
 - select files/toggle:   `<space>`
 - remove command:   `:remove` - Remove the selected files with confirmation prompt.
-- If using the default/example lfrc file: you can `map D trash`, `D` key will trash the selected files.
+- If using the default/example lfrc file: you can add the line in lfrc file, as `map D trash`, 
+  then, `D` key will trash the selected files.
