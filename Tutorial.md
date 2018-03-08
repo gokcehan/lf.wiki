@@ -27,7 +27,7 @@ The example lfrc. example is already very nice, it would be nice to add some mor
 - If using the default/example lfrc file: you can add the line in lfrc file, as `map D trash`, 
   then, `D` key will trash the selected files.
 
-# 4. Using **lf** with terminal multiplexer (i.e. screen in this example)
+# 4. Using **`lf`** with terminal multiplexer (i.e. screen in this example)
 
 One useful feature of ranger is to have multiple 'tabs' on different folders/path. This feature allows operations such as copying/pasting from one folder to another much easier.
 
