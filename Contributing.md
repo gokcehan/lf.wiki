@@ -14,6 +14,15 @@ If you are having an issue with the server, you may try to kill all processes in
 
     killall lf; rm /tmp/lf.${USER}.sock
 
+# Code conventions
+
+In addition to `gofmt` and friends, we have a few conventions:
+
+- Global variables are best avoided except when they are not. Global variable names are prefixed with `g` as in `gFooBar`. An exception is variables holding values of environmental variables which are prefixed with `env` as in `envFooBar` when they are global.
+- Type and function names are small case as in `fooBar` since we don't use exporting.
+
+As always, when in doubt, use the surrounding code as reference.
+
 # Adding a new option
 
 Adding a new option usually requires the following steps:
