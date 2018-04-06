@@ -1,7 +1,5 @@
 Code contributions are always welcomed in lf. If you are going to introduce a new feature, it is best to open an issue first for discussion. For bug fixes, you can simply send a pull request.
 
-Below are some guides given for common tasks.
-
 # Bug reports
 
 Currently client log files are removed on successful exit to not clutter the environment. If you are reporting a crash, please first check if you have the log file left in the system's temporary directory from the crashing session and whether or not it has some relevant information regarding the bug. You may include this information in the issue.
