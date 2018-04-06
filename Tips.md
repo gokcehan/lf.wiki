@@ -16,7 +16,7 @@ If you also want to have dual panes, you need to utilize a terminal multiplexer 
 
 You can check the terminal width on startup and set number of columns accordingly:
 
-    ${{
+    %{{
         w=$(tput cols)
         if [ $w -le 80 ]; then
             lf -remote "send $id set ratios 1:2"
@@ -31,20 +31,20 @@ You can check the terminal width on startup and set number of columns accordingl
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and put them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
 
-    map y $cp -R -n $fs .
-    map d $mv -n $fs .
+    map y %cp -ri $fs .
+    map d %mv -i $fs .
     map p
 
 # Make backups when copying or moving
 
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, so the builtin `put` command just skips existing files. However, if you have the GNU implementation, you can define a custom `put` command to use `--backup` option with these commands:
 
-    cmd put ${{
+    cmd put %{{
         load=$(lf -remote 'load')
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
         if [ $mode = 'copy' ]; then
-            cp -R --backup=numbered $list .
+            cp -r --backup=numbered $list .
         elif [ $mode = 'move' ]; then
             mv --backup=numbered $list .
         fi
