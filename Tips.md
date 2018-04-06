@@ -64,7 +64,7 @@ You can define an asynchronous put command to do file copying and moving asynchr
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
         if [ $mode = 'copy' ]; then
-            cp -R -n $list .
+            cp -rn $list .
         elif [ $mode = 'move' ]; then
             mv -n $list .
         fi
