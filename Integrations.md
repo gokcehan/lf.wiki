@@ -1,4 +1,4 @@
-Below are some shell productivity tools that can be integrated into lf using regular or remote commands. Feel free to add more tools to this list as you like.
+Below are some shell tools that can be integrated into lf using regular or remote commands. Feel free to add more tools to this list as you like.
 
 # [autojump](https://github.com/wting/autojump)
 
@@ -20,6 +20,6 @@ It is also possible to define commands with arguments to use with fzf:
     cmd fzf $vi $(find . -name "$1" | fzf)
     map f push :fzf<space>
 
-If you want to jump to a file or directory in the current directory in lf using fuzzy matching, you can utilize fzf for this purpose:
+If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
 
-    map f $lf -remote "send $id push /$(ls | fzf)<enter>"
+    map f $lf -remote "send $id select $(fzf)"
