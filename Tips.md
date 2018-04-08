@@ -48,7 +48,7 @@ Unfortunately POSIX `cp` and `mv` commands do not define an option to backup exi
         elif [ $mode = 'move' ]; then
             mv --backup=numbered $list .
         fi
-        lf -remote "send $id renew"
+        lf -remote "send $id reload"
         lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote "send sync"
     }}
@@ -68,7 +68,7 @@ You can define an asynchronous put command to do file copying and moving asynchr
         elif [ $mode = 'move' ]; then
             mv -n $list .
         fi
-        lf -remote "send $id renew"
+        lf -remote "send $id reload"
         lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote "send sync"
     }}
@@ -92,7 +92,7 @@ You can use an alternative file copying program that provides progress informati
         elif [ $mode = 'move' ]; then
             mv -n $list .
         fi
-        lf -remote "send $id renew"
+        lf -remote "send $id reload"
         lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote "send sync"
     }}
