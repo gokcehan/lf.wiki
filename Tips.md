@@ -84,13 +84,13 @@ You can use an alternative file copying program that provides progress informati
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
         if [ $mode = 'copy' ]; then
-            rsync -av --ignore-existing --progress $list . \
+            rsync -av --ignore-existing --progress "$list" . \
             | stdbuf -i0 -o0 -e0 tr '\r' '\n' \
             | while read line; do
                 lf -remote "send $id echo $line"
             done
         elif [ $mode = 'move' ]; then
-            mv -n $list .
+            mv -n "$list" .
         fi
         lf -remote "send $id reload"
         lf -remote "$(printf 'save\nmove\n\n')"
