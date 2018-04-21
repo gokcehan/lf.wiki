@@ -8,3 +8,12 @@ The following packages are available in the AUR.
 # pkgsrc
 
 - [sysutils/lf](http://pkgsrc.se/sysutils/lf)
+
+# Void Linux
+
+[Package](https://github.com/voidlinux/void-packages/tree/master/srcpkgs/lf) is avaliabe in repository.
+
+Install with
+```
+# xbps-install lf
+```
