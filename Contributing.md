@@ -18,6 +18,7 @@ In addition to `gofmt` and friends, we have a few conventions:
 
 - Global variables are best avoided except when they are not. Global variable names are prefixed with `g` as in `gFooBar`. Exceptions are variables holding values of environmental variables which are prefixed with `env` as in `envFooBar` and regular expressions which are prefixed with `re` as in `reFooBar` when they are global.
 - Type and function names are small case as in `fooBar` since we don't use exporting.
+- For file name variables, `name`, `fname`, or `filename` should refer to the base name of the file as in `baz.txt`, and `path`, `fpath`, or `filepath` should refer to the full path of the file as in `/foo/bar/baz.txt`.
 
 As always, when in doubt, use the surrounding code as reference.
 
