@@ -30,7 +30,7 @@ Adding a new option usually requires the following steps:
 - Add default option value to `init` function in `opts.go`
 - Add option evaluation logic to `setExpr.eval` in `eval.go`
 - Implement the option somewhere in the code
-- Add option name to `gOptWords` in `comp.go` for tab completion
+- Add option name to `gOptWords` in `complete.go` for tab completion
 - Add option name and its default value to `Reference` section in `doc.go`
 - Run `go generate` to update the documentation
 - Commit your changes and send a pull request
@@ -44,7 +44,7 @@ Adding a new command usually requires the following steps:
 - Add default key if any to `init` function in `opts.go`
 - Add command evaluation logic to `callExpr.eval` in `eval.go`
 - Implement the command somewhere in the code
-- Add command name to `gCmdWords` in `comp.go` for tab completion
+- Add command name to `gCmdWords` in `complete.go` for tab completion
 - Add command name to `Reference` section in `doc.go`
 - Run `go generate` to update the documentation
 - Commit your changes and send a pull request
