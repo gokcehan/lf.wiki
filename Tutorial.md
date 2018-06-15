@@ -19,7 +19,7 @@ You can use a command similar to the following to install or update a binary fro
 Do not forget to change the release number (i.e. `r1`) to the latest release, and os (i.e. `linux`) and arch (i.e. `amd64`) values to the appropriate values for your system.
 Also make sure that the extracted directory (i.e. `~/.local/bin`) exists and it is in your `$PATH` variable.
 
-Lastly, you can see [packages]((https://github.com/gokcehan/lf/wiki/Packages) wiki to see if there is a package available for your system.
+Lastly, you can see [packages](https://github.com/gokcehan/lf/wiki/Packages) wiki to see if there is a package available for your system.
 Packages can be prefered since they may be easier to install and new versions are installed when you update your system.
 Also some of the instructions given below may already be available with a package.
 
