@@ -89,7 +89,7 @@ Some default keybindings are provided (prefixed with `s`) to change the values o
 
 Keybindings are provided to launch an editor (default `e`), a pager (default `i`), and a shell (default `w`):
 
-![editor-pager-shell](ttps://media.giphy.com/media/58FNHPMoslq3Wi29Ls/giphy.gif)
+![editor-pager-shell](https://media.giphy.com/media/58FNHPMoslq3Wi29Ls/giphy.gif)
 
 # Configuration
 
