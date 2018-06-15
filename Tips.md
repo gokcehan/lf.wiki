@@ -27,6 +27,8 @@ You can check the terminal width on startup and set number of columns accordingl
         fi
     }}
 
+You can also define this as a named command (e.g. `cmd recol &{{ .. }}`) and then call it once on startup (e.g. `recol`) so it will also be available as a command.
+
 # Copy or move files on client instead of server
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and put them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
@@ -49,8 +51,8 @@ Unfortunately POSIX `cp` and `mv` commands do not define an option to backup exi
             mv --backup=numbered $list .
         fi
         lf -remote "$(printf 'save\nmove\n\n')"
-        lf -remote "send load"
-        lf -remote "send sync"
+        lf -remote 'send load'
+        lf -remote 'send sync'
     }}
 
 See `man cp` or `man mv` for more information.
@@ -69,8 +71,8 @@ You can define an asynchronous put command to do file copying and moving asynchr
             mv -n $list .
         fi
         lf -remote "$(printf 'save\nmove\n\n')"
-        lf -remote "send load"
-        lf -remote "send sync"
+        lf -remote 'send load'
+        lf -remote 'send sync'
     }}
 
 You can also define this command with a different name (e.g. `cmd put-async &{{ .. }}`) and then bind it to a different key (e.g. `map P put-async`) to use it selectively.
@@ -93,8 +95,8 @@ You can use an alternative file copying program that provides progress informati
             mv -n $list .
         fi
         lf -remote "$(printf 'save\nmove\n\n')"
-        lf -remote "send load"
-        lf -remote "send sync"
+        lf -remote 'send load'
+        lf -remote 'send sync'
     }}
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
