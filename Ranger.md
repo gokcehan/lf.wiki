@@ -4,9 +4,9 @@ This page lists some [ranger](https://github.com/ranger/ranger) goodies to be us
 
 The following is adapted from ranger's [scope.sh](https://github.com/ranger/ranger/blob/master/ranger/data/scope.sh).
 
-    #!/usr/bin/env bash
+    #!/bin/sh
 
-    set -o noclobber -o noglob -o nounset -o pipefail
+    set -C -f -u 
     IFS=$'\n'
 
     # ANSI color codes are supported.
@@ -56,7 +56,7 @@ The following is adapted from ranger's [scope.sh](https://github.com/ranger/rang
                 # Preview as text conversion
                 pdftotext -l 10 -nopgbrk -q -- "${FILE_PATH}" - 
                 mutool draw -F txt -i -- "${FILE_PATH}" 1-10 
-                exiftool "${FILE_PATH}" && exit 5
+                exiftool "${FILE_PATH}" 
                 exit 1;;
 
             # BitTorrent
@@ -86,10 +86,10 @@ The following is adapted from ranger's [scope.sh](https://github.com/ranger/rang
             # Text
             text/* | */xml)
                 # Syntax highlight
-                if [[ "$( stat --printf='%s' -- "${FILE_PATH}" )" -gt "${HIGHLIGHT_SIZE_MAX}" ]]; then
+                if [ "$( stat --printf='%s' -- "${FILE_PATH}" )" -gt "${HIGHLIGHT_SIZE_MAX}" ]; then
                     exit 2
                 fi
-                if [[ "$( tput colors )" -ge 256 ]]; then
+                if [ "$( tput colors )" -ge 256 ]; then
                     local pygmentize_format='terminal256'
                     local highlight_format='xterm256'
                 else
