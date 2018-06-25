@@ -25,9 +25,9 @@ Also some of the instructions given below may already be available with a packag
 
 # Basics
 
-Once installed, running `lf` from shell should start `lf` in the current directory until a `quit` (default `q`) command is received.
+Once installed, running `lf` from shell should start `lf` in the current directory until a `quit` (default `q`) command is received:
 
-![quit](https://media.giphy.com/media/iqGW3bQK6LlodUpuvE/giphy.gif)
+![quit](https://media.giphy.com/media/fQMFc1EK9kYlYHYmcQ/giphy.gif)
 
 `up` (default `k` or `<up>`) and `down` (default `j` or `<down>`) commands move up and down in the list:
 
