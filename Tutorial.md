@@ -27,6 +27,8 @@ Also some of the instructions given below may already be available with a packag
 
 Once installed, running `lf` from shell should start `lf` in the current directory until a `quit` (default `q`) command is received.
 
+![quit](https://media.giphy.com/media/iqGW3bQK6LlodUpuvE/giphy.gif)
+
 `up` (default `k` or `<up>`) and `down` (default `j` or `<down>`) commands move up and down in the list:
 
 ![up-down](https://media.giphy.com/media/4aexPi7baUx1swsr4N/giphy.gif)
@@ -153,3 +155,7 @@ This process saves the names of files to be copied or moved so that you can copy
 This feature requires no configuration and it can be used with either multiple terminals or a multiplexer such as `screen` or `tmux`:
 
 ![tmux](https://media.giphy.com/media/LVd3lzlMYSYDnVQbdO/giphy.gif)
+
+# What Next?
+
+You can read the [documentation](https://godoc.org/github.com/gokcehan/lf) for more in-depth information and the rest of the [wiki](https://github.com/gokcehan/lf/wiki) for extras.
