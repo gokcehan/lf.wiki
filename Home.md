@@ -1,8 +1,9 @@
 Welcome to the lf wiki!
 
-* [Tutorial](Tutorial)
+* [Tutorial](Tutorial) (for new users)
 * [Contributing](Contributing)
 * [FAQ](FAQ)
 * [Integrations](Integrations)
 * [Packages](Packages)
+* [Ranger](Ranger)
 * [Tips](Tips)
