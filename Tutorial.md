@@ -29,7 +29,7 @@ Once installed, running `lf` from shell should start `lf` in the current directo
 
 ![quit](https://media.giphy.com/media/fQMFc1EK9kYlYHYmcQ/giphy.gif)
 
-`up` (default `k` or `<up>`) and `down` (default `j` or `<down>`) commands move up and down in the list:
+`up` (default `k` and `<up>`) and `down` (default `j` and `<down>`) commands move up and down in the list:
 
 ![up-down](https://media.giphy.com/media/4aexPi7baUx1swsr4N/giphy.gif)
 
@@ -37,7 +37,7 @@ Once installed, running `lf` from shell should start `lf` in the current directo
 
 ![half-up-down](https://media.giphy.com/media/3cWy2FvZwKV6MA3Hw1/giphy.gif)
 
-`page-up` (default `<c-b>`) and `page-down` (default `<c-f>`) commands move a full page at a time:
+`page-up` (default `<c-b>` and `<pgup>`) and `page-down` (default `<c-f>` and `<pgdn>`) commands move a full page at a time:
 
 ![page-up-down](https://media.giphy.com/media/69BVSuefSWwgR3A4UB/giphy.gif)
 
@@ -45,7 +45,7 @@ Once installed, running `lf` from shell should start `lf` in the current directo
 
 ![updir-open](https://media.giphy.com/media/1khWilVlxieu4rK4cW/giphy.gif)
 
-`top` (default `gg`) and `bottom` (default `G`) commands move to the beginning and end of the list:
+`top` (default `gg` and `<home>`) and `bottom` (default `G` and `<end>`) commands move to the beginning and end of the list:
 
 ![top-bottom](https://media.giphy.com/media/dIFUTdrVRM7Y72prSQ/giphy.gif)
 
@@ -53,7 +53,7 @@ Once installed, running `lf` from shell should start `lf` in the current directo
 
 ![toggle-invert-unmark](https://media.giphy.com/media/dhjo0ChZnMkRaTgXA9/giphy.gif)
 
-`yank` (default `y`) command copies the current file or selections, `delete` (default `d`) command cuts the current file or selections, `put` (default `p`) command pastes the copied or cut files to the current directory, and `clear` (default `c`) command clears copied or cut files:
+`copy` (default `y`) command copies the current file or selections, `cut` (default `d`) command cuts the current file or selections, `paste` (default `p`) command pastes the copied or cut files to the current directory, and `clear` (default `c`) command clears copied or cut files:
 
 ![yank-delete-put-clear](https://media.giphy.com/media/1j9eP2K2aAwbl3KLNT/giphy.gif)
 
@@ -137,14 +137,13 @@ For other shells, see the comments in corresponding files for instructions.
 
 # File Deletion
 
-New users are often confused by `delete` (default `d`) command which does not actually delete a file but rather it is combined with `put` (default `p`) command to move a file.
-This command is named after the default vi key used for this purpose.
 `lf` does not come with an actual file deletion command to avoid accidental file losses.
-In the example configuration file, there are two custom commands defined to delete files.
-`trash` command moves files to the `~/.trash` folder and `remove` command completely deletes files.
+You can either delete files with interactive shell commands (i.e. typing `$rm -rf $fs`) or define a custom shell command for this purpose.
+In the example configuration file, there are two commands defined to delete files.
+`trash` command moves files to the `~/.trash` folder and `delete` command completely deletes files.
 You may want to assign keybindings to these commands as follows after reviewing these commands and modifying them to your needs.
 
-    map <delete> trash  # or remove
+    map <delete> trash  # or delete
 
 # Multiple Terminals or Multiplexers
 
