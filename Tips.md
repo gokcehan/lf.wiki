@@ -31,7 +31,7 @@ You can also define this as a named command (e.g. `cmd recol &{{ .. }}`) and the
 
 # Copy or move files on client instead of server
 
-By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and put them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
+By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and paste them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
 
     map y %cp -ri $fs .
     map d %mv -i $fs .
@@ -39,9 +39,9 @@ By default `lf` saves the names of files to be copied or moved on the server fir
 
 # Make backups when copying or moving
 
-Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, so the builtin `put` command just skips existing files. However, if you have the GNU implementation, you can define a custom `put` command to use `--backup` option with these commands:
+Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, so the builtin `paste` command just skips existing files. However, if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
 
-    cmd put %{{
+    cmd paste %{{
         load=$(lf -remote 'load')
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
@@ -59,9 +59,9 @@ See `man cp` or `man mv` for more information.
 
 # Copy and move files asynchronously
 
-You can define an asynchronous put command to do file copying and moving asynchronously:
+You can define an asynchronous paste command to do file copying and moving asynchronously:
 
-    cmd put &{{
+    cmd paste &{{
         load=$(lf -remote 'load')
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
@@ -75,13 +75,13 @@ You can define an asynchronous put command to do file copying and moving asynchr
         lf -remote 'send sync'
     }}
 
-You can also define this command with a different name (e.g. `cmd put-async &{{ .. }}`) and then bind it to a different key (e.g. `map P put-async`) to use it selectively.
+You can also define this command with a different name (e.g. `cmd paste-async &{{ .. }}`) and then bind it to a different key (e.g. `map P paste-async`) to use it selectively.
 
 # Show progress for file copying
 
 You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
 
-    cmd put &{{
+    cmd paste &{{
         load=$(lf -remote 'load')
         mode=$(echo "$load" | sed -n '1p')
         list=$(echo "$load" | sed '1d')
