@@ -11,7 +11,7 @@ The following packages are available in the AUR.
 
 # Void Linux
 
-[Package](https://github.com/voidlinux/void-packages/tree/master/srcpkgs/lf) is avaliabe in repository.
+[Package](https://github.com/void-linux/void-packages/blob/master/srcpkgs/lf/template) is avaliabe in repository.
 
 Install with
 ```
