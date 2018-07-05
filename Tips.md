@@ -50,9 +50,8 @@ Unfortunately POSIX `cp` and `mv` commands do not define an option to backup exi
         elif [ $mode = 'move' ]; then
             mv --backup=numbered $list .
         fi
-        lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote 'send load'
-        lf -remote 'send sync'
+        lf -remote 'send clear'
     }}
 
 See `man cp` or `man mv` for more information.
@@ -70,9 +69,8 @@ You can define an asynchronous paste command to do file copying and moving async
         elif [ $mode = 'move' ]; then
             mv -n $list .
         fi
-        lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote 'send load'
-        lf -remote 'send sync'
+        lf -remote 'send clear'
     }}
 
 You can also define this command with a different name (e.g. `cmd paste-async &{{ .. }}`) and then bind it to a different key (e.g. `map P paste-async`) to use it selectively.
@@ -94,9 +92,8 @@ You can use an alternative file copying program that provides progress informati
         elif [ $mode = 'move' ]; then
             mv -n $list .
         fi
-        lf -remote "$(printf 'save\nmove\n\n')"
         lf -remote 'send load'
-        lf -remote 'send sync'
+        lf -remote 'send clear'
     }}
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
