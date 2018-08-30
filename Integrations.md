@@ -1,10 +1,18 @@
 Below are some shell tools that can be integrated into lf using regular or remote commands. Feel free to add more tools to this list as you like.
 
+# [trash-cli](https://github.com/andreafrancia/trash-cli)
+
+trash-cli can be used as command line interface for FreeDesktop.org [Trash specification](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html). trash-cli already provides separate commands for trash operations (i.e. `trash-put`, `trash-empty`, `trash-list`, `trash-restore`, `trash-rm`) so you can simply map these commands to a key:
+
+    cmd trash %trash-put $fx
+
+Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
+
 # [autojump](https://github.com/wting/autojump)
 
-Autojump can be used to jump to a directory in lf that contains a given string:
+autojump can be used to jump to a directory in lf that contains a given string:
 
-    cmd aj $lf -remote "send $id cd '$(autojump $1)'"
+    cmd aj %lf -remote "send $id cd '$(autojump $1)'"
     map a push :aj<space>
 
 Note that autojump relies on shell prompts to build and update its database, so it will only be updated when you run commands outside of lf or exit from `lfcd` function.
