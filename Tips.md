@@ -97,3 +97,12 @@ You can use an alternative file copying program that provides progress informati
     }}
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
+
+# Use enviromental variable in command or mapping
+
+You can't use environmental (shell) variables directly in mappings and internal commands. 
+You have to send variable to lf from shell scope using remote call. For example - when you want to map `g G` to `cd $GOPATH` you can use:
+
+    map gG ${{
+        lf -remote "send $id cd $GOPATH"
+    }}
