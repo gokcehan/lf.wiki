@@ -98,6 +98,31 @@ You can use an alternative file copying program that provides progress informati
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
 
+# Command/Mapping to create new directories
+
+You can use the underlying `mkdir` command to create new directories.
+It is possible to define a push mapping for such commands for easier typing as follows:
+
+    map a push %mkdir<space>
+
+You can also create a custom command for this purpose
+
+    cmd mkdir %mkdir "$@"
+    map a push :mkdir<space>
+
+This command creates a directory for each argument passed by lf.
+For example, `:mkdir foo 'bar baz'` creates two directories named `foo` and `bar baz`.
+
+You can also join arguments with space characters to avoid the need to quote arguments as such:
+
+    cmd mkdir %mkdir "$(echo $* | tr ' ' '\ ')"
+    map a push :mkdir<space>
+
+This command creates a single directory with the given name.
+For example, `:mkdir foo bar` creates a single directory named `foo bar`.
+
+You may also consider passing `-p` option to `mkdir` command to be able to create nested directories (e.g. `mkdir -p foo/bar` to create a directory named `foo` and then a directory named `bar` inside `foo`).
+
 # Use enviromental variable in command or mapping
 
 You can't use environmental (shell) variables directly in mappings and internal commands. 
