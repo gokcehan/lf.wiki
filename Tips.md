@@ -128,6 +128,14 @@ You may also consider passing `-p` option to `mkdir` command to be able to creat
 You can't use environmental (shell) variables directly in mappings and internal commands. 
 You have to send variable to lf from shell scope using remote call. For example - when you want to map `g G` to `cd $GOPATH` you can use:
 
-    map gG ${{
-        lf -remote "send $id cd $GOPATH"
-    }}
+    map gG $lf -remote "send $id cd $GOPATH"
+
+# Split words by default in `zsh`
+
+`zsh` does not split words by default as described [here](http://zsh.sourceforge.net/FAQ/zshfaq03.html), which makes it difficult to work with `$fs` and `$fx` variables, but a compatibility option named `shwordsplit` is provided for this purpose.
+You can set this option for all commands as such:
+
+    set shell zsh
+    set shellopts '-eu:--shwordsplit'
+    set ifs "\n"
+    set filesep "\n"  # default already
