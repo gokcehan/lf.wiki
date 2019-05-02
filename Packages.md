@@ -25,6 +25,13 @@ The following packages are available in the AUR.
 - [lf](https://aur.archlinux.org/packages/lf/)
 - [lf-git](https://aur.archlinux.org/packages/lf-git/)
 
+# Chocolatey
+
+[Package](https://chocolatey.org/packages/lf/) is available in Chocolatey.
+```
+# choco install lf
+```
+
 # pkgsrc
 
 - [sysutils/lf](http://pkgsrc.se/sysutils/lf)
