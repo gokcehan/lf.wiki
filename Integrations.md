@@ -31,3 +31,53 @@ It is also possible to define commands with arguments to use with fzf:
 If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
 
     map f $lf -remote "send $id select '$(fzf)'"
+
+# [archivemount](https://github.com/cybernoid/archivemount)
+
+archivemount can be used to browse archives like directories. To integrate it with lf, the "open" command can be changed as follows:
+
+    cmd open ${{
+        case "$f" in
+            *.tar.bz|*.tar.bz2|*.tbz|*.tbz2|*.tar.gz|*.tgz|*.tar.xz|*.txz|*.zip|*.rar|*.iso)
+                mntdir="$f-archivemount"
+                [ ! -d "$mntdir" ] && {
+                    mkdir "$mntdir"
+                    archivemount "$f" "$mntdir"
+                    echo "$mntdir" >> "/tmp/__lf_archivemount_$id"
+                }
+                lf -remote "send $id cd \"$mntdir\""
+                lf -remote "send $id reload"
+                ;;
+            *)
+                for f in $fx; do
+                    $OPENER $f > /dev/null 2> /dev/null &
+                done;;
+        esac
+    }}
+
+To unmount archives after exiting, a wrapper over lf can be done like this (integrating with lfcd):
+
+    lfcd () {
+        tmp="$(mktemp)"
+        fid="$(mktemp)"
+        lf -command '$printf $id > '"$fid"'' -last-dir-path="$tmp" "$@"
+        id="$(cat "$fid")"
+        archivemount_dir="/tmp/__lf_archivemount_$id"
+        if [ -f "$archivemount_dir" ]; then
+            cat "$archivemount_dir" | \
+                while read -r line; do
+                    sudo umount "$line"
+                    rmdir "$line"
+                done
+            rm -f "$archivemount_dir"
+        fi
+        if [ -f "$tmp" ]; then
+            dir="$(cat "$tmp")"
+            rm -f "$tmp"
+            if [ -d "$dir" ]; then
+                if [ "$dir" != "$(pwd)" ]; then
+                    cd "$dir"
+                fi
+            fi
+        fi
+    }
