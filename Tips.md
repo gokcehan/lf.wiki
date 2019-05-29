@@ -139,3 +139,23 @@ You can set this option for all commands as such:
     set shellopts '-eu:--shwordsplit'
     set ifs "\n"
     set filesep "\n"  # default already
+
+# Rename commands similar to those of ranger
+
+## Simple rename:
+
+```
+map rc push :rename<space>
+```
+
+## Rename with the filename on the command line
+
+```
+map ra $lf -remote "send $id push :rename<space>$f"
+```
+
+## Rename with the filename without the extension
+
+```
+map re $lf -remote "send $id push :rename<space>$f<a-b><a-d>"
+```
