@@ -7,3 +7,4 @@ Welcome to the lf wiki!
 * [Packages](Packages)
 * [Ranger](Ranger)
 * [Tips](Tips)
+* [Icons](Icons) (experimental)
