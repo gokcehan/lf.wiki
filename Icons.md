@@ -15,6 +15,9 @@ You also need to have [Nerd Fonts](http://nerdfonts.com/) installed in your syst
     export LF_ICONS="\
     di=:\
     fi=:\
+    ln=:\
+    or=:\
+    ex=:\
     *.c=:\
     *.cc=:\
     *.clj=:\
