@@ -32,6 +32,11 @@ If you want to jump to a file or directory in lf using fuzzy matching, you can u
 
     map f $lf -remote "send $id select '$(fzf)'"
 
+# [vim](https://www.vim.org/)/[neovim](https://neovim.io/)
+
+Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
+There is a separate vim plugin [Lf.vim](https://github.com/ptzz/lf.vim) that provides more features and can be used in gvim and neovim as well.
+
 # [archivemount](https://github.com/cybernoid/archivemount)
 
 archivemount can be used to browse archives like directories. To integrate it with lf, the "open" command can be changed as follows:
