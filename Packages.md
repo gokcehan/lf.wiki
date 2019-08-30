@@ -18,7 +18,7 @@ For bash shell, you can copy `etc/lfcd.sh` to the profile directory if it exists
 - The function `LF` is provided in `etc/lf.vim` to use lf as a file opener in vim.
 You can copy this file to a runtime path to make this function directly available without configuration (e.g. `/usr/share/vim/vimfiles/plugin/lf.vim`).
 
-- A desktop file is provided in `lf.desktop` to add a desktop entry for lf.
+- A desktop file is provided as `lf.desktop` to add a desktop entry for lf.
 You can copy this file to an appropriate folder to make it available (e.g. `/usr/share/applications/lf.desktop`).
 
 # Arch Linux
