@@ -37,27 +37,26 @@ If you want to jump to a file or directory in lf using fuzzy matching, you can u
 Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
 There is a separate vim plugin [Lf.vim](https://github.com/ptzz/lf.vim) that provides more features and can be used in gvim and neovim as well.
 
-# [cp_p](https://github.com/Naheel-Azawy/cp_p)
+# [cp-p](https://github.com/Naheel-Azawy/cp-p)
 
-Yet another way to copy and move showing progress but using only cp, mv, and cp_p magic
+Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic
 
-     # pasting done right
-     cmd paste ${{
-                    send="while read -r line; do lf -remote \"send $id echo \$line\"; done && lf -remote 'send reload'"
-                    load=$(lf -remote 'load')
-                    mode=$(echo "$load" | sed -n '1p')
-                    list=$(echo "$load" | sed '1d')
-                    s='' && [ ! -w . ] && s='sudo'
-                    case "$mode" in
-                        copy) cmd='cp-p';; move) cmd='mv-p';;
-                    esac
-                    cmd="$cmd --new-line"
-                    for f in $list; do
-                        $s sh -c "$cmd --backup=numbered \"$f\" . | $send &"
-                    done
-                    lf -remote 'send load'
-                    lf -remote 'send clear'
-                }}
+    # pasting done right
+    cmd paste ${{
+        send="while read -r line; do lf -remote \"send $id echo \$line\"; done && lf -remote 'send reload'"
+        load=$(lf -remote 'load')
+        mode=$(echo "$load" | sed -n '1p')
+        srcF=$(mktemp)
+        echo "$load" | sed '1d' > "$srcF"
+        s='' && [ ! -w . ] && s='sudo'
+        case "$mode" in
+            copy) cmd='cp-p';; move) cmd='mv-p';;
+        esac
+        cmd="$cmd --new-line"
+        $s sh -c "$cmd --backup=numbered -F \"$srcF\" . | $send && rm -f \"$srcF\" &"
+        lf -remote 'send load'
+        lf -remote 'send clear'
+    }}
 
 # [archivemount](https://github.com/cybernoid/archivemount)
 
