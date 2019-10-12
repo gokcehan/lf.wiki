@@ -142,20 +142,15 @@ You can set this option for all commands as such:
 
 # Rename commands similar to those of ranger
 
-## Simple rename:
+Recent versions of Lf provide a builtin `rename` command. It is mapped by default to `r`. You can use the default mapping and command as is, or you can extend it so it'll feel a little bit more like in ranger.
 
 ```
+# Unmap the default mapping so the rest of the following mapping won't collide
+map r
+# Simple rename:
 map rc push :rename<space>
-```
-
-## Rename with the filename on the command line
-
-```
+# Rename with the filename on the command line
 map ra $lf -remote "send $id push :rename<space>$f"
-```
-
-## Rename with the filename without the extension
-
-```
+# Rename with the filename without the extension
 map re $lf -remote "send $id push :rename<space>$f<a-b><a-d>"
 ```
