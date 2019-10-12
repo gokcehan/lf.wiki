@@ -128,3 +128,13 @@ The following is adapted from ranger's [scope.sh](https://github.com/ranger/rang
     handle_fallback
 
     exit 1
+
+# Rifle
+It's a quick and dirty implementation, but if you have Rifle installed it works decently.
+
+    cmd rifle ${{
+        set -f
+        rifle -l $f
+        read -p "Select runner: " runner
+        rifle -p $runner $f
+    }}
