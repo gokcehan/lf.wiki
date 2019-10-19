@@ -47,3 +47,12 @@ Install with
 ```
 # xbps-install lf
 ```
+
+# Homebrew
+
+[Package](https://formulae.brew.sh/formula/lf) is available in Homebrew.
+
+Install with 
+```
+brew install lf
+```
