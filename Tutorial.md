@@ -135,16 +135,6 @@ You can also bind a key for this command if you like:
 
 For other shells, see the comments in corresponding files for instructions.
 
-# File Deletion
-
-`lf` does not come with an actual file deletion command to avoid accidental file losses.
-You can either delete files with interactive shell commands (i.e. typing `$rm -rf $fs`) or define a custom shell command for this purpose.
-In the example configuration file, there are two commands defined to delete files.
-`trash` command moves files to the `~/.trash` folder and `delete` command completely deletes files.
-You may want to assign keybindings to these commands as follows after reviewing these commands and modifying them to your needs.
-
-    map <delete> trash  # or delete
-
 # Multiple Terminals or Multiplexers
 
 It is often useful to open a file manager in multiple paths at the same time to copy files between directories.
