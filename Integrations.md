@@ -30,7 +30,16 @@ It is also possible to define commands with arguments to use with fzf:
 
 If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
 
-    map f $lf -remote "send $id select '$(fzf)'"
+    cmd fzf_jump ${{
+       res="$(fd -a | fzf --reverse --header='Jump to location')"
+       if [ -f "$res" ]; then
+         cmd="select"
+       elif [ -d "$res" ]; then
+         cmd="cd"                                                       
+       fi
+    lf -remote "send $id $cmd \"$res\""
+    }}
+    map <c-f> :fzf_jump
 
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
