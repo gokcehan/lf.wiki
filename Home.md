@@ -5,6 +5,7 @@ Welcome to the lf wiki!
 * [FAQ](FAQ)
 * [Integrations](Integrations)
 * [Packages](Packages)
+* [Previews](Previews)
 * [Ranger](Ranger)
 * [Tips](Tips)
 * [Icons](Icons) (experimental)
