@@ -69,11 +69,7 @@ printf '6;%s;%s;%s;%s\n3;' \
     "$WIDTH" \
     "$HEIGHT" | "$w3m" &>/dev/null
 
-# Cleanup.
 clear_screen
-if [ -n "$CACHE" ]; then
-    rm $CACHE
-fi
 ```
 Add proper mapping to `lfrc`
 ```
