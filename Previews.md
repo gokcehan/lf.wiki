@@ -75,3 +75,15 @@ Add proper mapping to `lfrc`
 ```
 map - $/path/to/draw_img.sh $f
 ```
+
+# Video Preview
+>[Image Preview](https://github.com/gokcehan/lf/wiki/Previews#image-preview) must be configured & `ffmpegthumbnailer` must be installed.
+
+Add this to lfrc
+```
+cmd video_preview ${{
+    CACHE=$(mktemp /tmp/thumb_cache.XXXXX)
+    ffmpegthumbnailer -i "$f" -o $CACHE -s 0
+    /path/to/draw_img.sh $CACHE && rm $CACHE
+}}
+map + :video_preview
