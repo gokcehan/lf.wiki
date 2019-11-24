@@ -64,8 +64,8 @@ read -ern 1
 
 # Clear the image.
 printf '6;%s;%s;%s;%s\n3;' \
-    "${FFF_W3M_XOFFSET:-0}" \
-    "${FFF_W3M_YOFFSET:-0}" \
+    "${X_POS:-0}" \
+    "${Y_POS:-0}" \
     "$WIDTH" \
     "$HEIGHT" | "$w3m" &>/dev/null
 
