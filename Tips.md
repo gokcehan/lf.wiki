@@ -162,7 +162,6 @@ You can define a command to rename multiple files at the same time using your te
         rm $old $new
         lf -remote "send $id unselect"
     }}
-    map R bulk-rename
 
 This command either works on selected files or non-hidden files in the current directory if you don't have any selection.
 
