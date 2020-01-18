@@ -168,6 +168,7 @@ You also need to have [Nerd Fonts](http://nerdfonts.com/) installed in your syst
     *.spx=:\
     *.xspf=:\
     *.pdf=:\
+    *.nix=:\
     "
 
 
