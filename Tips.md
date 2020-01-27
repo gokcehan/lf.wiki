@@ -165,6 +165,12 @@ You can define a command to rename multiple files at the same time using your te
 
 This command either works on selected files or non-hidden files in the current directory if you don't have any selection.
 
+Another very compact possibility which renames the selected items only with ``vidir`` is:
+
+```
+map <f-2> $printf "%s\n" $fx | vidir -
+```
+
 # Rename commands similar to those of ranger
 
 Recent versions of Lf provide a builtin `rename` command. It is mapped by default to `r`. You can use the default mapping and command as is, or you can extend it so it'll feel a little bit more like in ranger.
