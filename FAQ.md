@@ -37,7 +37,7 @@ This way, you would be using the same file manager in your shell and editor.
 
 # How is `lf` different than `ranger`?
 
-`ranger` is the main influence for `lf` so they should look and feel very similar. Having said that, `lf` is not a `ranger` clone and there are many differences under the hood. Below are given some of the major differences between `lf` and `ranger`. Note that this answer is highly likely to be biased towards `lf` and also some of the things mentioned here about `ranger` may not be fully accurate or up to date.
+`ranger` is the main influence for `lf` so they should look and feel very similar. Having said that, `lf` is not a `ranger` clone and there are many differences under the hood. Below are some of the major differences between `lf` and `ranger`. Note that this answer is highly likely to be biased towards `lf` and also some of the things mentioned here about `ranger` may not be fully accurate or up to date.
 
 - **`lf` is supported natively in Windows whereas `ranger` is not.**
 This means that you can use `lf` with either `cmd.exe` or `powershell`.
@@ -46,25 +46,25 @@ However, these should get better in time especially if more Windows users show i
 
 - **`lf` is a single binary without any runtime dependencies except for terminfo database whereas `ranger` is a python application that requires an installation.**
 `lf` uses [termbox-go](https://github.com/nsf/termbox-go) library for its ui, which includes terminfos of common terminals as builtin, so not even terminfo database may be necessary.
-On the other hand, having python installed in a machine is often a reasonable dependency although it can still be limiting at times.
-Most sysadmins for example need to deal with very old machines that is not updated for a long time.
-These machines sometimes have a python version that is older than a decade.
+On the other hand, having python installed in a machine is often a reasonable dependency, although it can still be limiting at times.
+Most sysadmins, for example, need to deal with very old machines that have not been updated for a long time.
+These machines sometimes version of python that is older than a decade.
 Also, in some embedded systems python may not even be available at all.
 So there will always be some systems where `ranger` dependencies are not met.
 Binary formats on the other hand are usually much more stable.
 Simply copying `lf` binary to an executable path should be enough in most cases.
 Documentation is also bundled with the binary for this purpose.
 
-- **`lf` has a fast startup and low memory footprint due to native code and static binaries whereas `ranger` startup time is usually noticable.**
-Response times has a significant effect on the user experience.
-Whether it is a command running, a website loading or getting search results, an extra 500ms can be all to alienate users.
+- **`lf` has a fast startup and low memory footprint due to native code and static binaries whereas `ranger` startup time is usually noticeable.**
+Response times have a significant effect on the user experience.
+Whether it is a command running, a website loading, or getting search results, an extra 500ms can be enough to alienate users.
 One of the most important reasons unix commands are written in a native language is to have good performance and fast startup.
 `lf` is designed to completely replace `ls` and `cd` commands.
 With this in mind, `lf` is written in a native language and tries to stay lightweight.
 Features that have a chance to cause performance slowdown are turned off by default.
 These are mostly non-issues when you work on your laptop with an SSD drive but it can be important when you are working on a spinning disk or a network storage in which latencies are significant.
 
-- **`lf` uses a server/client architecture to share file selection between multiple instances whereas `ranger` is designed to work within a single instance for file operations.**
+- **`lf` uses a server/client architecture to share file selection among multiple instances whereas `ranger` is designed to work within a single instance for file operations.**
 It is not uncommon for people to work on multiple terminals at the same time.
 This is achieved either by launching multiple terminals/tabs or by using a terminal multiplexer such as `screen` or `tmux`.
 A file manager should be able to work across these multiple instances for file operations.
