@@ -35,6 +35,11 @@ The following packages are available in the AUR.
 # choco install lf
 ```
 
+# Fedora
+
+The following copr repositories are available
+- [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/)
+
 # pkgsrc
 
 - [sysutils/lf](http://pkgsrc.se/sysutils/lf)
