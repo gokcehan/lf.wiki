@@ -176,12 +176,28 @@ map <f-2> $printf "%s\n" $fx | vidir -
 Recent versions of Lf provide a builtin `rename` command. It is mapped by default to `r`. You can use the default mapping and command as is, or you can extend it so it'll feel a little bit more like in ranger.
 
 ```
-# Unmap the default mapping so the rest of the following mapping won't collide
+# Unmap the default binding
 map r
-# Simple rename:
+# Rename the file with a completely different name
 map rc push :rename<space>
-# Rename with the filename on the command line
-map ra $lf -remote "send $id push :rename<space>$f"
-# Rename with the filename without the extension
-map re $lf -remote "send $id push :rename<space>$f<a-b><a-d>"
+# Edit the current filename
+map ra ${{
+	# get 'basename' of the selection
+	filename="${f##*/}"
+	# quote it so we won't deal with quotes in the lf -remote command
+	filename="$(printf '%q' "$filename")"
+	filename="${filename// /<space>}"
+	lf -remote "send $id push :rename<space>$filename"
+}}
+# Edit filename before the extension
+map re ${{
+	# get 'basename' of the selection
+	filename="${f##*/}"
+	# quote it so we won't deal with quotes in the lf -remote command
+	filename="$(printf '%q' "$filename")"
+	filename="${filename// /<space>}"
+	lf -remote "send $id push :rename<space>$filename<a-b><c-b>"
+}}
 ```
+
+See https://github.com/gokcehan/lf/issues/279 for more implementations.
