@@ -200,4 +200,12 @@ map re ${{
 }}
 ```
 
+The following was tested with the following shell related Lf settings:
+
+```
+set shell zsh
+set shellopts '-e:--shwordsplit'
+set ifs "\n"
+```
+
 See https://github.com/gokcehan/lf/issues/279 for more implementations.
