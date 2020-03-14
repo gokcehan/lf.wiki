@@ -209,3 +209,33 @@ set ifs "\n"
 ```
 
 See https://github.com/gokcehan/lf/issues/279 for more implementations.
+
+# Create symlinks (soft / hard)
+
+Here's a config snippet that adds a soft / hard symlinking command and mapping:
+
+```
+cmd Link %{{
+	lf -remote 'load' | while read file; do
+		if [ ! -n "${mode+1}" ]; then
+			mode="$file"
+			continue
+		fi
+		files+=("$file")
+	done
+	if [ "${#files[@]}" -le 1 ]; then
+		lf -remote "send $id echo no files to link"
+		exit 0
+	fi
+	# symbolicly copy mode is indicating a soft link
+	if [[ "$mode" == copy ]]; then
+		ln -sr $files -t .
+	# while a move mode is indicating a hard link
+	elif [[ "$mode" == move ]]; then
+		ln $files -t .
+	fi
+}}
+map P :Link
+```
+
+`P` is used for both soft and hard linking. The "cut" mode of files donates a hard link is requested, while a "copy" mode donates a soft link is requested.
