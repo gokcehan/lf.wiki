@@ -46,6 +46,8 @@ If you want to jump to a file or directory in lf using fuzzy matching, you can u
 Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
 There is a separate vim plugin [Lf.vim](https://github.com/ptzz/lf.vim) that provides more features and can be used in gvim and neovim as well.
 
+[vim-floaterm](https://github.com/voldikss/vim-floaterm#use-as-a-ranger-plugin) also provides a lf wrapper which allows to use lf in the nvim's floating window.
+
 # [cp-p](https://github.com/Naheel-Azawy/cp-p)
 
 Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic
