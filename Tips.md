@@ -239,3 +239,9 @@ map P :Link
 ```
 
 `P` is used for both soft and hard linking. The "cut" mode of files donates a hard link is requested, while a "copy" mode donates a soft link is requested.
+
+# Put lf into background
+You might be missing the possibility to put the `lf` job into the background with the default `ctrl` and `z` keys.
+```
+map <c-z> $ kill -STOP $PPID
+```
