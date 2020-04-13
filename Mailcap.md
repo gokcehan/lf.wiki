@@ -15,8 +15,8 @@ The default action is invoked with `run-mailcap file.txt`.
 We can also define alternate actions like the print action. The print action is invoked with `run-mailcap --action=print file.txt` or by the default wrapper `print file.txt`.
 In the following example we add print actions to our mailcap file with the intent to use print as a lf previewer.
 
-    video/*; mpv '%s'; print=mpv --aid=no --vid=no --sid=no '%s' | sed '/^Exiting/d';
-    audio/*; mpv '%s'; print=mpv --aid=no --vid=no --sid=no '%s' | sed '/^Exiting/d';
+    video/*; mpv '%s'; print=mpv --aid=no --vid=no --sid=no '%s' || : ;
+    audio/*; mpv '%s'; print=mpv --aid=no --vid=no --sid=no '%s' || : ;
     text/*; vim '%s'; needsterminal; print=less '%s';
 
 # lf integration
