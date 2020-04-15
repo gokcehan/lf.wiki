@@ -245,3 +245,47 @@ You might be missing the possibility to put the `lf` job into the background wit
 ```
 map <c-z> $ kill -STOP $PPID
 ```
+
+# Use `gio trash` if available
+
+On systems that use GIO (Gnome Input/Output), such as Ubuntu, this will use the `gio
+trash` command to move the currently selected items (files and dirs) to the trashcan. If
+GIO is not available, it falls back to `mv`.
+
+```
+cmd trash ${{
+    set -f
+    if gio trash 2>/dev/null; then
+        gio trash $fx
+    else
+        mkdir -p ~/.trash
+        mv $fx ~/.trash
+    fi
+}}
+```
+
+Basic use of `mv` to implement a trashcan located in the user's home dir, as in the
+fallback option here, has some noteable disadvantages:
+
+  - If the items being moved to trash are not on the same filesystem as the user's home
+  dir, they are moved between filesystems with potentially lengthy copy+delete operations.
+
+  - Items in trash take up storage in the filesystem holding the user's home dir instead
+  of the filesystem they were initially in.
+
+  - Since items with the same name will overwrite each other if they're moved to the same
+  dir, items with common names easily become overwritten and unrecoverable.
+
+  - The OS does not know that files moved to trash are probably less important to the user
+  than the user's other files, so will not suggest them for deleting when running low on
+  disk space and may included them in automated backups, etc.
+
+  - The OS does not provide any functionality that helps finding and restoring
+  accidentally deleted files to their original locations.
+
+`gio trash`, however, implements a trashcan without any of the disadvantages listed
+above. Instead of moving items across filesystems, it creates trash dirs as required on
+the filesystems where the items alread are. Items are stored with metadata containing
+original names and locations, preventing overwrites. The OS suggests deleting items from
+the trash when running low on space. Functionality for finding files that were moved to
+trash and restoring them to their original locations is available.
