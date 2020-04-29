@@ -5,7 +5,7 @@ By default there are only two icons defined for files (i.e. `🗎`) and director
 If these icons are not displayed properly, you may need to change to a different font with a more complete unicode coverage.
 
 Icons for different files can be configured using `$LF_ICONS` variable.
-Syntax for this variable is the same as `$LS_ICONS` variable.
+Syntax for this variable is the same as `$LS_COLORS` variable.
 You can define icons for different file types and extensions by exporting.
 
 Below is an example configuration that you can use as a start.
