@@ -12,6 +12,7 @@ Below is an example configuration that you can use as a start.
 You need to define and export this variable in your shell configuration file (e.g. `~/.bashrc`).
 You also need to have [Nerd Fonts](http://nerdfonts.com/) installed in your system for the following to work.
 
+```
 export LF_ICONS="\
 tw=:\
 st=:\
@@ -174,5 +175,5 @@ ex=:\
 *.pdf=:\
 *.nix=:\
 "
-
+```
 
