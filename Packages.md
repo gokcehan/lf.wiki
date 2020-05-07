@@ -38,7 +38,7 @@ The following packages are available in the AUR.
 # Fedora
 
 The following copr repositories are available
-- [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/) -- latest git is not being updated, moving to openSUSE Build Service
+- [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/) -- latest git is not being updated, in the process of moving to openSUSE Build Service
 
 # pkgsrc
 
