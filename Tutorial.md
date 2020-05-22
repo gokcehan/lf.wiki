@@ -124,7 +124,7 @@ If you installed a pre-built binary you can download these example scripts from 
 Then you need to source this file in your shell configuration file (e.g. `~/.bashrc`):
 
     LFCD="$GOPATH/src/github.com/gokcehan/lf/etc/lfcd.sh"  # source
-    LFCD="~/.config/lf/lfcd.sh"                            # pre-built binary
+    LFCD="/path/to/lfcd.sh"                                #  pre-built binary, make sure to use absolute path
     if [ -f "$LFCD" ]; then
         source "$LFCD"
     fi
