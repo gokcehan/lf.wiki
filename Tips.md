@@ -289,3 +289,20 @@ the filesystems where the items alread are. Items are stored with metadata conta
 original names and locations, preventing overwrites. The OS suggests deleting items from
 the trash when running low on space. Functionality for finding files that were moved to
 trash and restoring them to their original locations is available.
+
+# New folder with selected item(s) 
+
+A function similar to macOS Finder.app
+
+If you use `zsh`, make sure you `set shellopts '-eu:--shwordsplit'` as describe above for proper $fx split.
+
+```
+map <a-n> newfold
+
+cmd newfold ${{
+    set -f
+    read newd
+    mkdir $newd
+	mv $fx $newd
+}}
+```
