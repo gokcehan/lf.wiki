@@ -14,9 +14,9 @@ If you do not have go installed on your machine, you can grab one of the pre-bui
 These are built regularly every couple of weeks once there are some interesting new features and/or important bug fixes.
 You can use a command similar to the following to install or update a binary from the command line:
 
-    curl -L https://github.com/gokcehan/lf/releases/download/r<version>/lf-linux-amd64.tar.gz | tar xzC ~/.local/bin
+    curl -L https://github.com/gokcehan/lf/releases/latest/download/lf-linux-amd64.tar.gz | tar xzC ~/.local/bin
 
-Do not forget to change the release number (i.e. `r<version>`) to the latest release, and os (i.e. `linux`) and arch (i.e. `amd64`) values to the appropriate values for your system.
+Do not forget to change os (i.e. `linux`) and arch (i.e. `amd64`) values to the appropriate values for your system.
 Also make sure that the extracted directory (i.e. `~/.local/bin`) exists and it is in your `$PATH` variable.
 
 Lastly, you can see [packages](https://github.com/gokcehan/lf/wiki/Packages) wiki to see if there is a package available for your system.
