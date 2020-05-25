@@ -294,7 +294,7 @@ trash and restoring them to their original locations is available.
 
 A function similar to macOS Finder.app
 
-If you use `zsh`, make sure you `set shellopts '-eu:--shwordsplit'` as describe above for proper $fx split.
+If you use `zsh`, make sure you `set shellopts '-eu:--shwordsplit'` as described above for proper `$fx` split.
 
 ```
 map <a-n> newfold
@@ -303,6 +303,6 @@ cmd newfold ${{
     set -f
     read newd
     mkdir $newd
-	mv $fx $newd
+    mv $fx $newd
 }}
 ```
