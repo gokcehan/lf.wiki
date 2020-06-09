@@ -316,26 +316,30 @@ NOTE this can also be used to switch a file selection from move to copy or vice 
 WARN `$'\n'` is not POSIX compliant.
 
 ```
-cmd copy-add %{{
+cmd cut-add %{{
     files=$(lf -remote load | tail -n +2)
     newline=$'\n'
 
+    # change to $fx to add current file when no toggled
+    # files exist.
     if [ -n "$files" ]; then
-        new_files=$(echo "$files$newline$fs" | sort | uniq)
+        new_files=$(echo "$files${newline}$fs" | sort | uniq)
     else
         new_files=$fs
     fi
+    # remove empty lines from the file list, because they keep messing
+    # up the selection.
     new_files=$(echo "$new_files" | sed --quiet -e '/^$/d' -e 'p')
 
-    lf -remote "save${newline}copy${newline}${new_files}${newline}"
+    lf -remote "save${newline}move${newline}${new_files}${newline}"
     lf -remote "send $id unselect${newline}send $id sync"
 }}
 
-cmd copy-remove %{{
+cmd cut-remove %{{
     files=$(lf -remote load)
     operation=$(echo "$files" | head -n1)
 
-    if [ "$operation" != "copy" ]; then
+    if [ "$operation" != "move" ]; then
         lf -remote "send $id echoerr no files in cut list."
         exit 1
     fi
@@ -343,14 +347,20 @@ cmd copy-remove %{{
     files=$(echo "$files" | tail -n +2)
     newline=$'\n'
 
+    # change to $fx to remove current file when no toggled
+    # files exist.
     if [ -n "$files" ]; then
+        # here we want all files in $files that aren't in $fs, making sure
+        # that none of the entries in $fs are included, even when they aren't
+        # in $files. To do this we concatenate $files and $fs (twice), printing
+        # only the uniqe lines.
         new_files=$(echo "$files$newline$fs$newline$fs" | sort | uniq -u)
     else
         new_files=$files
     fi
     new_files=$(echo "$new_files" | sed --quiet -e '/^$/d' -e 'p')
 
-    lf -remote "save${newline}copy${newline}${new_files}${newline}"
+    lf -remote "save${newline}move${newline}${new_files}${newline}"
     lf -remote "send $id unselect${newline}send $id sync"
 }}
 ```
