@@ -21,6 +21,15 @@ You can copy this file to a runtime path to make this function directly availabl
 - A desktop file is provided as `lf.desktop` to add a desktop entry for lf.
 You can copy this file to an appropriate folder to make it available (e.g. `/usr/share/applications/lf.desktop`).
 
+# Alpine Linux
+
+[Package](https://pkgs.alpinelinux.org/packages?name=lf) is available in repository.
+
+Install with
+```
+# apk add lf
+```
+
 # Arch Linux
 
 The following packages are available in the AUR.
@@ -46,7 +55,7 @@ The following copr repositories are available
 
 # Void Linux
 
-[Package](https://github.com/void-linux/void-packages/blob/master/srcpkgs/lf/template) is avaliabe in repository.
+[Package](https://github.com/void-linux/void-packages/blob/master/srcpkgs/lf/template) is available in repository.
 
 Install with
 ```
