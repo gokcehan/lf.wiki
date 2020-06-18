@@ -445,7 +445,9 @@ cmd yank-basename-without-extension ${{
 }}
 ```
 
-# Share any file 256MiB limit  #returned url wil be appended to clipboard (linux) edit to pbcopy for osx
+# Share any file 256MiB limit  
+
+returned url wil be appended to clipboard (linux) edit to pbcopy for osx
 
     cmd share ${{   curl -F"file=@$fx" https://0x0.st | xclip -selection c 
     }}
