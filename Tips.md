@@ -1,4 +1,4 @@
-Most of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a posix compatible shell. You may need to adjust these to your setup accordingly.
+dMost of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a posix compatible shell. You may need to adjust these to your setup accordingly.
 
 # Dual pane single column mode
 
@@ -122,6 +122,18 @@ This command creates a single directory with the given name.
 For example, `:mkdir foo bar` creates a single directory named `foo bar`.
 
 You may also consider passing `-p` option to `mkdir` command to be able to create nested directories (e.g. `mkdir -p foo/bar` to create a directory named `foo` and then a directory named `bar` inside `foo`).
+
+## Selecting Newly Made Files
+You need to call `load` before `select` on newly made files, otherwise lf wont know the file exists and won't be able to select it. See [#165](https://github.com/gokcehan/lf/issues/165).
+
+Here's a command that makes a directory and then selects it.
+
+```
+cmd mkdir ${{
+    mkdir -p "$@"
+    lf -remote "send $id load"$'\n'"send $id select \"$@\""
+}}
+```
 
 # Use enviromental variable in command or mapping
 
