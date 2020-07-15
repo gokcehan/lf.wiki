@@ -36,6 +36,7 @@ The following packages are available in the AUR.
 
 - [lf](https://aur.archlinux.org/packages/lf/)
 - [lf-git](https://aur.archlinux.org/packages/lf-git/)
+- [lf-bin](https://aur.archlinux.org/packages/lf-bin)
 
 # Chocolatey
 
