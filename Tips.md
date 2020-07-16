@@ -463,4 +463,15 @@ returned url wil be appended to clipboard (linux) edit to pbcopy for osx
 
     cmd share ${{   curl -F"file=@$fx" https://0x0.st | xclip -selection c 
     }}
+
+# Toggle preview with the `i` key (with the `less` pager)
+In `lf` the `i` key is the default for previewing files. It is convenient to let `i` also quit the `less` pager. Hence you uses the same key to open preview and to close it, and here is how to do:
+```
+$ echo "i quit" > ~/.config/lf/less
+$ lesskey -o ~/.config/lf/less.lesskey ~/.config/lf/less
+```
+In the `lf` config activate the preview and set the preview script for less to use this cusom key binding.
+```
+set preview
+set previewer "less -k ~/.config/less.lesskey"
 ```
