@@ -8,7 +8,7 @@ If you are used to file managers with single column directory views (e.g. midnig
     set ratios 1
     set info size:time
 
-If you also want to have dual panes, you need to utilize a terminal multiplexer or your window manager. For `tmux` you may consider using a shell alias to automatically create dual panes: 
+If you also want to have dual panes, you need to utilize a terminal multiplexer or your window manager. For `tmux` you may consider using a shell alias to automatically create dual panes:
 
     alias mc='tmux split -h lf; lf'
 
@@ -137,7 +137,7 @@ cmd mkdir ${{
 
 # Use enviromental variable in command or mapping
 
-You can't use environmental (shell) variables directly in mappings and internal commands. 
+You can't use environmental (shell) variables directly in mappings and internal commands.
 You have to send variable to lf from shell scope using remote call. For example - when you want to map `g G` to `cd $GOPATH` you can use:
 
     map gG $lf -remote "send $id cd $GOPATH"
@@ -239,7 +239,7 @@ cmd Link %{{
 		lf -remote "send $id echo no files to link"
 		exit 0
 	fi
-	# symbolicly copy mode is indicating a soft link
+	# symbolically  copy mode is indicating a soft link
 	if [[ "$mode" == copy ]]; then
 		ln -sr $files -t .
 	# while a move mode is indicating a hard link
@@ -302,7 +302,7 @@ original names and locations, preventing overwrites. The OS suggests deleting it
 the trash when running low on space. Functionality for finding files that were moved to
 trash and restoring them to their original locations is available.
 
-# New folder with selected item(s) 
+# New folder with selected item(s)
 
 A function similar to macOS Finder.app
 
@@ -457,11 +457,11 @@ cmd yank-basename-without-extension ${{
 }}
 ```
 
-# Share any file 256MiB limit  
+# Share any file 256MiB limit
 
 returned url wil be appended to clipboard (linux) edit to pbcopy for osx
 
-    cmd share ${{   curl -F"file=@$fx" https://0x0.st | xclip -selection c 
+    cmd share ${{   curl -F"file=@$fx" https://0x0.st | xclip -selection c
     }}
 
 # Toggle preview with the `i` key (with the `less` pager)
