@@ -29,3 +29,8 @@ And in order to use mailcap as a previewer we just need to set the following lf 
 
     set previewer print
 
+# Alternative launcher
+
+The default way to open a file using mailcap is using the `run-mailcap` tool. It comes preinstalled on OpenBSD and is available as an [AUR package](https://aur.archlinux.org/packages/run-mailcap/). The latest version appears to be unable to cope with path containing spaces.
+
+To circumvent this issue an alternative implementation can be used. The [`run-mailcap-rs`](https://github.com/cglindkamp/run-mailcap-rs) is a recent Rust rewrite of `run-mailcap` and can handle paths with spaces without problems.
