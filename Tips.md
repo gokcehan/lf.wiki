@@ -227,25 +227,27 @@ See https://github.com/gokcehan/lf/issues/279 for more implementations.
 Here's a config snippet that adds a soft / hard symlinking command and mapping:
 
 ```
+# y (select for copy) and P to paste soft-link
+# d (select for cut) and P to paste hard-link
 cmd Link %{{
-	lf -remote 'load' | while read file; do
-		if [ ! -n "${mode+1}" ]; then
-			mode="$file"
-			continue
-		fi
-		files+=("$file")
-	done
-	if [ "${#files[@]}" -le 1 ]; then
-		lf -remote "send $id echo no files to link"
-		exit 0
-	fi
-	# symbolically  copy mode is indicating a soft link
-	if [[ "$mode" == copy ]]; then
-		ln -sr $files -t .
-	# while a move mode is indicating a hard link
-	elif [[ "$mode" == move ]]; then
-		ln $files -t .
-	fi
+    for file in $(lf -remote 'load'); do
+        if [ ! -n "${mode+1}" ]; then
+            mode="$file"
+            continue
+        fi
+        files+=("$file")
+    done
+    if [ "${#files[@]}" -lt 1 ]; then
+        lf -remote "send $id echo no files to link files: ${files}"
+        exit 0
+    fi
+    # symbolically  copy mode is indicating a soft link
+    if [[ "$mode" == copy ]]; then
+        ln -sr $files -t .
+    # while a move mode is indicating a hard link
+    elif [[ "$mode" == move ]]; then
+        ln $files -t .
+    fi
 }}
 map P :Link
 ```
