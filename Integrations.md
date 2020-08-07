@@ -50,24 +50,9 @@ There is a separate vim plugin [Lf.vim](https://github.com/ptzz/lf.vim) that pro
 
 # [cp-p](https://github.com/Naheel-Azawy/cp-p)
 
-Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic
+Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic. This also shows the speed and the ETA.
 
-    # pasting done right
-    cmd paste ${{
-        send="while read -r line; do lf -remote \"send $id echo \$line\"; done && lf -remote 'send reload'"
-        load=$(lf -remote 'load')
-        mode=$(echo "$load" | sed -n '1p')
-        srcF=$(mktemp)
-        echo "$load" | sed '1d' > "$srcF"
-        s='' && [ ! -w . ] && s='sudo'
-        case "$mode" in
-            copy) cmd='cp-p';; move) cmd='mv-p';;
-        esac
-        cmd="$cmd --new-line"
-        $s sh -c "$cmd --backup=numbered -F \"$srcF\" . | $send && rm -f \"$srcF\" &"
-        lf -remote 'send load'
-        lf -remote 'send clear'
-    }}
+    cmd paste $cp-p --lf-paste $id
 
 # [archivemount](https://github.com/cybernoid/archivemount)
 
