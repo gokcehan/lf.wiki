@@ -54,13 +54,13 @@ This way, you would be using the same file manager in your shell and editor.
 Note that there are still some rough edges in Windows as some features are designed with a Unix system in mind.
 However, these should get better in time especially if more Windows users show interest in the project.
 
-- **`lf` is a single binary without any runtime dependencies except for terminfo database whereas `ranger` is a python application that requires an installation.**
+- **`lf` is a single binary without any runtime dependencies except for terminfo database whereas `ranger` is a Python application that requires an installation.**
 
     `lf` uses [termbox-go](https://github.com/nsf/termbox-go) library for its ui, which includes terminfos of common terminals as builtin, so not even terminfo database may be necessary.
-On the other hand, having python installed in a machine is often a reasonable dependency, although it can still be limiting at times.
+On the other hand, having Python installed in a machine is often a reasonable dependency, although it can still be limiting at times.
 Most sysadmins, for example, need to deal with very old machines that have not been updated for a long time.
-These machines sometimes version of python that is older than a decade.
-Also, in some embedded systems python may not even be available at all.
+These machines sometimes version of Python that is older than a decade.
+Also, in some embedded systems Python may not even be available at all.
 So there will always be some systems where `ranger` dependencies are not met.
 Binary formats on the other hand are usually much more stable.
 Simply copying `lf` binary to an executable path should be enough in most cases.
@@ -84,7 +84,7 @@ A file manager should be able to work across these multiple instances for file o
 For this purpose, `lf` launches a server process in the background when you run it the first time.
 Server listens and records file selections so that you can copy files in one instance and paste in another.
 
-- **`lf` is configurable with shell commands whereas `ranger` is configurable with python.**
+- **`lf` is configurable with shell commands whereas `ranger` is configurable with Python.**
 
     For many people, shell is the most practical language to deal with files, so it makes sense to use it for scripting your file manager as well.
 `lf` implements a simple configuration syntax to let users define shell commands and optionally assign keys to these commands.
