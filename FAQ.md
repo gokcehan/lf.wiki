@@ -95,14 +95,14 @@ Learning curve of these features should be minimum, so users familiar with shell
 
 - **`ranger` has more user friendly features whereas `lf` skips some tricky features that are difficult to maintain**.
 
-    Copying files may sound easy at first but one needs to consider many edge cases to get it right at all times.
+    Copying files may sound easy at first, but one needs to consider many edge cases to get it right at all times.
 For this reason, go language does not include a file copying function in its standard library.
-For the same reason, `lf` delegates file copying and moving operations to the underlying `cp` and `mv` commands (`robocopy` on windows).
-Consequently, since these commands do not include backup options in POSIX standard, `lf` simply tries to skip existing files by default to comply with the standard.
+For the same reason, `lf` delegates file copying and moving operations to the underlying `cp` and `mv` commands (`robocopy` on Windows).
+Consequently, since these commands do not include backup options in the POSIX standard, `lf` simply tries to skip existing files by default to comply with the standard.
 Similarly, `lf` does not show a progress bar for file copying by default.
 Note that it is still possible to use the backup option of `cp` and `mv` if you have the GNU implementations and show progress information supplied by `rsync` by altering the default file copying implementation.
 Another feature that is currently on hold in `lf` is monitoring the file system for changes to update the file list automatically.
-Each operating system have a different implementation for file system monitoring and go language does not provide a common api in the standard library for maintenance reasons.
+Each operating system has a different implementation for file system monitoring, and go language does not provide a common API in the standard library for maintenance reasons.
 
 - **`ranger` has more things builtin whereas `lf` is more barebones.**
 
