@@ -40,3 +40,6 @@ The default way to open a file using mailcap is using the `run-mailcap` tool. It
 
 ## `run-mailcap-rs`
 The [`run-mailcap-rs`](https://github.com/cglindkamp/run-mailcap-rs) is a recent Rust rewrite of `run-mailcap`. It needs `rust`, but doesn't depend on the `debianutils` package.
+
+## `mopen`
+The [`mopen`](https://github.com/gokcehan/mopen) Python script leverages the Python mailcap module to do the heavy lifting. It also doesn't depend on `debianutils`.
