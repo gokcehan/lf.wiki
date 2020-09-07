@@ -29,6 +29,11 @@ And in order to use mailcap as a previewer we just need to set the following lf 
 
     set previewer print
 
+# Troubleshooting
+
+- `run-mailcap` hangs when opening paths that contain spaces.
+  - Check whether `tempfile` utility is present on your system. It is provided by the `debianutils` package.
+
 # Alternative launcher
 
 The default way to open a file using mailcap is using the `run-mailcap` tool. It comes preinstalled on OpenBSD and is available as an [AUR package](https://aur.archlinux.org/packages/run-mailcap/). The latest version appears to be unable to cope with path containing spaces.
