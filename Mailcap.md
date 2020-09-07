@@ -34,8 +34,9 @@ And in order to use mailcap as a previewer we just need to set the following lf 
 - `run-mailcap` hangs when opening paths that contain spaces.
   - Check whether `tempfile` utility is present on your system. It is provided by the `debianutils` package.
 
-# Alternative launcher
+# Alternative launchers
 
-The default way to open a file using mailcap is using the `run-mailcap` tool. It comes preinstalled on OpenBSD and is available as an [AUR package](https://aur.archlinux.org/packages/run-mailcap/). The latest version appears to be unable to cope with path containing spaces.
+The default way to open a file using mailcap is using the `run-mailcap` tool. It comes preinstalled on OpenBSD and is available as an [AUR package](https://aur.archlinux.org/packages/run-mailcap/). It depends on the `debianutils` package which can be cumbersome to install on some non-Debian systems. Luckily, there are alternatives.
 
-To circumvent this issue an alternative implementation can be used. The [`run-mailcap-rs`](https://github.com/cglindkamp/run-mailcap-rs) is a recent Rust rewrite of `run-mailcap` and can handle paths with spaces without problems.
+## `run-mailcap-rs`
+The [`run-mailcap-rs`](https://github.com/cglindkamp/run-mailcap-rs) is a recent Rust rewrite of `run-mailcap`. It needs `rust`, but doesn't depend on the `debianutils` package.
