@@ -21,7 +21,7 @@ In the following example we add print actions to our mailcap file with the inten
 
 # lf integration
 
-In order to use mailcap as a launcher we just need to set the following environment variable:
+In order to use mailcap as a launcher we need to define a [custom `open` command](https://github.com/gokcehan/lf/blob/master/etc/lfrc.example#L34) and set the following environment variable:
 
     OPENER=run-mailcap
 
