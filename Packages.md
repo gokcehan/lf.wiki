@@ -47,7 +47,7 @@ The following packages are available in the AUR.
 
 # Debian/Ubuntu
 
-- [home:Provessor/lf](https://software.opensuse.org//download.html?project=home%3AProvessor&package=lf) is only available for Debian Bullseye and above and Ubuntu 20.04 and above; it also only packages the latest git
+- [home:Provessor/lf](https://software.opensuse.org//download.html?project=home%3AProvessor&package=lf) is only available for Debian Bullseye and above and Ubuntu 20.04 and above; it also only packages the latest git due to missing dependencies for earlier versions.
 
 # Fedora
 
@@ -57,7 +57,7 @@ The following copr repositories are available
 # Mageia
 
 For Cauldron only: 
-- [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/)
+- [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/) -- can't be updated past r16 currently, missing many dependencies.
 
 # pkgsrc
 
