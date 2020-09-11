@@ -504,3 +504,49 @@ cmd select-dirs ${{
         xargs -d '\n' -r -I{} lf -remote "send $id toggle {}"
 }}
 ```
+
+# Show current directory in window title
+
+This is useful if you e.g. want to use [rofi](https://github.com/davatorium/rofi) to search for specific instance of lf.
+
+In shell you could change the title of your terminal to current directory with
+
+```sh
+printf "\033]0; $PWD\007"
+```
+
+However, it's not a standard, so it doesn't work in some terminals. I found it working in [alacritty](https://github.com/alacritty/alacritty), [st](http://st.suckless.org/), [kitty](https://github.com/kovidgoyal/kitty) and [rxvt-unicode](http://software.schmorp.de/pkg/rxvt-unicode.html), but not in e.g. KDE's [konsole](https://konsole.kde.org/) (haven't tested others).
+
+We could utilize this escape sequence in lf via special `on-cd` command, which runs when directory is changed.
+
+```sh
+cmd on-cd &{{
+    # '&' commands run silently in background (which is what is we want here),
+    # but are not connected to stdout.
+    # To make sure our escape sequence still reaches stdout we pipe it to /dev/tty
+    printf "\033]0; $PWD\007" > /dev/tty
+}}
+
+# also run at startup
+on-cd
+```
+
+If you want to show `~` instead of `/home/username`, change printf line to
+
+```sh
+printf "\033]0; $(pwd | sed "s|$HOME|~|")\007" > /dev/tty
+```
+
+It might also be useful to show a program name.
+
+```sh
+printf "\033]0; $(pwd | sed "s|$HOME|~|") - lf\007" > /dev/tty
+```
+
+<details>
+  <summary>demo of the first version</summary>
+
+  ![demo gif](https://user-images.githubusercontent.com/14999778/92522474-73488400-f227-11ea-9300-5daf537d6291.gif)
+
+  (it actually changes instantly, i just pull updates only once per second)
+</details>
