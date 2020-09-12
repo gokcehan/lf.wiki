@@ -521,7 +521,7 @@ We could utilize this escape sequence in lf via special `on-cd` command, which r
 
 ```sh
 cmd on-cd &{{
-    # '&' commands run silently in background (which is what is we want here),
+    # '&' commands run silently in background (which is what we want here),
     # but are not connected to stdout.
     # To make sure our escape sequence still reaches stdout we pipe it to /dev/tty
     printf "\033]0; $PWD\007" > /dev/tty
