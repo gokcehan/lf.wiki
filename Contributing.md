@@ -48,3 +48,7 @@ Adding a new command usually requires the following steps:
 - Add command name to `Reference` section in `doc.go`
 - Run `go generate` to update the documentation
 - Commit your changes and send a pull request
+
+# Platform specific code
+
+There are two files named `os.go` and `os_windows.go` for unix and windows specific code respectively. If you add something to either of these files but not the other, you probably break the build for the other platform. If your addition works the same in both platforms, your addition probably belongs to `main.go` instead.
