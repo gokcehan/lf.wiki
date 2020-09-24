@@ -2,16 +2,28 @@
 
 If you have go installed on your machine and want to build `lf` yourself from the source, you can use the following command:
 
-    go get -u github.com/gokcehan/lf
+    env CGO_ENABLED=0 GO111MODULE=on go get -u -ldflags="-s -w" github.com/gokcehan/lf
 
-Make sure `$GOPATH/bin` is in your `$PATH` variable.
-Master branch is rarely broken so this method should often be safe though new features may not always work as expected.
-If you like to build a static stripped binary for faster startup, you can modify the command as follows:
+Make sure you are not inside a directory with a Go module when you run this command and also `$GOPATH/bin` is in your `$PATH` variable.
 
-    env CGO_ENABLED=0 go get -u -ldflags="-s -w" github.com/gokcehan/lf
+On Windows, you need to modify this command to set environment variables properly depending on your shell.
+
+On `cmd`, you can use:
+
+    set CGO_ENABLED=0
+    set GO111MODULE=on
+    go get -u -ldflags="-s -w" github.com/gokcehan/lf
+
+On `powershell`, you can use:
+
+    $env:CGO_ENABLED = '0'
+    $env:GO111MODULE = 'on'
+    go get -u -ldflags="-s -w" github.com/gokcehan/lf
+
+Master branch is rarely broken so building from source should often be safe though new features may not always work as expected.
 
 If you do not have go installed on your machine, you can grab one of the pre-built binaries from [releases](https://github.com/gokcehan/lf/releases) section.
-These are built regularly every couple of weeks once there are some interesting new features and/or important bug fixes.
+These are built regularly every couple of months once there are some interesting new features and/or important bug fixes.
 You can use a command similar to the following to install or update a binary from the command line:
 
     curl -L https://github.com/gokcehan/lf/releases/latest/download/lf-linux-amd64.tar.gz | tar xzC ~/.local/bin
@@ -20,7 +32,7 @@ Do not forget to change os (i.e. `linux`) and arch (i.e. `amd64`) values to the 
 Also make sure that the extracted directory (i.e. `~/.local/bin`) exists and it is in your `$PATH` variable.
 
 Lastly, you can see [packages](https://github.com/gokcehan/lf/wiki/Packages) wiki to see if there is a package available for your system.
-Packages can be prefered since they may be easier to install and new versions are installed when you update your system.
+Packages can be preferred since they may be easier to install and new versions are installed when you update your system.
 Also some of the instructions given below may already be available with a package.
 
 # Basics
