@@ -121,17 +121,14 @@ You can also join arguments with space characters to avoid the need to quote arg
 This command creates a single directory with the given name.
 For example, `:mkdir foo bar` creates a single directory named `foo bar`.
 
-You may also consider passing `-p` option to `mkdir` command to be able to create nested directories (e.g. `mkdir -p foo/bar` to create a directory named `foo` and then a directory named `bar` inside `foo`).
+You can also consider passing `-p` option to `mkdir` command to be able to create nested directories (e.g. `mkdir -p foo/bar` to create a directory named `foo` and then a directory named `bar` inside `foo`).
 
-## Selecting Newly Made Files
-You need to call `load` before `select` on newly made files, otherwise lf wont know the file exists and won't be able to select it. See [#165](https://github.com/gokcehan/lf/issues/165).
-
-Here's a command that makes a directory and then selects it.
+If you want to select the new directory afterwards, you can call a remote `select` command as such:
 
 ```
-cmd mkdir ${{
+cmd mkdir %{{
     mkdir -p "$@"
-    lf -remote "send $id load"$'\n'"send $id select \"$@\""
+    lf -remote "send $id select \"$@\""
 }}
 ```
 
