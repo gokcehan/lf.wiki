@@ -39,7 +39,7 @@ By default `lf` saves the names of files to be copied or moved on the server fir
 
 # Make backups when copying or moving
 
-Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, so the builtin `paste` command just skips existing files. However, if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
+Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
 
     cmd paste %{{
         load=$(lf -remote 'load')
