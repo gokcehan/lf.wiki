@@ -17,6 +17,23 @@ autojump can be used to jump to a directory in lf that contains a given string:
 
 Note that autojump relies on shell prompts to build and update its database, so it will only be updated when you run commands outside of lf or exit from `lfcd` function.
 
+# Fast change dir with [fasd](https://github.com/clvv/fasd) 
+Get folder navigation to the next level with fasd
+
+Update your lfrc with below code:
+
+    cmd fasd_dir ${{
+       res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty)"
+       if [ -f "$res" ]; then
+          cmd="select"
+       elif [ -d "$res" ]; then
+          cmd="cd"
+       fi
+     lf -remote "send $id $cmd \"$res\""
+     }}
+
+    map go :fasd_dir
+
 # [fzf](https://github.com/junegunn/fzf)
 
 You can bind keys in lf to your usual fzf commands:
