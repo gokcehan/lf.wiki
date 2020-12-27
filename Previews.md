@@ -1,7 +1,112 @@
-# Image Preview
->In order for this to work you need `w3m` installed.
+# Image Previews
+### With [Überzug](https://github.com/seebye/ueberzug)
 
-Make file named `draw_img.sh` and place it in `lf` configuration folder with code below.
+If you wish to use Überzug for image previews, it is necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your PATH:
+```sh
+#!/bin/sh
+set -e
+
+if [ -n "$DISPLAY" ]; then
+  export FIFO_UEBERZUG="${TMPDIR:-/tmp}/lf-ueberzug-$$"
+
+  cleanup() {
+    exec 3>&-
+    rm "$FIFO_UEBERZUG"
+  }
+
+  mkfifo "$FIFO_UEBERZUG"
+  ueberzug layer -s <"$FIFO_UEBERZUG" &
+  exec 3>"$FIFO_UEBERZUG"
+  trap cleanup EXIT
+
+  if ! [ -d "$HOME/.cache/lf" ]; then
+    mkdir -p "$HOME/.cache/lf"
+  fi
+
+  lf "$@" 3>&-
+else
+  exec lf "$@"
+fi
+```
+Make sure the file is executable. Using a preview cache in `~/.cache/lf` is optional. You may remove those lines if you don't need them, but take note that the previewer script must also be modified so as not to use an image cache as well.
+
+Now, make a file named `draw_img.sh` in the `lf` configuration folder with the contents below:
+```sh
+#!/bin/sh
+if [ -n "$FIFO_UEBERZUG" ]; then
+  path="$(printf '%s' "$1" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+  printf '{"action": "add", "identifier": "preview", "x": %d, "y": %d, "width": %d, "height": %d, "scaler": "contain", "scaling_position_x": 0.5, "scaling_position_y": 0.5, "path": "%s"}\n' \
+    "$4" "$5" "$2" "$3" "$1" >"$FIFO_UEBERZUG"
+fi
+```
+And also a file named `clear_img.sh` in the `lf` configuration folder:
+```sh
+#!/bin/sh
+if [ -n "$FIFO_UEBERZUG" ]; then
+  printf '{"action": "remove", "identifier": "preview"}\n' >"$FIFO_UEBERZUG"
+fi
+```
+
+It will now be necessary to modify your previewer script to call our `draw_img.sh` script. Your previewer script may look like this:
+```sh
+#!/bin/sh
+draw() {
+  ~/.config/lf/draw_img.sh "$@"
+  exit 1
+}
+
+hash() {
+  printf '%s/.cache/lf/%s' "$HOME" \
+    "$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f "$1")" | sha256sum | awk '{print $1}')"
+}
+
+cache() {
+  if [ -f "$1" ]; then
+    draw "$@"
+  fi
+}
+
+file="$1"
+shift
+
+if [ -n "$FIFO_UEBERZUG" ]; then
+  case "$(file -Lb --mime-type -- "$file")" in
+    image/*)
+      orientation="$(identify -format '%[EXIF:Orientation]\n' -- "$file")"
+      if [ -n "$orientation" ] && [ "$orientation" != 1 ]; then
+        cache="$(hash "$file").jpg"
+        cache "$cache" "$@"
+        convert -- "$file" -auto-orient "$cache"
+        draw "$cache" "$@"
+      else
+        draw "$file" "$@"
+      fi
+      ;;
+    video/*)
+      cache="$(hash "$file").jpg"
+      cache "$cache" "$@"
+      ffmpegthumbnailer -i "$file" -o "$cache" -s 0
+      draw "$cache" "$@"
+      ;;
+  esac
+fi
+
+file -Lb -- "$1" | fold -s -w "$width"
+exit 0
+```
+Take note that the `draw()` function exits with code 1. This is to signal `lf` not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again. 
+
+Now place the following lines in your lfrc:
+```
+set previewer ~/.config/lf/previewer.sh
+set cleaner ~/.config/lf/clear_img.sh
+```
+
+More extensive examples are available at https://github.com/neeshy/lfimg and https://github.com/cirala/lfimg
+
+### With w3mimgdisplay
+
+Make a file named `draw_img.sh` in the `lf` configuration folder with the contents below.
 ```sh
 #!/usr/bin/env bash
 
@@ -71,19 +176,20 @@ printf '6;%s;%s;%s;%s\n3;' \
 
 clear_screen
 ```
-Add proper mapping to `lfrc`
+Now add key mappings corresponding to the script.
+
+### As key mappings
+If you only want to preview images on a case by case basis, you may map the `draw_img.sh` script to a key:
 ```
-map - $/path/to/draw_img.sh $f
+map - $~/.config/lf/draw_img.sh "$f"
 ```
 
-# Video Preview
->[Image Preview](https://github.com/gokcehan/lf/wiki/Previews#image-preview) must be configured & `ffmpegthumbnailer` must be installed.
-
-Add this to lfrc
+And likewise for video previews:
 ```
 cmd video_preview ${{
-    CACHE=$(mktemp /tmp/thumb_cache.XXXXX)
-    ffmpegthumbnailer -i "$f" -o $CACHE -s 0
-    /path/to/draw_img.sh $CACHE && rm $CACHE
+    cache="$(mktemp "${TMPDIR:-/tmp}/thumb_cache.XXXXX")"
+    ffmpegthumbnailer -i "$f" -o "$cache" -s 0
+    ~/.config/lf/draw_img.sh "$cache"
 }}
 map + :video_preview
+```
