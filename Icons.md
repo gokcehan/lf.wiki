@@ -10,7 +10,7 @@ You can define icons for different file names and types using this variable.
 
 Below is an example configuration that you can use as a start.
 You need to define and export this variable in your shell configuration file (e.g. `~/.bashrc`).
-You may want to keep it in a separate file and source it in your shell configuration file (e.g. `[ -f "/path/to/icons" ] && source "/path/to/icons").
+You may want to keep it in a separate file and source it in your shell configuration file (e.g. `[ -f "/path/to/icons" ] && source "/path/to/icons"`).
 You also need to have [Nerd Fonts](http://nerdfonts.com/) installed in your system for the following to work.
 
 ```
