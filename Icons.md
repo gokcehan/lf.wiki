@@ -178,3 +178,32 @@ ex=:\
 "
 ```
 
+## A config file
+
+Some users may not like having to fill their bashrc' with extrenuous icon declarations. While there has been some talk about adding a configuration file (see [#286](https://github.com/gokcehan/lf/issues/286)), current users can hack together a config-file using an extra sed process. For example see [here](https://github.com/mohkale/dotfiles/blob/14b7e64f44ddc594b168ef9e52438cfffccf395b/core/diricons).
+
+```bash
+LF_ICONS=$(sed ~/.config/diricons \
+            -e '/^[ \t]*#/d'       \
+            -e '/^[ \t]*$/d'       \
+            -e 's/[ \t]\+/=/g'     \
+            -e 's/$/ /')
+LF_ICONS=${LF_ICONS//$'\n'/:}
+export LF_ICONS
+```
+
+This opens the file at `~/.config/diricons` and uses sed to strip comments (a comment is defined as any amount of leading whitespace from the start of the line plus # character) and trailing whitespace. This script then treats the first word of each remaining line as an icon pattern and the rest of the line as the icon value. The last sed expression above appends an extra trailing space to each icon (just because most of the icons I use are wide-spaced, you may want to remove this if you find the spacing extrenuous). Lastly we use bash substitution to (`LF_ICONS=${LF_ICONS//$'\n'/:}`) to replace each trailing linebreak with a PATH seperator. The end result is a string matching the LF_ICONS format.
+
+WARN: If you're using a non-bash like shell the substitution will fail. You can instead replace it with an extra `tr '\n' :` call.
+
+For example if ~/.config/diricons looks like this:
+
+```
+foo bar
+baz      bag
+     # hello world
+# can you believe it
+bam # boom
+```
+
+LF_ICONS will end up looking like `foo=bar:baz=bag:bam=# boom`.
