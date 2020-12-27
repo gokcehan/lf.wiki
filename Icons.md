@@ -6,10 +6,11 @@ If these icons are not displayed properly, you may need to change to a different
 
 Icons for different files can be configured using `$LF_ICONS` variable.
 Syntax for this variable is the same as `$LS_COLORS` variable.
-You can define icons for different file types and extensions by exporting.
+You can define icons for different file names and types using this variable.
 
 Below is an example configuration that you can use as a start.
 You need to define and export this variable in your shell configuration file (e.g. `~/.bashrc`).
+You may want to keep it in a separate file and source it in your shell configuration file (e.g. `[ -f "/path/to/icons" ] && source "/path/to/icons").
 You also need to have [Nerd Fonts](http://nerdfonts.com/) installed in your system for the following to work.
 
 ```
