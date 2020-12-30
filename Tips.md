@@ -1,5 +1,11 @@
 Most of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a posix compatible shell. You may need to adjust these to your setup accordingly.
 
+# Enable Borders
+
+If you want to have borders around the columns:
+    
+    set drawbox
+
 # Dual pane single column mode
 
 If you are used to file managers with single column directory views (e.g. midnight commander or far manager), there are a few settings you can use to get a similar feeling:
