@@ -232,27 +232,22 @@ Here's a config snippet that adds a soft / hard symlinking command and mapping:
 ```
 # y (select for copy) and P to paste soft-link
 # d (select for cut) and P to paste hard-link
-cmd Link %{{
-    for file in $(lf -remote 'load'); do
-        if [ ! -n "${mode+1}" ]; then
-            mode="$file"
-            continue
-        fi
-        files+=("$file")
-    done
-    if [ "${#files[@]}" -lt 1 ]; then
-        lf -remote "send $id echo no files to link files: ${files}"
-        exit 0
-    fi
-    # symbolically  copy mode is indicating a soft link
-    if [[ "$mode" == copy ]]; then
-        ln -sr $files -t .
+cmd link %{{
+  set -- $(lf -remote load)
+  mode="$1"
+  shift
+  if [ "$#" -lt 1 ]; then
+    lf -remote "send $id echo no files to link"
+    exit 0
+  fi
+  case "$mode" in
+    # symbolically copy mode is indicating a soft link
+    copy) ln -sr -t . -- "$@";;
     # while a move mode is indicating a hard link
-    elif [[ "$mode" == move ]]; then
-        ln $files -t .
-    fi
+    move) ln -t . -- "$@";;
+  esac
 }}
-map P :Link
+map P :link
 ```
 
 `P` is used for both soft and hard linking. The "cut" mode of files donates a hard link is requested, while a "copy" mode donates a soft link is requested.
