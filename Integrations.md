@@ -80,13 +80,13 @@ It is also possible to define commands with arguments to use with fzf:
 If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
 
     cmd fzf_jump ${{
-       res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location')"
-       if [ -f "$res" ]; then
-         cmd="select"
-       elif [ -d "$res" ]; then
-         cmd="cd"                                                       
-       fi
-    lf -remote "send $id $cmd \"$res\""
+        res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location' | sed 's/\\/\\\\/g;s/"/\\"/g')"
+        if [ -d "$res" ]; then
+            cmd="cd"
+        else 
+            cmd="select"                                                       
+        fi
+        lf -remote "send $id $cmd \"$res\""
     }}
     map <c-f> :fzf_jump
 
