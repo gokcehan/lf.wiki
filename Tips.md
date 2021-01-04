@@ -48,16 +48,15 @@ By default `lf` saves the names of files to be copied or moved on the server fir
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
 
     cmd paste %{{
-        load=$(lf -remote 'load')
-        mode=$(echo "$load" | sed -n '1p')
-        list=$(echo "$load" | sed '1d')
-        if [ $mode = 'copy' ]; then
-            cp -r --backup=numbered $list .
-        elif [ $mode = 'move' ]; then
-            mv --backup=numbered $list .
-        fi
-        lf -remote 'send load'
-        lf -remote 'send clear'
+        set -- $(lf -remote load)
+        mode="$1"
+        shift
+        case "$mode" in
+            copy) cp -r --backup=numbered -- "$@" .;;
+            move) mv --backup=numbered -- "$@" .;;
+        esac
+        lf -remote "send load"
+        lf -remote "send clear"
     }}
 
 See `man cp` or `man mv` for more information.
@@ -67,16 +66,15 @@ See `man cp` or `man mv` for more information.
 You can define an asynchronous paste command to do file copying and moving asynchronously:
 
     cmd paste &{{
-        load=$(lf -remote 'load')
-        mode=$(echo "$load" | sed -n '1p')
-        list=$(echo "$load" | sed '1d')
-        if [ $mode = 'copy' ]; then
-            cp -rn $list .
-        elif [ $mode = 'move' ]; then
-            mv -n $list .
-        fi
-        lf -remote 'send load'
-        lf -remote 'send clear'
+        set -- $(lf -remote load)
+        mode="$1"
+        shift
+        case "$mode" in
+            copy) cp -rn -- "$@" .;;
+            move) mv -n -- "$@" .;;
+        esac
+        lf -remote "send load"
+        lf -remote "send clear"
     }}
 
 You can also define this command with a different name (e.g. `cmd paste-async &{{ .. }}`) and then bind it to a different key (e.g. `map P paste-async`) to use it selectively.
@@ -86,20 +84,21 @@ You can also define this command with a different name (e.g. `cmd paste-async &{
 You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
 
     cmd paste &{{
-        load=$(lf -remote 'load')
-        mode=$(echo "$load" | sed -n '1p')
-        list=$(echo "$load" | sed '1d')
-        if [ $mode = 'copy' ]; then
-            rsync -av --ignore-existing --progress $list . \
-            | stdbuf -i0 -o0 -e0 tr '\r' '\n' \
-            | while read line; do
-                lf -remote "send $id echo $line"
-            done
-        elif [ $mode = 'move' ]; then
-            mv -n $list .
-        fi
-        lf -remote 'send load'
-        lf -remote 'send clear'
+        set -- $(lf -remote load)
+        mode="$1"
+        shift
+        case "$mode" in
+            copy)
+                rsync -av --ignore-existing --progress -- "$@" . |
+                stdbuf -i0 -o0 -e0 tr '\r' '\n' |
+                while IFS= read -r line; do
+                    lf -remote "send $id echo $line"
+                done
+                ;;
+            move) mv -n -- "$@" .;;
+        esac
+        lf -remote "send load"
+        lf -remote "send clear"
     }}
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
