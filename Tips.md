@@ -233,19 +233,19 @@ Here's a config snippet that adds a soft / hard symlinking command and mapping:
 # y (select for copy) and P to paste soft-link
 # d (select for cut) and P to paste hard-link
 cmd link %{{
-  set -- $(lf -remote load)
-  mode="$1"
-  shift
-  if [ "$#" -lt 1 ]; then
-    lf -remote "send $id echo no files to link"
-    exit 0
-  fi
-  case "$mode" in
-    # symbolically copy mode is indicating a soft link
-    copy) ln -sr -t . -- "$@";;
-    # while a move mode is indicating a hard link
-    move) ln -t . -- "$@";;
-  esac
+    set -- $(lf -remote load)
+    mode="$1"
+    shift
+    if [ "$#" -lt 1 ]; then
+        lf -remote "send $id echo no files to link"
+        exit 0
+    fi
+    case "$mode" in
+        # symbolically copy mode is indicating a soft link
+        copy) ln -sr -t . -- "$@";;
+        # while a move mode is indicating a hard link
+        move) ln -t . -- "$@";;
+    esac
 }}
 map P :link
 ```
