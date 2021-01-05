@@ -380,7 +380,7 @@ cmd cut-remove %{{
 
 # Yank paths into your clipboard
 
-the following commands each use xclip to copy files onto your clipboard. This depends on xclip so it probably won't work on windows. I suggest anyone who wants to use it cross platform create a script to automate platform dependent clipboard tools and then replace `xclip` below with that script.
+the following commands each use xclip to copy files onto your clipboard. This depends on xclip so it probably won't work on windows. I suggest anyone who wants to use it cross platform create a script to automate platform dependent clipboard tools and then replace `xclip` below with that script. These commands strip the trailing line break.
 
 ```
 cmd yank-dirname $dirname -- "$f" | head -c-1 | xclip -i -selection clipboard
