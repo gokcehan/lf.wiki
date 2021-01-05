@@ -383,7 +383,7 @@ cmd cut-remove %{{
 the following commands each use xclip to copy files onto your clipboard. This depends on xclip so it probably won't work on windows. I suggest anyone who wants to use it cross platform create a script to automate platform dependent clipboard tools and then replace `xclip` below with that script.
 
 ```
-cmd yank-dirname $dirname -- "$f" | tr -d '\n' | xclip -i -selection clipboard
+cmd yank-dirname $dirname -- "$f" | head -c-1 | xclip -i -selection clipboard
 
 cmd yank-path $printf '%s' "$fx" | xclip -i -selection clipboard
 
