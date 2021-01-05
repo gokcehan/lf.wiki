@@ -384,9 +384,7 @@ the following commands each use xclip to copy files onto your clipboard. This de
 
 ```
 cmd yank-dirname $dirname -- "$f" | head -c-1 | xclip -i -selection clipboard
-
 cmd yank-path $printf '%s' "$fx" | xclip -i -selection clipboard
-
 cmd yank-basename $basename -a -- $fx | head -c-1 | xclip -i -selection clipboard
 
 cmd yank-basename-without-extension ${{
@@ -408,6 +406,18 @@ cmd yank-basename-without-extension ${{
       if [ -n "$fs" ]; then cat; else tr -d '\n'; fi |
       xclip -i -selection clipboard
 }}
+```
+
+Here's an alternative implementation of `yank-basename-without-extension`
+
+```
+cmd yank-basename-without-extension &basename -a -- $fx | rev | cut -d. -f2- | rev | head -c-1 | xclip -i -selection clipboard
+```
+
+Here's another implementation which treats any character after the first "." as part of the extension.
+
+```
+cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-1 | xclip -i -selection clipboard
 ```
 
 # Ranger's open_with
