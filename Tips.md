@@ -39,8 +39,8 @@ You can also define this as a named command (e.g. `cmd recol &{{ .. }}`) and the
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and paste them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
 
-    map y %cp -ri $fs .
-    map d %mv -i $fs .
+    map y %cp -ri -- $fs .
+    map d %mv -i -- $fs .
     map p
 
 # Make backups when copying or moving
