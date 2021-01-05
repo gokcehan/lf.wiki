@@ -102,7 +102,10 @@ set previewer ~/.config/lf/previewer.sh
 set cleaner ~/.config/lf/clear_img.sh
 ```
 
-More extensive examples are available at https://github.com/neeshy/lfimg and https://github.com/cirala/lfimg
+More extensive examples are available at the following repositories:
+  * https://github.com/neeshy/lfimg
+  * https://github.com/slavistan/lf-gadgets/tree/master/lf-ueberzug
+  * https://github.com/cirala/lfimg
 
 ### With w3mimgdisplay
 
