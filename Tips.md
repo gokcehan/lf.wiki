@@ -410,6 +410,25 @@ cmd yank-basename-without-extension ${{
 }}
 ```
 
+# Ranger's open_with
+
+```
+cmd open-with %"$@" $fx
+map ` push :open-with<space>
+```
+
+# Run a command with spaces escaped
+
+```
+cmd run-escaped %{{
+  IFS=" "
+  cmd="$1"
+  shift
+  "$cmd" "$*"
+}}
+map \\ push :run-escaped<space>
+```
+
 # Share any file 256MiB limit
 
 returned url wil be appended to clipboard (linux) edit to pbcopy for osx
