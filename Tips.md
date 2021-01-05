@@ -120,7 +120,7 @@ For example, `:mkdir foo 'bar baz'` creates two directories named `foo` and `bar
 
 You can also join arguments with space characters to avoid the need to quote arguments as such:
 
-    cmd mkdir %mkdir "$(echo $* | tr ' ' '\ ')"
+    cmd mkdir %IFS=" "; mkdir -- "$*"
     map a push :mkdir<space>
 
 This command creates a single directory with the given name.
@@ -132,8 +132,9 @@ If you want to select the new directory afterwards, you can call a remote `selec
 
 ```
 cmd mkdir %{{
-    mkdir -p "$@"
-    lf -remote "send $id select \"$@\""
+    IFS=" "
+    mkdir -p -- "$@"
+    lf -remote "send $id select \"$*\""
 }}
 ```
 
@@ -159,21 +160,22 @@ You can set this option for all commands as such:
 You can define a command to rename multiple files at the same time using your text editor to change the names.
 
     cmd bulk-rename ${{
-        old=$(mktemp)
-        new=$(mktemp)
-        [ -n $fs ] && fs=$(ls)
-        printf "$fs\n" > $old
-        printf "$fs\n" > $new
-        $EDITOR $new
-        [ $(cat $new | wc -l) -ne $(cat $old | wc -l) ] && exit
-        paste $old $new | while read names; do
-            src=$(printf $names | cut -f1)
-            dst=$(printf $names | cut -f2)
-            [ $src = $dst ] && continue
-            [ -e $dst ] && continue
-            mv $src $dst
+        old="$(mktemp)"
+        new="$(mktemp)"
+        [ -n "$fs" ] && fs="$(ls)"
+        printf '%s\n' "$fs" >"$old"
+        printf '%s\n' "$fs" >"$new"
+        $EDITOR "$new"
+        [ "$(wc -l "$new")" -ne "$(wc -l "$old")" ] && exit
+        paste "$old" "$new" | while IFS= read -r names; do
+            src="$(printf '%s' "$names" | cut -f1)"
+            dst="$(printf '%s' "$names" | cut -f2)"
+            if [ "$src" = "$dst" ] || [ -e "$dst" ]; then
+                continue
+            fi
+            mv -- "$src" "$dst"
         done
-        rm $old $new
+        rm -- "$old" "$new"
         lf -remote "send $id unselect"
     }}
 
@@ -182,7 +184,7 @@ This command either works on selected files or non-hidden files in the current d
 Another very compact possibility which renames the selected items only with ``vidir`` is:
 
 ```
-map <f-2> $printf "%s\n" $fx | vidir -
+map <f-2> $printf '%s\n' $fx | vidir -
 ```
 
 # Rename commands similar to those of ranger
@@ -270,7 +272,7 @@ cmd trash ${{
         gio trash $fx
     else
         mkdir -p ~/.trash
-        mv $fx ~/.trash
+        mv -- $fx ~/.trash
     fi
 }}
 ```
@@ -313,8 +315,8 @@ map <a-n> newfold
 cmd newfold ${{
     set -f
     read newd
-    mkdir $newd
-    mv $fx $newd
+    mkdir -- "$newd"
+    mv -- $fx "$newd"
 }}
 ```
 
@@ -381,59 +383,11 @@ cmd cut-remove %{{
 the following commands each use xclip to copy files onto your clipboard. This depends on xclip so it probably won't work on windows. I suggest anyone who wants to use it cross platform create a script to automate platform dependent clipboard tools and then replace `xclip` below with that script.
 
 ```
-cmd yank-dirname ${{
-    dirname -- "$f" | tr -d '\n' | xclip -i -selection clipboard
-}}
+cmd yank-dirname $dirname -- "$f" | tr -d '\n' | xclip -i -selection clipboard
 
-cmd yank-path ${{
-    echo "$fx" | xclip -i -selection clipboard
-}}
+cmd yank-path $printf '%s' "$fx" | xclip -i -selection clipboard
 
-cmd yank-basename ${{
-    echo "$fx" |
-      xargs -r -d '\n' basename -a -- |
-      xclip -i -selection clipboard
-}}
-
-cmd yank-basename-without-extension ${{
-    echo "$fx" |
-      xargs -r -d '\n' basename -a -- |
-      awk -e '{
-        for (i=length($0); i > 0; i--) {
-          if (substr($0, i, 1) == ".") {
-            if (i == 1) print $0
-            else print substr($0, 0, i-1)
-
-            break
-          }
-        }
-
-        if (i == 0)
-          print $0
-      }' | xclip -i -selection clipboard
-}}
-```
-
-## Smart EOL handlers
-here are variants which strip the trailing line break when your only yanking one file. I find it annoying to paste one file only to have to delete the last character so I prefer these; their somewhat uglier, but get the job done :smile:.
-
-```
-cmd yank-dirname ${{
-    dirname -- "$f" | tr -d '\n' | xclip -i -selection clipboard
-}}
-
-cmd yank-path ${{
-    if [ -n "$fs" ]; then echo "$fs"; else echo "$f" | tr -d '\n'; fi |
-      xclip -i -selection clipboard
-}}
-
-cmd yank-basename ${{
-    if [ -n "$fs" ]; then
-      echo "$fs" | xargs -r -d '\n' basename -a --
-    else
-      basename -- "$f" | tr -d '\n'
-    fi | xclip -i -selection clipboard
-}}
+cmd yank-basename $basename -a -- $fx | head -c-1 | xclip -i -selection clipboard
 
 cmd yank-basename-without-extension ${{
     echo "$fx" |
@@ -460,8 +414,7 @@ cmd yank-basename-without-extension ${{
 
 returned url wil be appended to clipboard (linux) edit to pbcopy for osx
 
-    cmd share ${{   curl -F"file=@$fx" https://0x0.st | xclip -selection c
-    }}
+    cmd share $curl -F"file=@$fx" https://0x0.st | xclip -selection c
 
 # Toggle preview with the `i` key (with the `less` pager)
 In `lf` the `i` key is the default for previewing files. It is convenient to let `i` also quit the `less` pager. Hence you uses the same key to open preview and to close it, and here is how to do:
