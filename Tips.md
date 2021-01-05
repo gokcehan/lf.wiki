@@ -133,7 +133,7 @@ If you want to select the new directory afterwards, you can call a remote `selec
 ```
 cmd mkdir %{{
     IFS=" "
-    mkdir -p -- "$@"
+    mkdir -p -- "$*"
     lf -remote "send $id select \"$*\""
 }}
 ```
