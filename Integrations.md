@@ -23,11 +23,11 @@ Get folder navigation to the next level with fasd
 Update your lfrc with below code:
 
     cmd fasd_dir ${{
-       res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty)"
-       if [ -f "$res" ]; then
-          cmd="select"
-       elif [ -d "$res" ]; then
+       res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty | sed 's/\\/\\\\/g;s/"/\\"/g')"
+       if [ -d "$res" ]; then
           cmd="cd"
+       else
+          cmd="select"
        fi
      lf -remote "send $id $cmd \"$res\""
      }}
@@ -217,3 +217,8 @@ cmd zle-init :{{
 
 &[[ -n "$ZLE_FIFO" ]] && lf -remote "send $id zle-init"
 ~~~
+
+# YouTube
+It is possible to use lf as a means to search, preview, and play videos hosted on YouTube. Scripts are hosted at the following repositories implementing this feature:
+  * https://github.com/neeshy/lfyt (use youtube-dl)
+  * https://github.com/slavistan/lf-gadgets/tree/master/lf-yt (uses an API key, much faster)
