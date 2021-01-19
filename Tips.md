@@ -147,11 +147,11 @@ You have to send variable to lf from shell scope using remote call. For example 
 
 # Split words by default in `zsh`
 
-`zsh` does not split words by default as described [here](http://zsh.sourceforge.net/FAQ/zshfaq03.html), which makes it difficult to work with `$fs` and `$fx` variables, but a compatibility option named `shwordsplit` is provided for this purpose.
+`zsh` does not split words by default as described [here](http://zsh.sourceforge.net/FAQ/zshfaq03.html), which makes it difficult to work with `$fs` and `$fx` variables, but a compatibility option named `shwordsplit` (`-y` or `--sh-word-split`) is provided for this purpose.
 You can set this option for all commands as such:
 
     set shell zsh
-    set shellopts '-eu:--shwordsplit'
+    set shellopts '-euy'
     set ifs "\n"
     set filesep "\n"  # default already
 
@@ -220,7 +220,7 @@ The following was tested with the following shell related Lf settings:
 
 ```
 set shell zsh
-set shellopts '-e:--shwordsplit'
+set shellopts '-ey'
 set ifs "\n"
 ```
 
@@ -307,7 +307,7 @@ trash and restoring them to their original locations is available.
 
 A function similar to macOS Finder.app
 
-If you use `zsh`, make sure you `set shellopts '-eu:--shwordsplit'` as described above for proper `$fx` split.
+If you use `zsh`, make sure you `set shellopts '-euy'` as described above for proper `$fx` split.
 
 ```
 map <a-n> newfold
