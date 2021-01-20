@@ -104,7 +104,9 @@ set cleaner ~/.config/lf/clear_img.sh
 
 More extensive examples are available at the following repositories:
   * https://github.com/neeshy/lfimg
+  * https://github.com/slavistan/howto-lf-image-previews
   * https://github.com/slavistan/lf-gadgets/tree/master/lf-ueberzug
+  * https://github.com/OliverLew/dotfiles/tree/master/lf
   * https://github.com/cirala/lfimg
 
 ### With w3mimgdisplay
