@@ -80,3 +80,12 @@ Install with
 ```
 brew install lf
 ```
+
+# OpenBSD
+
+[Package](https://cvsweb.openbsd.org/ports/sysutils/lf/) is available in repo.
+
+Install with 
+```
+# pkg_add lf
+```
