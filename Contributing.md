@@ -31,7 +31,7 @@ Adding a new option usually requires the following steps:
 - Add option evaluation logic to `setExpr.eval` in `eval.go`
 - Implement the option somewhere in the code
 - Add option name to `gOptWords` in `complete.go` for tab completion
-- Add option name and its default value to `Reference` section in `doc.go`
+- Add option name and its default value to `Quick Reference` and `Options` sections in `doc.go`
 - Run `go generate` to update the documentation
 - Commit your changes and send a pull request
 
