@@ -109,6 +109,13 @@ More extensive examples are available at the following repositories:
   * https://github.com/OliverLew/dotfiles/tree/master/lf
   * https://github.com/cirala/lfimg
 
+Another example that simplifies the steps above is [stpv](https://github.com/Naheel-Azawy/stpv). After installing it, add the following in your lfrc:
+```
+set previewer stpv
+set cleaner stpvimgclr
+```
+
+
 ### With w3mimgdisplay
 
 Make a file named `draw_img.sh` in the `lf` configuration folder with the contents below.
