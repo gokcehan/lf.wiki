@@ -113,6 +113,7 @@ Another example that simplifies the steps above is [stpv](https://github.com/Nah
 ```
 set previewer stpv
 set cleaner stpvimgclr
+&stpvimg --listen $id
 ```
 
 
