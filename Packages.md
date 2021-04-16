@@ -1,3 +1,5 @@
+[![Packaging status](https://repology.org/badge/vertical-allrepos/lf.svg)](https://repology.org/project/lf/versions)
+
 # Packaging Guideline
 
 Simply moving `lf` binary to an executable path should be enough in most cases (e.g. `/usr/bin/lf`).
