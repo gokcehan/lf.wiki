@@ -93,22 +93,10 @@ Current file or selected files are passed as environment variables to be used in
 Remote commands are implemented to be able to alter the internal state of `lf` within these shell commands.
 Learning curve of these features should be minimum, so users familiar with shell can start scripting in no time.
 
-- **`ranger` has more user friendly features whereas `lf` skips some tricky features that are difficult to maintain**.
-
-    Copying files may sound easy at first, but one needs to consider many edge cases to get it right at all times.
-For this reason, go language does not include a file copying function in its standard library.
-For the same reason, `lf` delegates file copying and moving operations to the underlying `cp` and `mv` commands (`robocopy` on Windows).
-Consequently, since these commands do not include backup options in the POSIX standard, `lf` simply tries to skip existing files by default to comply with the standard.
-Similarly, `lf` does not show a progress bar for file copying by default.
-Note that it is still possible to use the backup option of `cp` and `mv` if you have the GNU implementations and show progress information supplied by `rsync` by altering the default file copying implementation.
-Another feature that is currently on hold in `lf` is monitoring the file system for changes to update the file list automatically.
-Each operating system has a different implementation for file system monitoring, and go language does not provide a common API in the standard library for maintenance reasons.
-
 - **`ranger` has more things builtin whereas `lf` is more barebones.**
 
-    Among some major features, builtin bookmark support is still missing in `lf` and users are expected to write custom commands or use an external tool if they need bookmarks.
-Apart from this, `ranger` comes bundled with its own file opener named `rifle` whereas `lf` requires an an external tool to manage file associations and open files.
-`ranger` also comes with many predefined commands for common operations such as renaming a file or creating a directory whereas `lf` users are expected to directly use corresponding shell commands for these operations or define their own commands.
+    Among some major features, `ranger` comes bundled with its own file opener named `rifle` whereas `lf` requires an an external tool to manage file associations and open files.
+`ranger` also comes with many predefined commands for common operations such as creating a directory whereas `lf` users are expected to directly use corresponding shell commands for these operations or define their own commands.
 While these things may not be direct advantages or disadvantages for all, they may provide a better out-of-the-box experience to `ranger` users.
 
 - **`ranger` is more mature whereas `lf` is still in development.**
