@@ -56,7 +56,7 @@ However, these should get better in time especially if more Windows users show i
 
 - **`lf` is a single binary without any runtime dependencies except for terminfo database whereas `ranger` is a Python application that requires an installation.**
 
-    `lf` uses [termbox-go](https://github.com/nsf/termbox-go) library for its ui, which includes terminfos of common terminals as builtin, so not even terminfo database may be necessary.
+    `lf` uses [tcell](https://github.com/gdamore/tcell) library for its ui, which includes terminfos of common terminals as builtin, so not even terminfo database may be necessary.
 On the other hand, having Python installed in a machine is often a reasonable dependency, although it can still be limiting at times.
 Most sysadmins, for example, need to deal with very old machines that have not been updated for a long time.
 These machines sometimes have a version of Python that is older than a decade.
