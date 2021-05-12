@@ -65,9 +65,12 @@ For Cauldron only:
 
 Available in official repository:
 
+Install with:
  ``` Bash
 sudo eopkg install lf
   ```
+
+Or graphical use Software Center
 
 # pkgsrc
 
