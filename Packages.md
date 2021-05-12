@@ -61,6 +61,14 @@ The following copr repositories are available
 For Cauldron only: 
 - [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/) -- can't be updated past r16 currently, missing many dependencies.
 
+# Solus
+
+Available in official repository:
+
+ ``` Bash
+sudo eopkg install lf
+  ```
+
 # pkgsrc
 
 - [sysutils/lf](http://pkgsrc.se/sysutils/lf)
