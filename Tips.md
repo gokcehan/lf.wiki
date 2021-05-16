@@ -529,3 +529,9 @@ printf "\033]0; $(pwd | sed "s|$HOME|~|") - lf\007" > /dev/tty
 
   (it actually changes instantly, i just pull updates only once per second)
 </details>
+
+# Warn about nested instances
+
+Add the following to your `lfrc` to show a warning on startup if `lf` is running as a nested instance:
+
+    %[ $LF_LEVEL -eq 1 ] || echo "Warning: You're in a nested lf instance!"
