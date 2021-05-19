@@ -47,10 +47,6 @@ The following packages are available in the AUR.
 # choco install lf
 ```
 
-# Debian/Ubuntu
-
-- [home:Provessor/lf](https://software.opensuse.org//download.html?project=home%3AProvessor&package=lf) is only available for Debian Bullseye and above and Ubuntu 20.04 and above; it also only packages the latest git due to missing dependencies for earlier versions.
-
 # Fedora
 
 The following copr repositories are available
