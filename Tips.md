@@ -48,14 +48,14 @@ By default `lf` saves the names of files to be copied or moved on the server fir
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
 
     cmd paste %{{
-        set -- $(lf -remote load)
+        set -- $(cat ~/.local/share/lf/files)
         mode="$1"
         shift
         case "$mode" in
             copy) cp -r --backup=numbered -- "$@" .;;
             move) mv --backup=numbered -- "$@" .;;
         esac
-        lf -remote "send load"
+        rm ~/.local/share/lf/files
         lf -remote "send clear"
     }}
 
@@ -66,14 +66,14 @@ See `man cp` or `man mv` for more information.
 You can define an asynchronous paste command to do file copying and moving asynchronously:
 
     cmd paste &{{
-        set -- $(lf -remote load)
+        set -- $(cat ~/.local/share/lf/files)
         mode="$1"
         shift
         case "$mode" in
             copy) cp -rn -- "$@" .;;
             move) mv -n -- "$@" .;;
         esac
-        lf -remote "send load"
+        rm ~/.local/share/lf/files
         lf -remote "send clear"
     }}
 
@@ -84,7 +84,7 @@ You can also define this command with a different name (e.g. `cmd paste-async &{
 You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
 
     cmd paste &{{
-        set -- $(lf -remote load)
+        set -- $(cat ~/.local/share/lf/files)
         mode="$1"
         shift
         case "$mode" in
@@ -97,7 +97,7 @@ You can use an alternative file copying program that provides progress informati
                 ;;
             move) mv -n -- "$@" .;;
         esac
-        lf -remote "send load"
+        rm ~/.local/share/lf/files
         lf -remote "send clear"
     }}
 
@@ -234,7 +234,7 @@ Here's a config snippet that adds a soft / hard symlinking command and mapping:
 # y (select for copy) and P to paste soft-link
 # d (select for cut) and P to paste hard-link
 cmd link %{{
-    set -- $(lf -remote load)
+    set -- $(cat ~/.local/share/lf/files)
     mode="$1"
     shift
     if [ "$#" -lt 1 ]; then
@@ -247,6 +247,8 @@ cmd link %{{
         # while a move mode is indicating a hard link
         move) ln -t . -- "$@";;
     esac
+    rm ~/.local/share/lf/files
+    lf -remote "send clear"
 }}
 map P :link
 ```
