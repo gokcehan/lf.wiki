@@ -1,4 +1,4 @@
-# There is a CJK text residue on Windows
+# There is CJK text residue on Windows
 
 You may enable `legacy console` in command prompt options.
 
