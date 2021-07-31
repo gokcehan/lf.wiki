@@ -9,4 +9,5 @@ Welcome to the lf wiki!
 * [Previews](Previews)
 * [Ranger](Ranger)
 * [Tips](Tips)
+* [Troubleshoot](Troubleshoot)
 * [Icons](Icons) (experimental)
