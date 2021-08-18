@@ -166,7 +166,7 @@ You can define a command to rename multiple files at the same time using your te
         printf '%s\n' "$fs" >"$old"
         printf '%s\n' "$fs" >"$new"
         $EDITOR "$new"
-        [ "$(wc -l "$new")" -ne "$(wc -l "$old")" ] && exit
+        [ "$(wc -l < "$new")" -ne "$(wc -l < "$old")" ] && exit
         paste "$old" "$new" | while IFS= read -r names; do
             src="$(printf '%s' "$names" | cut -f1)"
             dst="$(printf '%s' "$names" | cut -f2)"
