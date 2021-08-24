@@ -222,3 +222,13 @@ cmd zle-init :{{
 It is possible to use lf as a means to search, preview, and play videos hosted on YouTube. Scripts are hosted at the following repositories implementing this feature:
   * https://github.com/neeshy/lfyt (use youtube-dl)
   * https://github.com/slavistan/lf-gadgets/tree/master/lf-yt (uses an API key, much faster)
+
+# [QuickLook](#https://github.com/QL-Win/QuickLook)
+
+On Windows, you can use QuickLook with lf to preview files just like with other file managers. Simply add
+
+```
+map <space> $your/path/to/QuickLook.exe %f%
+```
+
+then you can use <kbd>space</kbd> to preview any files. Notice that this mapping replaces the original function of <kbd>space</kbd>.
