@@ -47,16 +47,6 @@ The following packages are available in the AUR.
 # choco install lf
 ```
 
-# Fedora
-
-The following copr repositories are available
-- [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/)
-
-# Mageia
-
-For Cauldron only: 
-- [provessor/golang-github-gokcehan-lf](https://copr.fedorainfracloud.org/coprs/provessor/golang-github-gokcehan-lf/) -- can't be updated past r16 currently, missing many dependencies.
-
 # Solus
 
 Available in official repository:
