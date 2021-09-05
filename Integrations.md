@@ -232,3 +232,15 @@ map <space> $your/path/to/QuickLook.exe %f%
 ```
 
 then you can use <kbd>space</kbd> to preview any files. Notice that this mapping replaces the original function of <kbd>space</kbd>.
+
+# [lame](https://lame.sourceforge.io/)
+Convert audio files to mp3s using lame:
+
+```
+# convert to mp3 files using lame
+cmd mp3 ${{
+    set -f
+	outname=$(echo "$f" | cut -f 1 -d '.')
+	lame -V --preset standard $f "${outname}.mp3"
+}}
+```
