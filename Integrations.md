@@ -244,3 +244,12 @@ cmd mp3 ${{
 	lame -V --preset standard $f "${outname}.mp3"
 }}
 ```
+
+# Node Scripts
+Run `node` scripts in a directory
+```
+cmd node_script ${{
+  script=$(cat package.json | jq -r '.scripts | keys[] ' | sort | fzf --height 20%) && npm run $(echo "$script")
+}}
+
+```
