@@ -40,11 +40,16 @@ The following packages are available in the AUR.
 - [lf-git](https://aur.archlinux.org/packages/lf-git/)
 - [lf-bin](https://aur.archlinux.org/packages/lf-bin)
 
-# Chocolatey
+# Windows
 
 [Package](https://chocolatey.org/packages/lf/) is available in Chocolatey.
 ```
 # choco install lf
+```
+
+And also in [Scoop](https://scoop.sh/)
+```
+# scoop install lf
 ```
 
 # Solus
