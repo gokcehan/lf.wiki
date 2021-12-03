@@ -103,6 +103,103 @@ You can use an alternative file copying program that provides progress informati
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
 
+# Use copy-on-write when possible
+
+This snippet:
+
+1. Tries to use CoW (reflinks) on btrfs, zfs and xfs
+2. Falls back to lf's native paste **(keeps progress %)** if it can't
+3. Handles matching names in destination with `.~1~` like lf
+4. Forwards cp errors to status line, if any
+
+Tested and works with `set shell bash` with `set shellopts '-eu'`
+
+(Read before using)
+
+```
+cmd paste_try_cow &{{
+    # # This was very helpful for debugging:
+    # log_file="$HOME/lf-reflink-log-$(date +'%Y-%m-%d_%H-%M-%S')"
+    # [ -f "$log_file" ] || touch "$log_file"
+    # exec 1>> $log_file 2>&1
+    # set -x
+
+    # In theory, this may fail,
+    # but I tested it on selection with 10k files - everything worked (bash)
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+
+    if [ $mode = 'copy' ]; then
+        # Reflink if first item of selection and the destination are on the
+        # same mount point and it is btrfs.
+        # (to make sure reflink never fails in first place, so we don't have to
+        # clean up)
+        if [ "$(df --output=target -- "$PWD" | tail -n 1)" = \
+             "$(df --output=target -- "$@" | tail -n 1)" ] && \
+             [[ "$(df --output=fstype -- "$PWD" | tail -n 1)" =~ ^(btrfs|xfs|zfs)$ ]]; then
+
+            echo 'selected copy and cp reflink paste'
+
+            start=$(date '+%s')
+
+            # Handle same names in dst
+            # TODO parallelism, idk - but exit/return/break won't stop the loop from subshell...
+            for i in "$@"; do
+                name="${i##*/}"
+                original="$name"
+
+                count=0
+                while [ -w "$PWD/$name" ]; do
+                    count=$((count+1))
+                    name="$original.~$count~"
+                done
+
+                set +e
+                cp_out="$(cp -rn --reflink=always -- "$i" "$PWD/$name" 2>&1)"
+                set -e
+
+                if [ ! -z "$cp_out" ]; then
+                    lf -remote "send $id echoerr $cp_out"
+                    exit 0
+                fi
+            done
+
+            finish=$(( $(date '+%s') - $start ))
+            t=''
+            if (( $finish > 2 )); then
+                t="${finish}s"
+            fi
+
+            # Or just skip a file when names are the same.
+            # (A LOT faster if you e.g. pasting selection of 10k files)
+            # cp -rn --reflink=always -- "$@" .
+
+            lf -remote "send clear"
+
+            green=$'\u001b[32m'
+            reset=$'\u001b[0m'
+            lf -remote "send $id echo ${green}reflinked!${reset} $t"
+        else
+            echo 'selected copy and lf native paste'
+            lf -remote "send $id paste"
+        fi
+
+    elif [ $mode = 'move' ]; then
+        echo 'selected move and lf native paste'
+        lf -remote "send $id paste"
+    fi
+
+    # # for debug
+    # set +x
+
+    lf -remote "send load"
+}}
+
+# name is different to avoid recursive calls
+map p paste_try_cow
+```
+
 # Command/Mapping to create new directories
 
 You can use the underlying `mkdir` command to create new directories.
