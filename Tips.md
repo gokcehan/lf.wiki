@@ -112,7 +112,7 @@ This snippet:
 3. Handles matching names in destination with `.~1~` like lf
 4. Forwards cp errors to status line, if any
 
-Tested and works with `set shell bash` with `set shellopts '-eu'`
+Tested and works with `set shell bash` with `set shellopts '-eu'` (and GNU coreutils).
 
 (Read before using)
 
@@ -131,12 +131,16 @@ cmd paste_try_cow &{{
     shift
 
     if [ $mode = 'copy' ]; then
-        # Reflink if first item of selection and the destination are on the
-        # same mount point and it is btrfs.
+        # Reflink if all items of selection and the destination are on the
+        # same mount point and it is CoW fs.
         # (to make sure reflink never fails in first place, so we don't have to
         # clean up)
+
+        src_targets="$(df --output=target -- "$@" | sed '1d' | sort -u)"
+
         if [ "$(df --output=target -- "$PWD" | tail -n 1)" = \
-             "$(df --output=target -- "$@" | tail -n 1)" ] && \
+             "$(echo "$src_targets" | tail -n 1)" ] && \
+             (( "$(echo "$src_targets" | wc -l)" == 1 )) && \
              [[ "$(df --output=fstype -- "$PWD" | tail -n 1)" =~ ^(btrfs|xfs|zfs)$ ]]; then
 
             echo 'selected copy and cp reflink paste'
