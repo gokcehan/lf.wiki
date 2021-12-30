@@ -90,6 +90,24 @@ If you want to jump to a file or directory in lf using fuzzy matching, you can u
     }}
     map <c-f> :fzf_jump
 
+
+# [ripgrep](https://github.com/BurntSushi/ripgrep)
+
+Combining [fzf with ripgrep](https://github.com/junegunn/fzf#3-interactive-ripgrep-integration), you can interactively search in the contents of files under the current directory and select a file from the results:
+
+    cmd fzf_search ${{
+        res="$( \
+            RG_PREFIX="rg --column --line-number --no-heading --color=always \
+                --smart-case "
+            FZF_DEFAULT_COMMAND="$RG_PREFIX ''" \
+                fzf --bind "change:reload:$RG_PREFIX {q} || true" \
+                --ansi --layout=reverse --header 'Search in files' \
+                | cut -d':' -f1
+        )"
+        [ ! -z "$res" ] && lf -remote "send $id select \"$res\""
+    }}
+    map gs :fzf_sear
+
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
 Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
