@@ -288,6 +288,20 @@ Another very compact possibility which renames the selected items only with ``vi
 map <f-2> $printf '%s\n' $fx | vidir -
 ```
 
+Or, if you want more features, such as support for cyclic renames (A -> B, B -> A,...), for creating missing folders, `git mv`, and with safeguards against deleting / overwriting files, and without annoying numbers before filenames - consider using [dmulholl/vimv](https://github.com/dmulholl/vimv) (same name as another vimv, but this one is more feature rich and written in rust, don't forget to read its `--help`).
+
+```
+cmd bulkrename ${{
+    vimv --git -- $(basename -a -- $fx)
+
+    lf -remote "send $id load"
+    lf -remote "send $id unselect"
+}}
+
+map R bulkrename
+```
+
+
 # Rename commands similar to those of ranger
 
 Recent versions of Lf provide a builtin `rename` command. It is mapped by default to `r`. You can use the default mapping and command as is, or you can extend it so it'll feel a little bit more like in ranger.
