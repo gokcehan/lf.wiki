@@ -106,7 +106,7 @@ Combining [fzf with ripgrep](https://github.com/junegunn/fzf#3-interactive-ripgr
         )"
         [ ! -z "$res" ] && lf -remote "send $id select \"$res\""
     }}
-    map gs :fzf_sear
+    map gs :fzf_search
 
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
