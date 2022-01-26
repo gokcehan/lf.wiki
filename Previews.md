@@ -237,7 +237,6 @@ x=$4
 y=$5
 
 if [[ "$( file -Lb --mime-type "$file")" =~ ^image ]]; then
-    # kitty +icat --silent --transfer-mode file --clear
     kitty +icat --silent --transfer-mode file --place "${w}x${h}@${x}x${y}" "$file"
     exit 1
 fi
