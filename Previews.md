@@ -206,3 +206,41 @@ cmd video_preview ${{
 }}
 map + :video_preview
 ```
+
+### With Kitty and Pistol
+
+The following setup will use [kitty](https://sw.kovidgoyal.net/kitty/) to display images, and fall back to [pistol](https://github.com/doronbehar/pistol) for everything else.
+
+As usual, we'll specify a previewer and a cleaner in ~/.config/lf/lfrc:
+
+```
+set previewer ~/.config/lf/lf_kitty_preview
+set cleaner ~/.config/lf/lf_kitty_clean
+```
+
+The cleaner script is **~/.config/lf/lf_kitty_clean**:
+
+```
+#!/usr/bin/env bash
+
+kitty +icat --clear --silent --transfer-mode file
+```
+
+And the previewer is at **~/.config/lf/lf_kitty_preview**:
+
+```
+#!/usr/bin/env bash
+file=$1
+w=$2
+h=$3
+x=$4
+y=$5
+
+if [[ "$( file -Lb --mime-type "$file")" =~ ^image ]]; then
+    # kitty +icat --silent --transfer-mode file --clear
+    kitty +icat --silent --transfer-mode file --place "${w}x${h}@${x}x${y}" "$file"
+    exit 1
+fi
+
+pistol "$file"
+```
