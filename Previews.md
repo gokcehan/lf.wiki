@@ -244,7 +244,7 @@ fi
 pistol "$file"
 ```
 
-As with the setups above, you can integrate ffmpegthumbnailer into the previewer to it to support videos. The following, for example, uses the [vidthumb](https://raw.githubusercontent.com/duganchen/kitty-pistol-previewer/main/vidthumb) script:
+As with the setups above, you can integrate ffmpegthumbnailer into the previewer to it to support videos. The following modification, for example, uses the [vidthumb](https://raw.githubusercontent.com/duganchen/kitty-pistol-previewer/main/vidthumb) script:
 
 ```
 #!/usr/bin/env bash
