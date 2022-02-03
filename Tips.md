@@ -263,7 +263,11 @@ You can define a command to rename multiple files at the same time using your te
     cmd bulk-rename ${{
         old="$(mktemp)"
         new="$(mktemp)"
-        [ -n "$fs" ] && fs="$(ls)"
+        if [ -n "$fs" ]; then
+            fs="$(basename $fs)"
+        else
+            fs="$(ls)"
+        fi
         printf '%s\n' "$fs" >"$old"
         printf '%s\n' "$fs" >"$new"
         $EDITOR "$new"
