@@ -438,6 +438,7 @@ map <a-n> newfold
 cmd newfold ${{
     set -f
     read newd
+    printf "Directory name: "
     mkdir -- "$newd"
     mv -- $fx "$newd"
 }}
