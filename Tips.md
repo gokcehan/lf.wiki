@@ -22,7 +22,7 @@ If you also want to have dual panes, you need to utilize a terminal multiplexer 
 
 You can check the terminal width on startup and set number of columns accordingly:
 
-    %{{
+    ${{
         w=$(tput cols)
         if [ $w -le 80 ]; then
             lf -remote "send $id set ratios 1:2"
