@@ -270,3 +270,15 @@ fi
 
 pistol "$file"
 ```
+
+### STPV Is another solution
+[Github]( https://github.com/Naheel-Azawy/stpv)
+
+is is very simple to integrate.
+
+```
+set previewer stpv
+set cleaner stpvimgclr
+&stpvimg --listen $id
+cmd on-quit $stpvimg --end $id
+```
