@@ -95,7 +95,7 @@ Learning curve of these features should be minimum, so users familiar with shell
 
 - **`ranger` has more things builtin whereas `lf` is more barebones.**
 
-    Among some major features, `ranger` comes bundled with its own file opener named `rifle` whereas `lf` requires an an external tool to manage file associations and open files.
+    Among some major features, `ranger` comes bundled with its own file opener named `rifle` whereas `lf` requires an external tool to manage file associations and open files.
 `ranger` also comes with many predefined commands for common operations such as creating a directory whereas `lf` users are expected to directly use corresponding shell commands for these operations or define their own commands.
 While these things may not be direct advantages or disadvantages for all, they may provide a better out-of-the-box experience to `ranger` users.
 
