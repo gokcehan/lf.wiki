@@ -76,15 +76,15 @@ With this in mind, `lf` is written in a native language and tries to stay lightw
 Features that have a chance to cause performance slowdown are turned off by default.
 These are mostly non-issues when you work on your laptop with an SSD drive but it can be important when you are working on a spinning disk or a network storage in which latencies are significant.
 
-- **`lf` uses a server/client architecture to share file selection among multiple instances whereas `ranger` is designed to work within a single instance for file operations.**
+- **`lf` uses a server/client architecture and remote commands to manage multiple instances whereas `ranger` is designed to work within a single instance for file operations.**
 
     It is not uncommon for people to work on multiple terminals at the same time.
 This is achieved either by launching multiple terminals/tabs or by using a terminal multiplexer such as `screen` or `tmux`.
 A file manager should be able to work across these multiple instances for file operations.
 For this purpose, `lf` launches a server process in the background when you run it the first time.
-Server listens and records file selections so that you can copy files in one instance and paste in another.
+Server can notify other clients with remote commands so that you can copy files in one instance and paste in another.
 
-- **`lf` is configurable with shell commands whereas `ranger` is configurable with Python.**
+- **`lf` is extendable and configurable with shell commands whereas `ranger` mostly uses Python.**
 
     For many people, shell is the most practical language to deal with files, so it makes sense to use it for scripting your file manager as well.
 `lf` implements a simple configuration syntax to let users define shell commands and optionally assign keys to these commands.
