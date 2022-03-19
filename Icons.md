@@ -1,4 +1,6 @@
-**Deprecation Warning:** This page is outdated and it will be removed soon. See "Icons" section in the documentation for more information.
+**Warning: This page is outdated and it will be removed soon. See "Icons" section in the documentation for more information.**
+
+---
 
 You can enable icons by enabling `icons` option (i.e. `set icons`).
 By default there are only two icons defined for files (i.e. `🗎`) and directories (i.e. `🗀`).
