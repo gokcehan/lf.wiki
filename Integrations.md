@@ -81,12 +81,14 @@ If you want to jump to a file or directory in lf using fuzzy matching, you can u
 
     cmd fzf_jump ${{
         res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location' | sed 's/\\/\\\\/g;s/"/\\"/g')"
-        if [ -d "$res" ]; then
-            cmd="cd"
-        else 
-            cmd="select"                                                       
-        fi
-        lf -remote "send $id $cmd \"$res\""
+    if [ -d "$res" ] ; then
+        cmd="cd"
+    elif [ -f "$res" ] ; then
+        cmd="select"
+    else
+        exit 0
+    fi
+    lf -remote "send $id $cmd \"$res\""
     }}
     map <c-f> :fzf_jump
 
