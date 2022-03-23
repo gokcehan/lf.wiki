@@ -547,7 +547,7 @@ cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-
 # Ranger's open_with
 
 ```
-cmd open-with %"$@" $fx
+cmd open-with %"$@" "$fx"
 map ` push :open-with<space>
 ```
 
