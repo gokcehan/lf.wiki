@@ -1,10 +1,13 @@
-Below are some shell tools that can be integrated into lf using regular or remote commands. Feel free to add more tools to this list as you like.
+Below are some shell tools that can be integrated into lf using regular or remote commands.
+Feel free to add more tools to this list as you like.
 
 # [trash-cli](https://github.com/andreafrancia/trash-cli)
 
 trash-cli can be used as command line interface for [FreeDesktop.org Trash specification](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html). trash-cli already provides separate commands for trash operations (i.e. `trash-put`, `trash-empty`, `trash-list`, `trash-restore`, `trash-rm`) so you can simply map these commands to a key:
 
-    cmd trash %trash-put $fx
+```
+cmd trash %trash-put $fx
+```
 
 Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
 
@@ -12,174 +15,195 @@ Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
 
 autojump can be used to jump to a directory in lf that contains a given string:
 
-    cmd aj %lf -remote "send $id cd '$(autojump $1)'"
-    map a push :aj<space>
+```
+cmd aj %lf -remote "send $id cd '$(autojump $1)'"
+map a push :aj<space>
+```
 
 Note that autojump relies on shell prompts to build and update its database, so it will only be updated when you run commands outside of lf or exit from `lfcd` function.
 
-# Quick folder navigation with [fasd](https://github.com/clvv/fasd) 
-Get folder navigation to the next level with fasd
+# [fasd](https://github.com/clvv/fasd)
 
-Update your lfrc with below code:
+fasd can be used to navigate directories:
 
-    cmd fasd_dir ${{
-       res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty | sed 's/\\/\\\\/g;s/"/\\"/g')"
-       if [ -d "$res" ]; then
-          cmd="cd"
-       else
-          cmd="select"
-       fi
-     lf -remote "send $id $cmd \"$res\""
-     }}
+```
+cmd fasd_dir ${{
+    res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    if [ -d "$res" ]; then
+        cmd="cd"
+    else
+        cmd="select"
+    fi
+    lf -remote "send $id $cmd \"$res\""
+}}
 
-    map go :fasd_dir
+map go :fasd_dir
+```
 
-# Using basic GIT commands from inside LF
+# [Git](https://git-scm.com)
 
 A couple of useful Git commands that can be run directly from LF if you're in a git project.
 
-    cmd git_branch ${{
-        git branch | fzf | xargs git checkout 
-        pwd_shell=$(pwd)
-        lf -remote "send $id updir"
-        lf -remote "send $id cd \"$pwd_shell\""
-    }}
-    map gb :git_branch
-    map gp ${{clear; git pull --rebase || true; echo "press ENTER"; read ENTER}}
-    map gs ${{clear; git status; echo "press ENTER"; read ENTER}}
-    map gl ${{clear; git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit}}
+```
+cmd git_branch ${{
+    git branch | fzf | xargs git checkout
+    pwd_shell=$(pwd)
+    lf -remote "send $id updir"
+    lf -remote "send $id cd \"$pwd_shell\""
+}}
+map gb :git_branch
+map gp ${{clear; git pull --rebase || true; echo "press ENTER"; read ENTER}}
+map gs ${{clear; git status; echo "press ENTER"; read ENTER}}
+map gl ${{clear; git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit}}
+```
 
-Example of on-cd function (a function that gets triggered after each directory change)
-..added support for showing some GIT related information
+An example on-cd command to show some git related information:
 
-    cmd on-cd &{{
-        # display git repository status in your prompt
-        source /usr/share/git/completion/git-prompt.sh
-        GIT_PS1_SHOWDIRTYSTATE=auto
-        GIT_PS1_SHOWSTASHSTATE=auto
-        GIT_PS1_SHOWUNTRACKEDFILES=auto
-        GIT_PS1_SHOWUPSTREAM=auto
-        GIT_PS1_COMPRESSSPARSESTATE=auto
-        git=$(__git_ps1 " [GIT BRANCH:> %s]") || true
-        fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m$git\033[0m"
-        lf -remote "send $id set promptfmt \"$fmt\""
-    }}
-
+```
+cmd on-cd &{{
+    # display git repository status in your prompt
+    source /usr/share/git/completion/git-prompt.sh
+    GIT_PS1_SHOWDIRTYSTATE=auto
+    GIT_PS1_SHOWSTASHSTATE=auto
+    GIT_PS1_SHOWUNTRACKEDFILES=auto
+    GIT_PS1_SHOWUPSTREAM=auto
+    GIT_PS1_COMPRESSSPARSESTATE=auto
+    git=$(__git_ps1 " [GIT BRANCH:> %s]") || true
+    fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m$git\033[0m"
+    lf -remote "send $id set promptfmt \"$fmt\""
+}}
+```
 
 # [fzf](https://github.com/junegunn/fzf)
 
 You can bind keys in lf to your usual fzf commands:
 
-    map f $vi $(fzf)
+```
+map f $vi $(fzf)
+```
 
 It is also possible to define commands with arguments to use with fzf:
 
-    cmd fzf $vi $(find . -name "$1" | fzf)
-    map f push :fzf<space>
+```
+cmd fzf $vi $(find . -name "$1" | fzf)
+map f push :fzf<space>
+```
 
 If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
 
-    cmd fzf_jump ${{
-        res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location' | sed 's/\\/\\\\/g;s/"/\\"/g')"
-        if [ -d "$res" ] ; then
-            cmd="cd"
-        elif [ -f "$res" ] ; then
-            cmd="select"
-        else
-            exit 0
-        fi
-        lf -remote "send $id $cmd \"$res\""
-    }}
-    map <c-f> :fzf_jump
-
+```
+cmd fzf_jump ${{
+    res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location' | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    if [ -d "$res" ] ; then
+        cmd="cd"
+    elif [ -f "$res" ] ; then
+        cmd="select"
+    else
+        exit 0
+    fi
+    lf -remote "send $id $cmd \"$res\""
+}}
+map <c-f> :fzf_jump
+```
 
 # [ripgrep](https://github.com/BurntSushi/ripgrep)
 
 Combining [fzf with ripgrep](https://github.com/junegunn/fzf#3-interactive-ripgrep-integration), you can interactively search in the contents of files under the current directory and select a file from the results:
 
-    cmd fzf_search ${{
-        res="$( \
-            RG_PREFIX="rg --column --line-number --no-heading --color=always \
-                --smart-case "
-            FZF_DEFAULT_COMMAND="$RG_PREFIX ''" \
-                fzf --bind "change:reload:$RG_PREFIX {q} || true" \
-                --ansi --layout=reverse --header 'Search in files' \
-                | cut -d':' -f1
-        )"
-        [ ! -z "$res" ] && lf -remote "send $id select \"$res\""
-    }}
-    map gs :fzf_search
+```
+cmd fzf_search ${{
+    res="$( \
+        RG_PREFIX="rg --column --line-number --no-heading --color=always \
+            --smart-case "
+        FZF_DEFAULT_COMMAND="$RG_PREFIX ''" \
+            fzf --bind "change:reload:$RG_PREFIX {q} || true" \
+            --ansi --layout=reverse --header 'Search in files' \
+            | cut -d':' -f1
+    )"
+    [ ! -z "$res" ] && lf -remote "send $id select \"$res\""
+}}
+map gs :fzf_search
+```
 
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
 Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
-There is a separate vim plugin [Lf.vim](https://github.com/ptzz/lf.vim) that provides more features and can be used in gvim and neovim as well.
+There is a separate vim plugin [lf.vim](https://github.com/ptzz/lf.vim) that provides more features and can be used in gvim and neovim as well.
 
 [vim-floaterm](https://github.com/voldikss/vim-floaterm#use-as-a-ranger-plugin) also provides a lf wrapper which allows to use lf in the nvim's floating window.
 
 # [cp-p](https://github.com/Naheel-Azawy/cp-p)
 
-Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic. This also shows the speed and the ETA.
+Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic.
+This also shows the speed and the ETA.
 
-    cmd paste $cp-p --lf-paste $id
+```
+cmd paste $cp-p --lf-paste $id
+```
 
 # [archivemount](https://github.com/cybernoid/archivemount)
 
-archivemount can be used to browse archives like directories. To integrate it with lf, the "open" command can be changed as follows:
+archivemount can be used to browse archives like directories.
+To integrate it with lf, the `open` command can be changed as follows:
 
-    cmd open ${{
-        case "$f" in
-            *.tar.bz|*.tar.bz2|*.tbz|*.tbz2|*.tar.gz|*.tgz|*.tar.xz|*.txz|*.zip|*.rar|*.iso)
-                mntdir="$f-archivemount"
-                [ ! -d "$mntdir" ] && {
-                    mkdir "$mntdir"
-                    archivemount "$f" "$mntdir"
-                    echo "$mntdir" >> "/tmp/__lf_archivemount_$id"
-                }
-                lf -remote "send $id cd \"$mntdir\""
-                lf -remote "send $id reload"
-                ;;
-            *)
-                for f in $fx; do
-                    $OPENER $f > /dev/null 2> /dev/null &
-                done;;
-        esac
-    }}
+```
+cmd open ${{
+    case "$f" in
+        *.tar.bz|*.tar.bz2|*.tbz|*.tbz2|*.tar.gz|*.tgz|*.tar.xz|*.txz|*.zip|*.rar|*.iso)
+            mntdir="$f-archivemount"
+            [ ! -d "$mntdir" ] && {
+                mkdir "$mntdir"
+                archivemount "$f" "$mntdir"
+                echo "$mntdir" >> "/tmp/__lf_archivemount_$id"
+            }
+            lf -remote "send $id cd \"$mntdir\""
+            lf -remote "send $id reload"
+            ;;
+        *)
+            for f in $fx; do
+                $OPENER $f > /dev/null 2> /dev/null &
+            done;;
+    esac
+}}
+```
 
 To unmount archives after exiting, a wrapper over lf can be done like this (integrating with lfcd):
 
-    lfcd () {
-        tmp="$(mktemp)"
-        fid="$(mktemp)"
-        lf -command '$printf $id > '"$fid"'' -last-dir-path="$tmp" "$@"
-        id="$(cat "$fid")"
-        archivemount_dir="/tmp/__lf_archivemount_$id"
-        if [ -f "$archivemount_dir" ]; then
-            cat "$archivemount_dir" | \
-                while read -r line; do
-                    sudo umount "$line"
-                    rmdir "$line"
-                done
-            rm -f "$archivemount_dir"
-        fi
-        if [ -f "$tmp" ]; then
-            dir="$(cat "$tmp")"
-            rm -f "$tmp"
-            if [ -d "$dir" ]; then
-                if [ "$dir" != "$(pwd)" ]; then
-                    cd "$dir"
-                fi
+```
+lfcd () {
+    tmp="$(mktemp)"
+    fid="$(mktemp)"
+    lf -command '$printf $id > '"$fid"'' -last-dir-path="$tmp" "$@"
+    id="$(cat "$fid")"
+    archivemount_dir="/tmp/__lf_archivemount_$id"
+    if [ -f "$archivemount_dir" ]; then
+        cat "$archivemount_dir" | \
+            while read -r line; do
+                sudo umount "$line"
+                rmdir "$line"
+            done
+        rm -f "$archivemount_dir"
+    fi
+    if [ -f "$tmp" ]; then
+        dir="$(cat "$tmp")"
+        rm -f "$tmp"
+        if [ -d "$dir" ]; then
+            if [ "$dir" != "$(pwd)" ]; then
+                cd "$dir"
             fi
         fi
-    }
+    fi
+}
+```
 
 # zsh file picker / directory changer
 
-This snippet adds a a zsh key binding `Alt-k` that opens lf in a tmux split. Pressing `a` in lf adds the selected file(s) to the zsh command line as relative paths, `A` adds absolute paths. `.` changes the zsh directory.
+This snippet adds a a zsh key binding `Alt-k` that opens lf in a tmux split.
+Pressing `a` in lf adds the selected file(s) to the zsh command line as relative paths, `A` adds absolute paths. `.` changes the zsh directory.
 
 Add this to your `.zshrc`:
 
-~~~ zsh
+```zsh
 _zlf() {
     emulate -L zsh
     local d=$(mktemp -d) || return 1
@@ -208,13 +232,13 @@ _zlf_handler() {
     zle -R
 }
 zle -N _zlf_handler
-~~~
+```
 
 If you don't use tmux, you can modify the command to open a terminal emulator window instead, but if it runs synchronously you need to add `&!` at the end to fork and disown the process.
 
 Finally, add this to `lfrc`:
 
-~~~
+```
 cmd zle-cd %printf 'cd %q && zle reset-prompt\n' "$PWD" >&$ZLE_FIFO
 
 cmd zle-insert-relative %{{
@@ -236,12 +260,15 @@ cmd zle-init :{{
 }}
 
 &[[ -n "$ZLE_FIFO" ]] && lf -remote "send $id zle-init"
-~~~
+```
 
 # YouTube
-It is possible to use lf as a means to search, preview, and play videos hosted on YouTube. Scripts are hosted at the following repositories implementing this feature:
-  * https://github.com/neeshy/lfyt (use youtube-dl)
-  * https://github.com/slavistan/lf-gadgets/tree/master/lf-yt (uses an API key, much faster)
+
+It is possible to use lf as a means to search, preview, and play videos hosted on YouTube.
+Scripts are hosted at the following repositories implementing this feature:
+
+- https://github.com/neeshy/lfyt (use youtube-dl)
+- https://github.com/slavistan/lf-gadgets/tree/master/lf-yt (uses an API key, much faster)
 
 # [QuickLook](#https://github.com/QL-Win/QuickLook)
 
@@ -254,22 +281,25 @@ map <space> $your/path/to/QuickLook.exe %f%
 then you can use <kbd>space</kbd> to preview any files. Notice that this mapping replaces the original function of <kbd>space</kbd>.
 
 # [lame](https://lame.sourceforge.io/)
+
 Convert audio files to mp3s using lame:
 
 ```
 # convert to mp3 files using lame
 cmd mp3 ${{
     set -f
-	outname=$(echo "$f" | cut -f 1 -d '.')
-	lame -V --preset standard $f "${outname}.mp3"
+    outname=$(echo "$f" | cut -f 1 -d '.')
+    lame -V --preset standard $f "${outname}.mp3"
 }}
 ```
 
-# Node Scripts
+# [Node.js](https://nodejs.org)
+
 Run `node` scripts in a directory
+
 ```
 cmd node_script ${{
-  script=$(cat package.json | jq -r '.scripts | keys[] ' | sort | fzf --height 20%) && npm run $(echo "$script")
+    script=$(cat package.json | jq -r '.scripts | keys[] ' | sort | fzf --height 20%) && npm run $(echo "$script")
 }}
 
 ```
