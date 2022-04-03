@@ -24,13 +24,24 @@ See also [Previews](Previews) wiki page for image previews in lf.
 
 # Rifle
 
-It's a quick and dirty implementation, but if you have Rifle installed it works decently.
+Ranger has a [rifle.py](https://github.com/ranger/ranger/blob/master/ranger/ext/rifle.py) file executor/opener.
+You can use it as the file opener in lf as follows:
 
 ```
-cmd rifle ${{
-    set -f
-    rifle -l $f
-    read -p "Select runner: " runner
-    rifle -p $runner $f
-}}
+cmd open $set -f; rifle -p 0 $fx
 ```
+
+You can also list all possible ways to open a file with a command/mapping as follows:
+
+```
+cmd open-with ${{
+    set -f
+    rifle -l $fx
+    read -p "Open with: " method
+    rifle -p $method $fx
+}}
+map r open-with
+```
+
+Note that these examples assume you are using a posix compatible shell (e.g. `set shell sh`) and you have the appropriate settings to handle filenames without quoting in your configuration file (e.g. `set ifs "\n"`).
+Also note that the example mapping overwrites the default `r` binding for `rename` command in lf.
