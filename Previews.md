@@ -244,6 +244,8 @@ fi
 pistol "$file"
 ```
 
+Don't forget to mark the files as executable: `chmod +x ~/.config/lf/lf_kitty_{clean,preview}`
+
 As with the setups above, you can integrate ffmpegthumbnailer into the previewer to it to support videos. The following modification, for example, uses the [vidthumb](https://raw.githubusercontent.com/duganchen/kitty-pistol-previewer/main/vidthumb) script:
 
 ```
