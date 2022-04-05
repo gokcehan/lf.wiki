@@ -198,7 +198,7 @@ lfcd () {
 
 # zsh file picker / directory changer
 
-This snippet adds a a zsh key binding `Alt-k` that opens lf in a tmux split.
+This snippet adds a zsh key binding `Alt-k` that opens lf in a tmux split.
 Pressing `a` in lf adds the selected file(s) to the zsh command line as relative paths, `A` adds absolute paths. `.` changes the zsh directory.
 
 Add this to your `.zshrc`:
