@@ -53,7 +53,7 @@ Once installed, running `lf` from shell should start `lf` in the current directo
 
 ![page-up-down](https://media.giphy.com/media/69BVSuefSWwgR3A4UB/giphy.gif)
 
-`updir` (default `h`) command moves to parent directory and `open` (default `l`) command opens the current directory or runs the default file opener on your system:
+`updir` (default `h` and `<left>`) command moves to parent directory and `open` (default `l` and `<right>`) command opens the current directory or runs the default file opener on your system:
 
 ![updir-open](https://media.giphy.com/media/1khWilVlxieu4rK4cW/giphy.gif)
 
