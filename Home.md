@@ -1,7 +1,13 @@
 Welcome to the lf wiki!
 
-This wiki is publicly editable and maintained by the community.
-
-You can use the pages menu for navigation.
-
-If you are a new user, you can start with the [Tutorial](Tutorial).
+* [Tutorial](Tutorial) (for new users)
+* [Contributing](Contributing)
+* [FAQ](FAQ)
+* [Integrations](Integrations)
+* [Mailcap](Mailcap)
+* [Packages](Packages)
+* [Previews](Previews)
+* [Ranger](Ranger)
+* [Tips](Tips)
+* [Troubleshoot](Troubleshoot)
+* [Icons](Icons) (experimental)
