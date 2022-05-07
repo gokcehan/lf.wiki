@@ -289,7 +289,7 @@ This command either works on selected files or non-hidden files in the current d
 Another very compact possibility which renames the selected items only with ``vidir`` is:
 
 ```
-map <f-2> $printf '%s\n' $fx | vidir -
+map <f-2> $printf '%s\n' "$fx" | vidir -
 ```
 
 Or, if you want more features, such as support for cyclic renames (A -> B, B -> A,...), for creating missing folders, `git mv`, and with safeguards against deleting / overwriting files, and without annoying numbers before filenames - consider using [dmulholl/vimv](https://github.com/dmulholl/vimv). 
