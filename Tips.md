@@ -307,6 +307,16 @@ cmd bulkrename ${{
 map R bulkrename
 ```
 
+Another option is [File::Name::Editor](https://codeberg.org/amano.kenji/raku-File-Name-Editor) written in raku language.
+
+```
+cmd bulkrename ${{
+  clear
+  file-name-editor --confirm $(basename -a -- $fx)
+  lf -remote "send $id unselect"
+}}
+map R bulkrename
+```
 
 # Rename commands similar to those of ranger
 
