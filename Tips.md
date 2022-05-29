@@ -239,6 +239,41 @@ cmd mkdir %{{
 }}
 ```
 
+The above snippets can't handle double quotes in directory names. A better way is to do everything in a programming language. Here is an example.
+
+lf-mkdir
+
+```
+#!/usr/bin/env raku
+my $dir = prompt "Directory Name: ";
+mkdir $dir;
+run "lf", "-remote",
+"send {%*ENV<id>} select \"{$dir.match(/^<-[/]>+/).subst: '"', '\"', :g}\"";
+```
+
+lfrc
+
+```
+map Md %lf-mkdir
+```
+
+# Creating new files
+
+lf-mkfile
+
+```
+#!/usr/bin/env raku
+my $file = prompt "Filename: ";
+open($file, :r, :create).close;
+run "lf", "-remote", "send {%*ENV<id>} select \"{$file.subst: '"', '\"', :g}\"";
+```
+
+lfrc
+
+```
+map Mf %lf-mkfile
+```
+
 # Use enviromental variable in command or mapping
 
 You can't use environmental (shell) variables directly in mappings and internal commands.
