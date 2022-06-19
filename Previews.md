@@ -109,13 +109,8 @@ More extensive examples are available at the following repositories:
   * https://github.com/OliverLew/dotfiles/tree/master/lf
   * https://github.com/cirala/lfimg
 
-Another example that simplifies the steps above is [stpv](https://github.com/Naheel-Azawy/stpv). After installing it, add the following in your lfrc:
-```
-set previewer stpv
-set cleaner stpvimgclr
-&stpvimg --listen $id
-```
-
+[stpv](https://github.com/Naheel-Azawy/stpv) and [ctpv](https://github.com/NikitaIvanovV/ctpv)
+are standalone programs for adding previews. [Read more](#with-stpv-and-ctpv) on how to integrate them into lf.
 
 ### With w3mimgdisplay
 
@@ -273,14 +268,30 @@ fi
 pistol "$file"
 ```
 
-### STPV Is another solution
-[Github]( https://github.com/Naheel-Azawy/stpv)
+### With stpv and ctpv
 
-is is very simple to integrate.
+[stpv](https://github.com/Naheel-Azawy/stpv) and
+[ctpv](https://github.com/NikitaIvanovV/ctpv) are
+previewer utilities made for integration into lf.
+No wrapper scripts needed, you only need to add 4 lines in
+lf config to make one of them work.
+
+stpv is a POSIX shell script, while ctpv is a rewrite of stpv written in C. ctpv is faster and has a few additional features.
+
+stpv:
 
 ```
 set previewer stpv
 set cleaner stpvimgclr
 &stpvimg --listen $id
 cmd on-quit $stpvimg --end $id
+```
+
+ctpv:
+
+```
+set previewer ctpv
+set cleaner ctpvclear
+&ctpv -s $id
+cmd on-quit $ctpv -e $id
 ```
