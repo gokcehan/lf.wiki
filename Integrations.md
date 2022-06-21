@@ -1,7 +1,7 @@
 Below are some shell tools that can be integrated into lf using regular or remote commands.
 Feel free to add more tools to this list as you like.
 
-# [zoxide]()
+# [zoxide](https://github.com/ajeetdsouza/zoxide)
 
 zoxide is a smarter `cd` command that helps you jump to any directory in just a few keystrokes. Integrating zoxide with lf is simple:
 
@@ -286,7 +286,7 @@ Scripts are hosted at the following repositories implementing this feature:
 - https://github.com/neeshy/lfyt (use youtube-dl)
 - https://github.com/slavistan/lf-gadgets/tree/master/lf-yt (uses an API key, much faster)
 
-# [QuickLook](#https://github.com/QL-Win/QuickLook)
+# [QuickLook](https://github.com/QL-Win/QuickLook)
 
 On Windows, you can use QuickLook with lf to preview files just like with other file managers. Simply add
 
