@@ -35,6 +35,23 @@ Lastly, you can see [packages](https://github.com/gokcehan/lf/wiki/Packages) wik
 Packages can be preferred since they may be easier to install and new versions are installed when you update your system.
 Also some of the instructions given below may already be available with a package.
 
+## Colors and Icons
+If you are avid user, you probably expect everything running in terminal to support [Nerd Font](https://www.nerdfonts.com/) icons. `lf` has simple setup to enrich the TUI with icons and colors. To make use of it, download `colors.example`, `icons.example` from [etc](https://github.com/gokcehan/lf/blob/master/etc). Then, move them to one of the following directories without `.example`, so the files should be only named, `colors`, `icons` respectively:
+> Data from: https://github.com/gokcehan/lf/issues/804#issuecomment-1133113145
+
+| OS      | system-wide        | user-specific                     |
+|---------|--------------------|-----------------------------------|
+| Unix    | /etc/lf/           | ~/.config/lf/                     |
+| Windows | C:\ProgramData\lf\ | C:\Users\<user>\AppData\Local\lf\ |
+
+Then, open your `lfrc`* file and add the following two lines anywhere in the file:
+```
+set icons
+set colors
+```
+
+\* `lfrc` file is the config file for `lf`. If you didn't yet add one, follow the same steps to get `lfrc.example` if you are on Unix and Unix-like system, or, `lfrc.cmd.example`, `lfrc.ps1.example` if you are on Windows.
+
 # Basics
 
 Once installed, running `lf` from shell should start `lf` in the current directory until a `quit` (default `q`) command is received:
