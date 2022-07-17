@@ -1,6 +1,18 @@
 Below are some shell tools that can be integrated into lf using regular or remote commands.
 Feel free to add more tools to this list as you like.
 
+# [z.lua](https://github.com/skywind3000/z.lua)
+
+A new cd command that helps you navigate faster by learning your habits.
+
+```shell
+cmd z-jump ${{
+  z_exe="/path/to/z.lua"
+  lf -remote "send ${id} cd '$($z_exe -I -e $1)'"
+}}
+map Z push :z-jump<space>
+```
+
 # [zoxide](https://github.com/ajeetdsouza/zoxide)
 
 zoxide is a smarter `cd` command that helps you jump to any directory in just a few keystrokes. Integrating zoxide with lf is simple:
