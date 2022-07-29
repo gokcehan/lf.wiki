@@ -299,7 +299,7 @@ You can define a command to rename multiple files at the same time using your te
         old="$(mktemp)"
         new="$(mktemp)"
         if [ -n "$fs" ]; then
-            fs="$(basename $fs)"
+            fs="$(basename -a $fs)"
         else
             fs="$(ls)"
         fi
