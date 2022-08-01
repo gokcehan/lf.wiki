@@ -276,7 +276,8 @@ previewer utilities made for integration into lf.
 No wrapper scripts needed, you only need to add 4 lines in
 lf config to make one of them work.
 
-stpv is a POSIX shell script, while ctpv is a rewrite of stpv written in C. ctpv is faster and has a few additional features.
+stpv is a POSIX shell script, while ctpv is a rewrite of stpv written in C.
+ctpv is faster and has a few additional features.
 
 stpv:
 
@@ -293,5 +294,5 @@ ctpv:
 set previewer ctpv
 set cleaner ctpvclear
 &ctpv -s $id
-cmd on-quit $ctpv -e $id
+&ctpvquit $id
 ```
