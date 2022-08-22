@@ -7,7 +7,7 @@ A new cd command that helps you navigate faster by learning your habits.
 
 ```shell
 cmd z-jump ${{
-  # ZLUA_SCRIPT=/path/to/z.lua  # Usually unnecessary
+  # ZLUA_SCRIPT="/path/to/z.lua"  # Usually unnecessary
   lf -remote "send ${id} cd '$($ZLUA_SCRIPT -e $@)'"
 }}
 map Z push :z-jump<space>-I<space>
