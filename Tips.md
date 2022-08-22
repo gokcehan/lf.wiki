@@ -392,6 +392,16 @@ set ifs "\n"
 
 See https://github.com/gokcehan/lf/issues/279 for more implementations.
 
+# Follow symlinks
+You can define a command to follow links:
+
+```
+cmd follow_link %{{
+  lf -remote "send ${id} select '$(readlink $f)'"
+}}
+map gL follow_link
+```
+
 # Create symlinks (soft / hard)
 
 Here's a config snippet that adds a soft / hard symlinking command and mapping:
