@@ -7,10 +7,12 @@ A new cd command that helps you navigate faster by learning your habits.
 
 ```shell
 cmd z-jump ${{
-  z_exe="/path/to/z.lua"
-  lf -remote "send ${id} cd '$($z_exe -I -e $1)'"
+  # ZLUA_SCRIPT=/path/to/z.lua  # Usually unnecessary
+  lf -remote "send ${id} cd '$($ZLUA_SCRIPT -e $@)'"
 }}
-map Z push :z-jump<space>
+map Z push :z-jump<space>-I<space>
+map zb push :z-jump<space>-b<space>
+map zz push :z-jump<space>
 ```
 
 # [zoxide](https://github.com/ajeetdsouza/zoxide)
