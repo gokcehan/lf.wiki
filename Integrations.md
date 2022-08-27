@@ -162,6 +162,8 @@ There is a separate vim plugin [lf.vim](https://github.com/ptzz/lf.vim) that pro
 
 [vim-floaterm](https://github.com/voldikss/vim-floaterm#use-as-a-ranger-plugin) also provides a lf wrapper which allows to use lf in the nvim's floating window.
 
+A more simple approach is the plugin [lf.vim](https://github.com/weebcyberpunk/lf.vim) that provides binds to open Lf on Vim's built-in terminal emulator, use it to change Vim's cwd and opening files.
+
 # [cp-p](https://github.com/Naheel-Azawy/cp-p)
 
 Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic.
