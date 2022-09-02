@@ -335,3 +335,30 @@ cmd node_script ${{
 }}
 
 ```
+
+# [7zip](https://www.7-zip.org/)
+
+In Windows, you can easily integrate 7zip with lf as an archive extractor.
+
+In `lfrc`:
+
+```
+cmd extract $%LOCALAPPDATA%/lf/extract.cmd %f%
+map x extract
+```
+
+Create a file named `extract.cmd` available to lf in your lf user settings:
+
+```
+@ECHO OFF
+REM
+REM LF Archive Extract script
+REM
+REM Use 7zip for extractor
+REM
+REM Extract archive contents into destination folder 
+REM with the same name as the archive file
+REM
+
+7z x %1 -o%~n1 -y 1> %LOCALAPPDATA%\lf\extract.log 2>&1
+```
