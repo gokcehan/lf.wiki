@@ -96,3 +96,9 @@ brew install lf
 ```
 # pkg_add lf
 ```
+
+# Fedora
+```
+# dnf copr enable pennbauman/ports
+# dnf install lf
+```
