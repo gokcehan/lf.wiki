@@ -98,6 +98,7 @@ brew install lf
 ```
 
 # Fedora
+[Package](https://copr.fedorainfracloud.org/coprs/pennbauman/ports/package/lf/) is available in copr repository.
 ```
 # dnf copr enable pennbauman/ports
 # dnf install lf
