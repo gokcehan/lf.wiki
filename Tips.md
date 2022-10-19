@@ -663,6 +663,8 @@ cmd select-dirs ${{
 }}
 ```
 
+Note: The version of `xargs` in macOS does not support the `-d` option, nor is it needed; you can remove this (`-d '\n'`) to make these functions work. (In fact, it doesn't seem to be needed for the GNU version of `xargs` either.)
+
 # Show current directory in window title
 
 This is useful if you e.g. want to use [rofi](https://github.com/davatorium/rofi) to search for specific instance of lf.
