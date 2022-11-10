@@ -599,11 +599,13 @@ Here's another implementation which treats any character after the first "." as 
 cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-1 | xclip -i -selection clipboard
 ```
 
-# Ranger's open_with
+# Open with specific application
 
 ```
-cmd open-with %"$@" "$fx"
-map ` push :open-with<space>
+cmd open-with-gui &$@ $fx ## open a gui application outside lf client
+cmd open-with-cli $$@ $fx ## open a cli application inside lf client
+map o push :open-with-gui<space> ## input application
+map O push :open-with-cli<space> ## input application
 ```
 
 # Run a command with spaces escaped
