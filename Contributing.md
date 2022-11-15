@@ -1,6 +1,9 @@
 Code contributions are always welcomed in lf.
-If you are going to introduce a new feature, it is best to open an issue first for discussion.
+
+If you are going to introduce a new feature, it is best to open an issue first for discussion. If your feature can be implemented as a configuration option **please add it to the wiki**.
+
 For bug fixes, you can simply send a pull request.
+
 
 # Code conventions
 
