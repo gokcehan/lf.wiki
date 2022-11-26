@@ -296,3 +296,41 @@ set cleaner ctpvclear
 &ctpv -s $id
 &ctpvquit $id
 ```
+
+### Sandboxing preview operations ###
+
+While the default lf configuration only previews text files, using more complex preview parsers is somewhat dangerous.
+In case there is a vulnerability in a preview parser like pdftotext, it is possible to use this simple script to sandbox the previewer:
+
+```
+#!/bin/bash
+## previewSandbox.sh at ~/.config/lf/
+
+set -euo pipefail
+(
+    exec bwrap \
+     --ro-bind /usr/bin /usr/bin \
+     --ro-bind /usr/share/ /usr/share/ \
+     --ro-bind /usr/lib /usr/lib \
+     --ro-bind /usr/lib64 /usr/lib64 \
+     --symlink /usr/bin /bin \
+     --symlink /usr/bin /sbin \
+     --symlink /usr/lib /lib \
+     --symlink /usr/lib64 /lib64 \
+     --proc /proc \
+     --dev /dev  \
+     --ro-bind /etc /etc \
+     --ro-bind ~/.config ~/.config \
+     --ro-bind ~/.cache ~/.cache \
+     --ro-bind "$PWD" "$PWD" \
+     --unshare-all \
+     --new-session \
+     --seccomp 10 \
+     10< /usr/local/bin/seccomp_default_filter.bpf \
+     bash ~/.config/lf/preview.sh "$@"
+)
+```
+Set your previewer to the sandbox script and have your real preview script at ~/.config/lf/preview.sh
+
+`set previewer ~/.config/lf/previewSandbox.sh`
+
