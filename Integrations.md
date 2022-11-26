@@ -362,3 +362,15 @@ REM
 
 7z x %1 -o%~n1 -y 1> %LOCALAPPDATA%\lf\extract.log 2>&1
 ```
+
+# [atool](https://www.nongnu.org/atool/)
+
+Atool works as a simple frontend for various compression tools and can be used as a simple extract solution for many formats:
+```
+cmd extract ${{
+    set -f
+    atool -x $f
+}}
+```
+
+Since file extraction tools are occasionally affected by vulnerabilities that may allow overwriting files anywhere in the filesystem, it may be a good idea to sandbox the extraction process using this [script](https://github.com/valoq/bwscripts/blob/master/profiles/atool)
