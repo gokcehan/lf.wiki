@@ -325,8 +325,6 @@ set -euo pipefail
      --ro-bind "$PWD" "$PWD" \
      --unshare-all \
      --new-session \
-     --seccomp 10 \
-     10< /usr/local/bin/seccomp_default_filter.bpf \
      bash ~/.config/lf/preview.sh "$@"
 )
 ```
