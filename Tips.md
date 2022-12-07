@@ -204,6 +204,50 @@ cmd paste_try_cow &{{
 map p paste_try_cow
 ```
 
+# Persistent options (e.g. sorting) for some directories
+
+Let's say you generally prefer your sorting to be
+
+```sh
+# "latest modified first"
+set sortby time
+set reverse
+```
+
+but for some selected directories (e.g. for movies / tv series) you would prefer natural sort.
+
+Lf doesn't remember options changed at runtime, but luckily we do have `on-cd` and `user_{key}` options.
+
+Here is how the said example could be implemented using it:
+
+```sh
+cmd on-cd &{{
+    case "$PWD" in
+        /mnt/movies*)
+            lf -remote "send $id set user_prev_sortby $lf_sortby"
+            lf -remote "send $id set sortby natural"
+            lf -remote "send $id set noreverse"
+
+            lf -remote "send $id echomsg changed sort to natural"
+            ;;
+        *)
+            # restore sorting on directory exit
+            if [[ "$lf_user_prev_sortby" != "" ]]; then
+                lf -remote "send $id set sortby $lf_user_prev_sortby"
+                lf -remote "send $id set reverse"
+
+                lf -remote "send $id echomsg restored sort to $lf_user_prev_sortby"
+                lf -remote "send $id set user_prev_sortby ''"
+            fi
+            ;;
+    esac
+}}
+
+# run on startup too
+on-cd
+
+```
+
 # Command/Mapping to create new directories
 
 You can use the underlying `mkdir` command to create new directories.
