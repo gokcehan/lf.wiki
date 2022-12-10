@@ -116,7 +116,7 @@ Tested and works with `set shell bash` with `set shellopts '-eu'` (and GNU coreu
 
 (Read before using)
 
-```
+```sh
 cmd paste_try_cow &{{
     # # This was very helpful for debugging:
     # log_file="$HOME/lf-reflink-log-$(date +'%Y-%m-%d_%H-%M-%S')"
@@ -187,11 +187,13 @@ cmd paste_try_cow &{{
         else
             echo 'selected copy and lf native paste'
             lf -remote "send $id paste"
+            lf -remote "send clear"
         fi
 
     elif [ $mode = 'move' ]; then
         echo 'selected move and lf native paste'
         lf -remote "send $id paste"
+        lf -remote "send clear"
     fi
 
     # # for debug
