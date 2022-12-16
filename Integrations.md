@@ -374,3 +374,12 @@ cmd extract ${{
 ```
 
 Since file extraction tools are occasionally affected by vulnerabilities that may allow overwriting files anywhere in the filesystem, it may be a good idea to sandbox the extraction process using this [script](https://github.com/valoq/bwscripts/blob/master/profiles/atool)
+
+
+# [fish](https://fishshell.com/) 
+
+the lfcd function for bash, that makes it so that when quitting lf, the working dir will be the one you were in *in* lf. Add this to your config.fish file:  
+
+https://github.com/gokcehan/lf/blob/master/etc/lfcd.fish
+
+
