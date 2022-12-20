@@ -684,7 +684,7 @@ set preview
 set previewer "less -k ~/.config/less.lesskey"
 ```
 
-# select all files or directories in the current directory
+# Select all files or directories in the current directory
 
 ```
 cmd select-files ${{
