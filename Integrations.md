@@ -21,13 +21,13 @@ zoxide is a smarter `cd` command that helps you jump to any directory in just a 
 
 ```shell
 cmd z %{{
-    result="$(zoxide query --exclude "${PWD}" -- "$@")"
-    lf -remote "send ${id} cd '${result}'"
+	result="$(zoxide query --exclude $PWD $@)"
+	lf -remote "send $id cd $result"
 }}
 
 cmd zi ${{
-    result="$(zoxide query -i -- "$@")"
-    lf -remote "send ${id} cd '${result}'"
+	result="$(zoxide query -i)"
+	lf -remote "send $id cd $result"
 }}
 ```
 
