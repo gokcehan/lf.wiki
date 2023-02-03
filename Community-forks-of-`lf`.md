@@ -1,4 +1,4 @@
-# Community forks of `lf
+# Community forks of `lf`
 
 ## ilyagr@'s fork
 
