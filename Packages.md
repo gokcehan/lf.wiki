@@ -54,16 +54,22 @@ The following packages are available in the AUR.
 
 # Windows
 
-Package is available in [Chocolatey](https://chocolatey.org/).
+lf is available in [Chocolatey](https://chocolatey.org/).
 
 ```
 # choco install lf
 ```
 
-And also in [Scoop](https://scoop.sh/).
+And in [Scoop](https://scoop.sh/).
 
 ```
 # scoop install lf
+```
+
+And in [Winget](https://learn.microsoft.com/en-us/windows/package-manager/).
+
+```
+# winget install gokcehan.lf
 ```
 
 # Solus
