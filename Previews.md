@@ -218,7 +218,7 @@ The cleaner script is **~/.config/lf/lf_kitty_clean**:
 ```
 #!/usr/bin/env bash
 
-kitty +icat --clear --silent --transfer-mode file
+kitty +kitten icat --clear --stdin no --silent --transfer-mode file < /dev/null > /dev/tty
 ```
 
 And the previewer is at **~/.config/lf/lf_kitty_preview**:
@@ -232,7 +232,7 @@ x=$4
 y=$5
 
 if [[ "$( file -Lb --mime-type "$file")" =~ ^image ]]; then
-    kitty +icat --silent --transfer-mode file --place "${w}x${h}@${x}x${y}" "$file"
+    kitty +kitten icat --silent --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$file" < /dev/null > /dev/tty
     exit 1
 fi
 
@@ -254,14 +254,14 @@ y=$5
 filetype="$( file -Lb --mime-type "$file")"
 
 if [[ "$filetype" =~ ^image ]]; then
-    kitty +icat --silent --transfer-mode file --place "${w}x${h}@${x}x${y}" "$file"
+    kitty +kitten icat --silent --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$file" < /dev/null > /dev/tty
     exit 1
 fi
 
 if [[ "$filetype" =~ ^video ]]; then
     # vidthumb is from here:
     # https://raw.githubusercontent.com/duganchen/kitty-pistol-previewer/main/vidthumb
-    kitty +icat --silent --transfer-mode file --place "${w}x${h}@${x}x${y}" "$(vidthumb "$file")"
+    kitty +kitten icat --silent --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$(vidthumb "$file")" < /dev/null > /dev/tty
     exit 1
 fi
 
