@@ -296,11 +296,11 @@ cmd zle-init :{{
 
 # YouTube
 
-It is possible to use lf as a means to search, preview, and play videos hosted on YouTube.
-Scripts are hosted at the following repositories implementing this feature:
+The following script allows you to use lf as a means to search, preview, and play videos hosted on YouTube:
 
-- https://github.com/neeshy/lfyt (use youtube-dl)
-- https://github.com/slavistan/lf-gadgets/tree/master/lf-yt (uses an API key, much faster)
+https://github.com/slavistan/lf-gadgets/tree/master/lf-yt
+
+Keep in mind, it requires a YouTube API key.
 
 # [QuickLook](https://github.com/QL-Win/QuickLook)
 
