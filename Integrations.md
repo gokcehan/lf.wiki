@@ -310,6 +310,15 @@ On Windows, you can use QuickLook with lf to preview files just like with other 
 map <space> $your/path/to/QuickLook.exe %f%
 ```
 
+If using WSL on windows, you can convert file paths using `wslpath -w` and execute them with powershell
+```
+map <space> ${{
+    QL_EXE='C:\PATH_TO\QuickLook.exe'
+    QL_FILE=$(wslpath -w $f)
+    powershell.exe "$QL_EXE $QL_FILE"
+}}
+```
+
 then you can use <kbd>space</kbd> to preview any files. Notice that this mapping replaces the original function of <kbd>space</kbd>.
 
 # [lame](https://lame.sourceforge.io/)
