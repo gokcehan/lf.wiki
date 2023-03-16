@@ -6,11 +6,11 @@ curl https://raw.githubusercontent.com/gokcehan/lf/master/etc/colors.example -o 
 curl https://raw.githubusercontent.com/gokcehan/lf/master/etc/icons.example -o ~/.config/lf/icons
 ```
 
-The exact location of these configuration files are listed in "Configuration" section of the documentation. More information about colors and icons configuration mechanisms can be found in "Colors" and "Icons" sections of the documentation.
+For icons, you also need to enable the option (i.e. `set icons`) in your configuration file. The exact location of these configuration files are listed in "Configuration" section of the documentation. More information about colors and icons configuration mechanisms can be found in "Colors" and "Icons" sections of the documentation.
 
 From version r27 onwards, colors and icons file support was added as a replacement for the previous configuration method using environmental variables. Old environmental variable method remains in the program as a fallback mechanism to have better default colors when the user does not have any configuration. Icon configuration through environment variables is also left in the program only to keep the symmetry between colors and icons configuration mechanisms. However, it is highly recommended to use icons file for the icon configuration instead. For color configuration, you can still prefer environmental variables if and only if you want to maintain a common configuration for `ls` and `lf`.
 
-The advantages of the use of configuration files over environmental variables are as follows:
+The advantages of configuration files over environmental variables are as follows:
 
 - Configuration for `lf` does not leak to shell configuration files.
 - You can set your terminal to directly launch `lf` without any wrapper shell.
