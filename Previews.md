@@ -1,7 +1,7 @@
 # Image Previews
 ### With [Überzug](https://github.com/seebye/ueberzug)
 
-If you wish to use Überzug for image previews, it is necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your PATH:
+If you wish to use Überzug for image previews, it is necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your PATH, you will be using this file to start lf with preview utilities:
 ```sh
 #!/bin/sh
 set -e
@@ -47,7 +47,7 @@ if [ -n "$FIFO_UEBERZUG" ]; then
 fi
 ```
 
-It will now be necessary to modify your previewer script to call our `draw_img.sh` script. Your previewer script may look like this:
+It will now be necessary to modify your previewer script to call our `draw_img.sh` script. Make a file named "previewer.sh" under lf configuration folder, also make sure it's executable. Your previewer script may look like this:
 ```sh
 #!/bin/sh
 draw() {
