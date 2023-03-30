@@ -204,7 +204,7 @@ map + :video_preview
 
 ### With Kitty and Pistol
 
-The following setup will use [kitty](https://sw.kovidgoyal.net/kitty/) to display images, and fall back to [pistol](https://github.com/doronbehar/pistol) for everything else.
+The following setup will use [kitty](https://sw.kovidgoyal.net/kitty/) to display images, and fall back to [pistol](https://github.com/doronbehar/pistol) for everything else. This also works with the [wezterm](https://github.com/wez/wezterm) or Konsole terminal.
 
 As usual, we'll specify a previewer and a cleaner in ~/.config/lf/lfrc:
 
