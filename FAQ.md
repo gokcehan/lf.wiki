@@ -111,7 +111,7 @@ For example, there is no builtin `:mkdir` command and users are meant to use `$m
 `lf` has features to make the use of these underlying shell commands as easy as possible.
 For example, piping shell commands are used to avoid ui flicker and show any errors in the ui (i.e. `%mkdir`), `:push` is used to keybind these commands to avoid typing (e.g. `map a :push %mkdir<space>`), and completion works with shell commands for when there is no dedicated keybinding (e.g. `%mkd<tab>`).
 Such direct use of the shell brings the benefits of shell to `lf`.
-For example, you can create multiple directory with a single command (e.g. `%mkdir foo bar`), use brace expansions if you have bashism (e.g. `%mkdir foo-{bar,baz}`), and use the usual shell idioms when you need more power (e.g. `%seq 10 | xargs -I{} mkdir out-{}`).
+For example, you can create multiple directory with a single command (e.g. `%mkdir foo bar`), use brace expansions if you have bashism (e.g. `%mkdir foo-{bar,baz}`), and use the usual shell idioms when you need more power (e.g. `%seq 10 | xargs -I{} mkdir foo-{}`).
 In a way, having easy access to the shell is the most powerful feature of `lf`.
 
 Currently, there are some exceptions to this rule:
