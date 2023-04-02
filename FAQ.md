@@ -103,3 +103,22 @@ While these things may not be direct advantages or disadvantages for all, they m
 
     Many things still change frequently in `lf` which may require users to modify their configurations.
 There may also be occasional obvious bugs in `lf` especially in newer features.
+
+# Why are there no builtin commands for file operations in `lf`?
+
+Builtin commands for most file operations are left out in favor of their shell counterparts.
+For example, there is no builtin `:mkdir` command and users are meant to use `$mkdir` or `%mkdir` instead.
+`lf` has features to make the use of these underlying shell commands as easy as possible.
+For example, piping shell commands are used to avoid ui flicker and show any errors in the ui (i.e. `%mkdir`), `:push` is used to keybind these commands to avoid typing (e.g. `map a :push %mkdir<space>`), and completion works with shell commands for when there is no dedicated keybinding (e.g. `%mkd<tab>`).
+Such direct use of the shell brings the benefits of shell to `lf`.
+For example, you can create multiple directory with a single command (e.g. `%mkdir foo bar`), use brace expansions if you have bashism (e.g. `%mkdir foo-{bar,baz}`), and use the usual shell idioms when you need more power (e.g. `%seq 10 | xargs -I{} mkdir out-{}`).
+In a way, having easy access to the shell is the most powerful feature of `lf`.
+
+Currently, there are some exceptions to this rule:
+
+- There is a builtin `:delete` command because it is useful to have a prompting mechanism by default for safety and single letter prompts without enter key can be complicated in shell commands.
+
+- There is a builtin `:rename` command because it is useful to have a prompting mechanism by default for safety and keeping the current name in the prompt can be complicated in shell commands.
+
+Currently, there are no builtin commands for `mkdir`, `touch`, `chmod`, `chown`, `chgrp`, and `ln`.
+Feel free to open an issue for discussion if you think there is a strong rationale for having a builtin command for a command from this list or elsewhere.
