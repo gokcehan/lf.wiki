@@ -122,3 +122,5 @@ Currently, there are some exceptions to this rule:
 
 Currently, there are no builtin commands for `mkdir`, `touch`, `chmod`, `chown`, `chgrp`, and `ln`.
 Feel free to open an issue for discussion if you think there is a strong rationale for having a builtin command for a command from this list or elsewhere.
+
+There are numerous examples of possible configurations for such operations in the [Tips](https://github.com/gokcehan/lf/wiki/Tips) section of the Wiki.
