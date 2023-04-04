@@ -40,7 +40,7 @@ You can also define this as a named command (e.g. `cmd recol &{{ .. }}`) and the
 Although previews can be toggled using the `preview` option, the number of columns displayed remains the same, which results in the directories being shifted to a different column. To prevent the directories from being shifted, the number of columns also adjusted when toggling the preview:
 
 ```
-cmd preview_toggle %{{
+cmd toggle_preview %{{
     if [ "$lf_preview" = "true" ]; then
         lf -remote "send $id :set preview false; set ratios 1:5"
     else
@@ -48,7 +48,7 @@ cmd preview_toggle %{{
     fi
 }}
 
-map zp preview_toggle
+map zp toggle_preview
 ```
 
 # Copy or move files on client instead of server
