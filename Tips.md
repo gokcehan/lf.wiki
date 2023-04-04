@@ -41,11 +41,11 @@ Although previews can be toggled using the `preview` option, the number of colum
 
 ```
 cmd preview_toggle %{{
-  if [ "$lf_preview" = "true" ]; then
-    lf -remote "send $id :set preview false; set ratios 1:5"
-  else
-    lf -remote "send $id :set preview true; set ratios 1:2:3"
-  fi
+    if [ "$lf_preview" = "true" ]; then
+        lf -remote "send $id :set preview false; set ratios 1:5"
+    else
+        lf -remote "send $id :set preview true; set ratios 1:2:3"
+    fi
 }}
 
 map zp preview_toggle
