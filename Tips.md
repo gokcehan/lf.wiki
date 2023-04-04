@@ -35,6 +35,22 @@ You can check the terminal width on startup and set number of columns accordingl
 
 You can also define this as a named command (e.g. `cmd recol &{{ .. }}`) and then call it once on startup (e.g. `recol`) so it will also be available as a command.
 
+# Toggling the preview column
+
+Although previews can be toggled using the `preview` option, the number of columns displayed remains the same, which results in the directories being shifted to a different column. To prevent the directories from being shifted, the number of columns also adjusted when toggling the preview:
+
+```
+cmd preview_toggle %{{
+  if [ "$lf_preview" = "true" ]; then
+    lf -remote "send $id :set preview false; set ratios 1:5"
+  else
+    lf -remote "send $id :set preview true; set ratios 1:2:3"
+  fi
+}}
+
+map zp preview_toggle
+```
+
 # Copy or move files on client instead of server
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and paste them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
