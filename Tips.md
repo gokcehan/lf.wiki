@@ -51,6 +51,22 @@ cmd toggle_preview %{{
 map zp toggle_preview
 ```
 
+# Move to next/previous sibling directory
+
+Although there is no native support for moving to the next/previous sibling directory in `lf`, this can be achieved by chaining commands:
+
+```
+map J :updir; down; open
+map K :updir; up; open
+```
+
+There is a caveat where if the sibling is a file, then it will be selected and opened instead. However, the `dironly` option can be used to prevent a file from being selected:
+
+```
+map J :updir; set dironly true; down; set dironly false; open
+map K :updir; set dironly true; up; set dironly false; open
+```
+
 # Copy or move files on client instead of server
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and paste them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
