@@ -2,7 +2,7 @@
 
 If you have go installed on your machine and want to build `lf` yourself from the source, you can use the following command:
 
-    env CGO_ENABLED=0 GO111MODULE=on go install -ldflags="-s -w" github.com/gokcehan/lf
+    env CGO_ENABLED=0 go install -ldflags="-s -w" github.com/gokcehan/lf
 
 Make sure you are not inside a directory with a Go module when you run this command and also `$GOPATH/bin` is in your `$PATH` variable.
 
@@ -11,13 +11,11 @@ On Windows, you need to modify this command to set environment variables properl
 On `cmd`, you can use:
 
     set CGO_ENABLED=0
-    set GO111MODULE=on
     go install -ldflags="-s -w" github.com/gokcehan/lf
 
 On `powershell`, you can use:
 
     $env:CGO_ENABLED = '0'
-    $env:GO111MODULE = 'on'
     go install -ldflags="-s -w" github.com/gokcehan/lf
 
 Master branch is rarely broken so building from source should often be safe though new features may not always work as expected.
