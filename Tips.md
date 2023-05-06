@@ -720,30 +720,25 @@ set previewer "less -k ~/.config/less.lesskey"
 
 ```
 cmd select-files ${{
-    { echo "$fs"; find -L "$(pwd)" -mindepth 1 -maxdepth 1 -type f; } |
-        if [ "$lf_hidden" = "false" ]; then
-          # remove any hidden files so you only select files you can see.
-          grep -v '/\.[^/]\+$'
-        else
-          cat
-        fi |
-        sed '/^$/d; s/ /\\ /g' | sort | uniq -u |
-        xargs -d '\n' -r -I{} lf -remote "send $id toggle {}"
+    if [ "$lf_hidden" = 'false' ]; then
+        find "$PWD" -mindepth 1 -maxdepth 1 -type f -not -name '.*' -print0
+    else
+        find "$PWD" -mindepth 1 -maxdepth 1 -type f -print0
+    fi |
+    sed 's/ /\\ /g' |
+    xargs -0 -I{} lf -remote "send $id toggle {}"
 }}
 
 cmd select-dirs ${{
-    { echo "$fs"; find -L "$(pwd)" -mindepth 1 -maxdepth 1 -type d; } |
-        if [ "$lf_hidden" = "false" ]; then
-          grep -v '/\.[^/]\+$'
-        else
-          cat
-        fi |
-        sed '/^$/d; s/ /\\ /g' | sort | uniq -u |
-        xargs -d '\n' -r -I{} lf -remote "send $id toggle {}"
+    if [ "$lf_hidden" = 'false' ]; then
+        find "$PWD" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -print0
+    else
+        find "$PWD" -mindepth 1 -maxdepth 1 -type d -print0
+    fi |
+    sed 's/ /\\ /g' |
+    xargs -0 -I{} lf -remote "send $id toggle {}"
 }}
 ```
-
-Note: The version of `xargs` in macOS does not support the `-d` option, nor is it needed; you can remove this (`-d '\n'`) to make these functions work. (In fact, it doesn't seem to be needed for the GNU version of `xargs` either.)
 
 # Show current directory in window title
 
