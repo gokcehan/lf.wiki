@@ -727,7 +727,7 @@ cmd select-files ${{
         else
           cat
         fi |
-        sed '/^$/d' | sort | uniq -u |
+        sed '/^$/d; s/ /\\ /g' | sort | uniq -u |
         xargs -d '\n' -r -I{} lf -remote "send $id toggle {}"
 }}
 
@@ -738,7 +738,7 @@ cmd select-dirs ${{
         else
           cat
         fi |
-        sed '/^$/d' | sort | uniq -u |
+        sed '/^$/d; s/ /\\ /g' | sort | uniq -u |
         xargs -d '\n' -r -I{} lf -remote "send $id toggle {}"
 }}
 ```
