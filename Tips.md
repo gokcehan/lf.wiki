@@ -1,5 +1,18 @@
 Most of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a posix compatible shell. You may need to adjust these to your setup accordingly.
 
+# Edit and reload config file
+
+It is possible to assign a keybinding for editing and reloading the config file. This is convenient especially when you are making config changes as a new user:
+
+```
+cmd edit-config ${{
+    $EDITOR ~/.config/lf/lfrc
+    lf -remote "send $id source ~/.config/lf/lfrc"
+}}
+
+map C edit-config
+```
+
 # Enable Borders
 
 If you want to have borders around the columns:
