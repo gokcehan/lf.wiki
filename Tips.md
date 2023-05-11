@@ -732,24 +732,30 @@ set previewer "less -k ~/.config/less.lesskey"
 # Select all files or directories in the current directory
 
 ```
-cmd select-files ${{
-    if [ "$lf_hidden" = 'false' ]; then
-        find "$PWD" -mindepth 1 -maxdepth 1 -type f -not -name '.*' -print0
-    else
-        find "$PWD" -mindepth 1 -maxdepth 1 -type f -print0
-    fi |
-    sed 's/ /\\ /g' |
-    xargs -0 -I{} lf -remote "send $id toggle {}"
+cmd select-files &{{
+    get_files() {
+        if [ "$lf_hidden" = 'false' ]; then
+            find "$PWD" -mindepth 1 -maxdepth 1 -type f -not -name '.*' -print0
+        else
+            find "$PWD" -mindepth 1 -maxdepth 1 -type f -print0
+        fi |
+        xargs -0 printf ' %q'
+    }
+
+    lf -remote "send $id toggle $(get_files)"
 }}
 
-cmd select-dirs ${{
-    if [ "$lf_hidden" = 'false' ]; then
-        find "$PWD" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -print0
-    else
-        find "$PWD" -mindepth 1 -maxdepth 1 -type d -print0
-    fi |
-    sed 's/ /\\ /g' |
-    xargs -0 -I{} lf -remote "send $id toggle {}"
+cmd select-dirs &{{
+    get_dirs() {
+        if [ "$lf_hidden" = 'false' ]; then
+            find "$PWD" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -print0
+        else
+            find "$PWD" -mindepth 1 -maxdepth 1 -type d -print0
+        fi |
+        xargs -0 printf ' %q'
+    }
+
+    lf -remote "send $id toggle $(get_dirs)"
 }}
 ```
 
