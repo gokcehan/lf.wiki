@@ -742,7 +742,7 @@ cmd select-files &{{
         xargs -0 printf ' %q'
     }
 
-    lf -remote "send $id toggle $(get_files)"
+    lf -remote "send $id :unselect; toggle $(get_files)"
 }}
 
 cmd select-dirs &{{
@@ -755,7 +755,7 @@ cmd select-dirs &{{
         xargs -0 printf ' %q'
     }
 
-    lf -remote "send $id toggle $(get_dirs)"
+    lf -remote "send $id :unselect; toggle $(get_dirs)"
 }}
 ```
 
