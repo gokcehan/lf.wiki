@@ -64,6 +64,19 @@ cmd toggle_preview %{{
 map zp toggle_preview
 ```
 
+# Changing the preview directory cursor
+
+Since release r29, `lf` defaults to using an underline for the cursor in the preview pane, in order to distinguish it from the active cursor.
+This is controlled by the `cursorpreviewfmt` [option](https://pkg.go.dev/github.com/gokcehan/lf#hdr-Options).
+
+Here are a few examples for different values of the option:
+
+| underline (default) | pre-r29 behavior | grey cursor | no cursor |
+|--------|--------|--------|--------|
+| `set cursorpreviewfmt "\033[4m"` | `set cursorpreviewfmt "\033[7m"`  | `set cursorpreviewfmt "\033[7;90m"` | `set cursorpreviewfmt ""` |
+| ![image](https://github.com/gokcehan/lf/assets/4123047/5add4d8f-f7c3-4caa-8388-258374ab5c6a) | ![image](https://github.com/gokcehan/lf/assets/4123047/c0829471-7703-4f94-ad61-eaee89d18d97) | ![image](https://github.com/gokcehan/lf/assets/4123047/718c79d4-404f-4e5b-88ec-edb0308c199a) | ![image](https://github.com/gokcehan/lf/assets/4123047/d2ed0edc-6248-4fb1-ba81-5c84f534d057) |
+
+
 # Move to next/previous sibling directory
 
 Although there is no native support for moving to the next/previous sibling directory in `lf`, this can be achieved by chaining commands:
