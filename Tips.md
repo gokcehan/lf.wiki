@@ -76,6 +76,7 @@ Here are a few examples for different values of the option:
 | `set cursorpreviewfmt "\033[4m"` | `set cursorpreviewfmt "\033[7m"`  | `set cursorpreviewfmt "\033[7;90m"` | `set cursorpreviewfmt ""` |
 | ![image](https://github.com/gokcehan/lf/assets/4123047/5add4d8f-f7c3-4caa-8388-258374ab5c6a) | ![image](https://github.com/gokcehan/lf/assets/4123047/c0829471-7703-4f94-ad61-eaee89d18d97) | ![image](https://github.com/gokcehan/lf/assets/4123047/718c79d4-404f-4e5b-88ec-edb0308c199a) | ![image](https://github.com/gokcehan/lf/assets/4123047/d2ed0edc-6248-4fb1-ba81-5c84f534d057) |
 
+This uses ANSI codes, see for example [this reference](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#colors--graphics-mode).
 
 # Move to next/previous sibling directory
 
