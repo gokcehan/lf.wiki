@@ -8,7 +8,7 @@ A new cd command that helps you navigate faster by learning your habits.
 ```shell
 cmd z-jump ${{
   # ZLUA_SCRIPT="/path/to/z.lua"  # Usually unnecessary
-  lf -remote "send ${id} cd '$($ZLUA_SCRIPT -e $@)'"
+  lf -remote "send ${id} cd \"$($ZLUA_SCRIPT -e $@ | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 map Z push :z-jump<space>-I<space>
 map zb push :z-jump<space>-b<space>
@@ -21,12 +21,12 @@ zoxide is a smarter `cd` command that helps you jump to any directory in just a 
 
 ```shell
 cmd z %{{
-	result="$(zoxide query --exclude $PWD $@)"
+	result="$(zoxide query --exclude $PWD $@ | sed 's/\\/\\\\/g;s/"/\\"/g')"
 	lf -remote "send $id cd \"$result\""
 }}
 
 cmd zi ${{
-	result="$(zoxide query -i)"
+	result="$(zoxide query -i | sed 's/\\/\\\\/g;s/"/\\"/g')"
 	lf -remote "send $id cd \"$result\""
 }}
 ```
@@ -46,7 +46,7 @@ Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
 autojump can be used to jump to a directory in lf that contains a given string:
 
 ```
-cmd aj %lf -remote "send $id cd '$(autojump $1)'"
+cmd aj %lf -remote "send $id cd '$(autojump $1 | sed 's/\\/\\\\/g;s/"/\\"/g')'"
 map a push :aj<space>
 ```
 
@@ -58,13 +58,16 @@ fasd can be used to navigate directories:
 
 ```
 cmd fasd_dir ${{
-    res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty | sed 's/\\/\\\\/g;s/"/\\"/g')"
-    if [ -d "$res" ]; then
-        cmd="cd"
-    else
-        cmd="select"
-    fi
-    lf -remote "send $id $cmd \"$res\""
+    res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty)"
+    if [ -n "$res" ]; then
+        if [ -d "$res" ]; then
+            cmd="cd"
+        else
+            cmd="select"
+        fi
+        res="$(printf '%s' "$res" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+        lf -remote "send $id $cmd \"$res\""
+    fi  
 }}
 
 map go :fasd_dir
@@ -77,7 +80,7 @@ A couple of useful Git commands that can be run directly from LF if you're in a 
 ```
 cmd git_branch ${{
     git branch | fzf | xargs git checkout
-    pwd_shell=$(pwd)
+    pwd_shell=$(pwd | sed 's/\\/\\\\/g;s/"/\\"/g')
     lf -remote "send $id updir"
     lf -remote "send $id cd \"$pwd_shell\""
 }}
@@ -123,15 +126,16 @@ If you want to jump to a file or directory in lf using fuzzy matching, you can u
 
 ```
 cmd fzf_jump ${{
-    res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location' | sed 's/\\/\\\\/g;s/"/\\"/g')"
-    if [ -d "$res" ] ; then
-        cmd="cd"
-    elif [ -f "$res" ] ; then
-        cmd="select"
-    else
-        exit 0
+    res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location')"
+    if [ -n "$res" ]; then
+        if [ -d "$res" ]; then
+            cmd="cd"
+        else
+            cmd="select"
+        fi
+        res="$(printf '%s' "$res" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+        lf -remote "send $id $cmd \"$res\""
     fi
-    lf -remote "send $id $cmd \"$res\""
 }}
 map <c-f> :fzf_jump
 ```
@@ -142,15 +146,14 @@ Combining [fzf with ripgrep](https://github.com/junegunn/fzf#3-interactive-ripgr
 
 ```
 cmd fzf_search ${{
-    res="$( \
-        RG_PREFIX="rg --column --line-number --no-heading --color=always \
-            --smart-case "
+    RG_PREFIX="rg --column --line-number --no-heading --color=always --smart-case "
+    res="$(
         FZF_DEFAULT_COMMAND="$RG_PREFIX ''" \
             fzf --bind "change:reload:$RG_PREFIX {q} || true" \
             --ansi --layout=reverse --header 'Search in files' \
-            | cut -d':' -f1
+            | cut -d':' -f1 | sed 's/\\/\\\\/g;s/"/\\"/g'
     )"
-    [ ! -z "$res" ] && lf -remote "send $id select \"$res\""
+    [ -n "$res" ] && lf -remote "send $id select \"$res\""
 }}
 map gs :fzf_search
 ```
@@ -183,11 +186,12 @@ cmd open ${{
     case "$f" in
         *.tar.bz|*.tar.bz2|*.tbz|*.tbz2|*.tar.gz|*.tgz|*.tar.xz|*.txz|*.zip|*.rar|*.iso)
             mntdir="$f-archivemount"
-            [ ! -d "$mntdir" ] && {
+            if [ ! -d "$mntdir" ]; then
                 mkdir "$mntdir"
                 archivemount "$f" "$mntdir"
                 echo "$mntdir" >> "/tmp/__lf_archivemount_$id"
-            }
+            fi
+            mntdir="$(printf '%s' "$mntdir" | sed 's/\\/\\\\/g;s/"/\\"/g')"
             lf -remote "send $id cd \"$mntdir\""
             lf -remote "send $id reload"
             ;;
