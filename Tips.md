@@ -704,6 +704,22 @@ Here's another implementation which treats any character after the first "." as 
 cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-1 | xclip -i -selection clipboard
 ```
 
+## Ctrl+C to copy one file path
+
+If you just want use Ctrl+c to copy the path to the current file into the clipboard (and the paste it with the terminal's Ctrl+Shift+v shortcut), use the following:
+
+```
+cmd copy_to_clipboard %{{
+    if type pbcopy > /dev/null 2>&1; then
+    printf '%s' "$f" | pbcopy
+    elif type xsel > /dev/null 2>&1; then
+    printf '%s' "$f" | xsel -ib
+    fi
+}}
+map <c-c> :copy_to_clipboard
+```
+Note that it uses pbcopy on OS X and xsel on Linux.
+
 # Open with a specific application
 
 ```
