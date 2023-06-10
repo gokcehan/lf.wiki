@@ -586,6 +586,18 @@ original names and locations, preventing overwrites. The OS suggests deleting it
 the trash when running low on space. Functionality for finding files that were moved to
 trash and restoring them to their original locations is available.
 
+Assuming `gio trash` is in use the next command provides a way to restore selected files 
+when browsing the `Trash` folder, located at `~/.local/share/Trash/files/`:
+
+```
+cmd trash-restore %{{
+  set -f
+  ft=$(basename -a $fx|sed -e 's/^/trash:\/\/\//')
+  gio trash --restore $ft
+  echo 'restored' $(basename -a $fx)
+}}
+```
+
 # New folder with selected item(s)
 
 A function similar to macOS Finder.app
