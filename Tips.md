@@ -753,6 +753,14 @@ cmd run-escaped %{{
 map \\ push :run-escaped<space>
 ```
 
+# Repeating the previous command
+
+Press `.` to repeat the last command typed on the command line:
+
+```
+map . :read; cmd-history-prev; cmd-enter
+```
+
 # Share any file 256MiB limit
 
 returned url wil be appended to clipboard (linux) edit to pbcopy for osx
