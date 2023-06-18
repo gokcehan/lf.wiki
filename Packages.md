@@ -41,7 +41,7 @@ You can copy this file to an appropriate folder to make it available (e.g. `/usr
 
 # Arch Linux
 
-The package is available in the [community](https://archlinux.org/packages/community/x86_64/lf/) repository.
+The package is available in the [extra](https://archlinux.org/packages/extra/x86_64/lf/) repository.
 
 ```
 # pacman -S lf
