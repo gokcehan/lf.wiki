@@ -892,3 +892,31 @@ cmd bookmark_create ${{
     echo $PWD > $LF_BOOKMARK_PATH/$ans
 }}
 ```
+
+# Support for custom profiles/themes
+
+Although `lf` doesn't directly support profiles/themes, it is possible to emulate this by placing the profile settings inside separate files and loading them using the `source` command. The profiles can be placed in a dedicated directory such as `~/.config/lf/profiles`.
+
+`~/.config/lf/profiles/foo`:
+
+```
+set info size
+set promptfmt "\033[32m%u\033[34m%d\033[0m%f"
+set ratios 1:1:1
+```
+
+`~/.config/lf/profiles/bar`:
+
+```
+set info time
+set promptfmt "\033[36m%d\033[33m%f"
+set ratios 1:1:2
+```
+
+`lfrc` file:
+
+```
+cmd profile &lf -remote "send $id source ~/.config/lf/profiles/$1"
+```
+
+With this, it should be possible to switch profiles using `profile foo` and `profile bar`. You may want to additionally create a profile with the default settings and source it before switching profiles, so that settings from the previous profile are not retained.
