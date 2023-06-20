@@ -64,6 +64,8 @@ cmd toggle_preview %{{
 map zp toggle_preview
 ```
 
+Note that the order of commands can matter. For example, `preview` cannot be enabled if `ratios` contains only a single number, so something like `set ratios 1; set preview true` won't work.
+
 # Changing the preview directory cursor
 
 Since release r29, `lf` defaults to using an underline for the cursor in the preview pane, in order to distinguish it from the active cursor.
