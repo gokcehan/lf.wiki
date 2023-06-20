@@ -64,7 +64,7 @@ cmd toggle_preview %{{
 map zp toggle_preview
 ```
 
-Note that the order of commands can matter. For example, `preview` cannot be enabled if `ratios` contains only a single number, so something like `set ratios 1; set preview true` won't work.
+Note that the order of commands can matter. For example, `preview` cannot be enabled if `ratios` contains only a single number, so if `ratios` is currently set to `1`, then you must use `set ratios 1:1; set preview true` instead of `set preview true; set ratios 1:1`.
 
 # Changing the preview directory cursor
 
