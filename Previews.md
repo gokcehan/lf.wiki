@@ -215,7 +215,7 @@ set cleaner ~/.config/lf/lf_kitty_clean
 
 The cleaner script is **~/.config/lf/lf_kitty_clean**:
 
-```
+```sh
 #!/usr/bin/env bash
 
 kitty +kitten icat --clear --stdin no --silent --transfer-mode file < /dev/null > /dev/tty
@@ -223,7 +223,7 @@ kitty +kitten icat --clear --stdin no --silent --transfer-mode file < /dev/null 
 
 And the previewer is at **~/.config/lf/lf_kitty_preview**:
 
-```
+```sh
 #!/usr/bin/env bash
 file=$1
 w=$2
@@ -243,7 +243,7 @@ Don't forget to mark the files as executable: `chmod +x ~/.config/lf/lf_kitty_{c
 
 As with the setups above, you can integrate ffmpegthumbnailer into the previewer to it to support videos. The following modification, for example, uses the [vidthumb](https://raw.githubusercontent.com/duganchen/kitty-pistol-previewer/main/vidthumb) script:
 
-```
+```sh
 #!/usr/bin/env bash
 file=$1
 w=$2
@@ -302,7 +302,7 @@ set cleaner ctpvclear
 While the default lf configuration only previews text files, using more complex preview parsers is somewhat dangerous.
 In case there is a vulnerability in a preview parser like pdftotext, it is possible to use this simple script to sandbox the previewer:
 
-```
+```sh
 #!/bin/bash
 ## previewSandbox.sh at ~/.config/lf/
 
