@@ -460,44 +460,28 @@ cmd bulkrename ${{
 map R bulkrename
 ```
 
-# Rename commands similar to those of ranger
+# Enhancing the `rename` command
 
-Recent versions of Lf provide a builtin `rename` command. It is mapped by default to `r`. You can use the default mapping and command as is, or you can extend it so it'll feel a little bit more like in ranger.
+By default, `lf` places the cursor at the extension when renaming a file, however this behavior can be modified:
+
+| Keybinding | Description                                               |
+| :--------: | --------------------------------------------------------- |
+|    `i`     | `rename` with cursor at the extension (original behavior) |
+|    `I`     | `rename` with cursor at the beginning                     |
+|    `A`     | `rename` with cursor at the end                           |
+|    `c`     | `rename` with filename stem deleted                       |
+|    `C`     | `rename` with entire filename deleted                     |
 
 ```
-# Unmap the default binding
+# unmap the default rename keybinding
 map r
-# Rename the file with a completely different name
-map rc push :rename<space>
-# Edit the current filename
-map ra ${{
-	# get 'basename' of the selection
-	filename="${f##*/}"
-	# quote it so we won't deal with quotes in the lf -remote command
-	filename="$(printf '%q' "$filename")"
-	filename="${filename// /<space>}"
-	lf -remote "send $id push :rename<space>$filename"
-}}
-# Edit filename before the extension
-map re ${{
-	# get 'basename' of the selection
-	filename="${f##*/}"
-	# quote it so we won't deal with quotes in the lf -remote command
-	filename="$(printf '%q' "$filename")"
-	filename="${filename// /<space>}"
-	lf -remote "send $id push :rename<space>$filename<a-b><c-b>"
-}}
-```
 
-The following was tested with the following shell related Lf settings:
-
+map i rename
+map I :rename; cmd-home
+map A :rename; cmd-end
+map c :rename; cmd-delete-home
+map C :rename; cmd-end; cmd-delete-home
 ```
-set shell zsh
-set shellopts '-ey'
-set ifs "\n"
-```
-
-See https://github.com/gokcehan/lf/issues/279 for more implementations.
 
 # Follow symlinks
 You can define a command to follow links:
