@@ -462,15 +462,15 @@ map R bulkrename
 
 # Enhancing the `rename` command
 
-By default, `lf` places the cursor at the extension when renaming a file, however this behavior can be modified:
+By default, `lf` places the cursor at the extension when renaming a file, however this behavior can be modified as follows:
 
-| Keybinding | Description                                               |
-| :--------: | --------------------------------------------------------- |
-|    `i`     | `rename` with cursor at the extension (original behavior) |
-|    `I`     | `rename` with cursor at the beginning                     |
-|    `A`     | `rename` with cursor at the end                           |
-|    `c`     | `rename` with filename stem deleted                       |
-|    `C`     | `rename` with entire filename deleted                     |
+| Keybinding | Description                                               | Effect of renaming `foo.txt` |
+| :--------: | --------------------------------------------------------- | ---------------------------- |
+|    `i`     | `rename` with cursor at the extension (original behavior) | `rename: foo\|.txt`          |
+|    `I`     | `rename` with cursor at the beginning                     | `rename: \|foo.txt`          |
+|    `A`     | `rename` with cursor at the end                           | `rename: foo.txt\|`          |
+|    `c`     | `rename` with filename stem deleted                       | `rename: \|.txt`             |
+|    `C`     | `rename` with entire filename deleted                     | `rename: \|`                 |
 
 ```
 # unmap the default rename keybinding
