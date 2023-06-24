@@ -462,15 +462,7 @@ map R bulkrename
 
 # Enhancing the `rename` command
 
-By default, `lf` places the cursor at the extension when renaming a file, however this behavior can be modified as follows:
-
-| Keybinding | Description                                                          | Effect of renaming `foo.txt` |
-| :--------: | -------------------------------------------------------------------- | ---------------------------- |
-|    `i`     | `rename` with the cursor placed at the extension (original behavior) | `rename: foo\|.txt`          |
-|    `I`     | `rename` with the cursor placed at the beginning                     | `rename: \|foo.txt`          |
-|    `A`     | `rename` with the cursor placed at the end                           | `rename: foo.txt\|`          |
-|    `c`     | `rename` with the filename stem deleted                              | `rename: \|.txt`             |
-|    `C`     | `rename` with the entire filename deleted                            | `rename: \|`                 |
+Since [#1162](https://github.com/gokcehan/lf/pull/1162), `lf` by default places the cursor right before the extension when renaming a file. However you can add additional bindings for other renaming schemes with the following config:
 
 ```
 # unmap the default rename keybinding
@@ -482,6 +474,16 @@ map A :rename; cmd-end
 map c :rename; cmd-delete-home
 map C :rename; cmd-end; cmd-delete-home
 ```
+
+This will give you the following behavior for the following keybindings:
+
+| Keybinding | Description                                                          | Effect of renaming `foo.txt` |
+| :--------: | -------------------------------------------------------------------- | ---------------------------- |
+|    `i`     | `rename` with the cursor placed at the extension (original behavior) | `rename: foo\|.txt`          |
+|    `I`     | `rename` with the cursor placed at the beginning                     | `rename: \|foo.txt`          |
+|    `A`     | `rename` with the cursor placed at the end                           | `rename: foo.txt\|`          |
+|    `c`     | `rename` with the filename stem deleted                              | `rename: \|.txt`             |
+|    `C`     | `rename` with the entire filename deleted                            | `rename: \|`                 |
 
 # Follow symlinks
 You can define a command to follow links:
