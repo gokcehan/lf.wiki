@@ -845,7 +845,9 @@ printf "\033]0; $(pwd | sed "s|$HOME|~|") - lf\007" > /dev/tty
 
 Add the following to your `lfrc` to show a warning on startup if `lf` is running as a nested instance:
 
-    %[ $LF_LEVEL -eq 1 ] || echo "Warning: You're in a nested lf instance!"
+```
+&[ $LF_LEVEL -eq 1 ] || lf -remote "send $id echoerr \"Warning: You're in a nested lf instance!\""
+```
 
 # Show nesting level in [powerlevel10k](https://github.com/romkatv/powerlevel10k) zsh prompt
 
