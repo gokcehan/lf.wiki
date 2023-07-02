@@ -13,6 +13,14 @@ cmd edit-config ${{
 map C edit-config
 ```
 
+# Start with default settings (ignore user configuration)
+
+It is possible to start `lf` with the default settings by passing a dummy blank file for the `-config` option, which will prevent the user config file `lfrc` from being loaded:
+
+```
+lf -config /dev/null
+```
+
 # Enable Borders
 
 If you want to have borders around the columns:
