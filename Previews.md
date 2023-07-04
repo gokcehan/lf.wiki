@@ -1,5 +1,12 @@
 # Image Previews
-### With [Überzug](https://github.com/seebye/ueberzug)
+### With Überzug
+
+> **Note**
+>
+> The original [Überzug](https://github.com/seebye/ueberzug) project is no longer maintained. You might want to use one of the alternative forks instead:
+>
+> - https://github.com/ueber-devel/ueberzug
+> - https://github.com/jstkdng/ueberzugpp
 
 If you wish to use Überzug for image previews, it is necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your PATH, you will be using this file to start lf with preview utilities:
 ```sh
