@@ -58,5 +58,5 @@ There are three files that contain the documentation in various formats:
 - `docstring.go` is used when running `lf -doc`
 - `lf.1` is a man page which is commonly available on Unix-like operating systems (`man lf`)
 
-You should only make changes to `doc.go`, the other files are automatically generated and should not be edited manually.
+You should only make changes to `doc.go`, the other files are automatically generated **and should not be edited manually**.
 Run `go fmt && go generate` to ensure that the code is formatted and files are generated correctly.
