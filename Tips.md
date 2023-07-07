@@ -891,6 +891,48 @@ cmd bookmark_create ${{
 }}
 ```
 
+# Using `incfilter` to select and open files
+
+The `incfilter` option is normally used for providing a preview of filtered files for the `filter` modal command. However this can also be used as a file selector (similar to `fzf`) for opening files. A user-defined variable is used to keep track of whether `lf` is currently operating in `filter` mode.
+
+```shell
+set incfilter
+
+map f :filter; set user_filter true
+
+cmap <enter> &{{
+    # select and open file
+    if [ "$lf_user_filter" = true ]; then
+        lf -remote "send $id :cmd-enter; set user_filter false; setfilter; open"
+    else
+        lf -remote "send $id cmd-enter"
+    fi
+}}
+
+cmap <esc> &{{
+    # exit filter mode
+    if [ "$lf_user_filter" = true ]; then
+        lf -remote "send $id :cmd-escape; set user_filter false"
+    else
+        lf -remote "send $id cmd-escape"
+    fi
+}}
+
+cmap <a-n> &{{
+    # go to next file
+    if [ "$lf_user_filter" = true ]; then
+        lf -remote "send $id down"
+    fi
+}}
+
+cmap <a-p> &{{
+    # go to previous file
+    if [ "$lf_user_filter" = true ]; then
+        lf -remote "send $id up"
+    fi
+}}
+```
+
 # Support for custom profiles/themes
 
 Although `lf` doesn't directly support profiles/themes, it is possible to emulate this by placing the profile settings inside separate files and loading them using the `source` command. The profiles can be placed in a dedicated directory such as `~/.config/lf/profiles`.
