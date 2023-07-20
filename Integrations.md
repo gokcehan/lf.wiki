@@ -52,6 +52,16 @@ map a push :aj<space>
 
 Note that autojump relies on shell prompts to build and update its database, so it will only be updated when you run commands outside of lf or exit from `lfcd` function.
 
+# [exa](https://the.exa.website/)
+
+`exa` can be used to provide the file information shown in the bottom left corner:
+
+```
+cmd on-select &{{
+    lf -remote "send $id set statfmt \"$(exa -ld --color=always "$f")\""
+}}
+```
+
 # [fasd](https://github.com/clvv/fasd)
 
 fasd can be used to navigate directories:
