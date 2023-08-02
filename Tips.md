@@ -448,7 +448,7 @@ Or, if you want more features, such as support for cyclic renames (A -> B, B -> 
 
 ```
 cmd bulkrename ${{
-    vimv --git -- $(basename -a -- $fx)
+    vimv -- $(basename -a -- $fx)
 
     lf -remote "send $id load"
     lf -remote "send $id unselect"
