@@ -468,6 +468,18 @@ cmd bulkrename ${{
 map R bulkrename
 ```
 
+Yet another option is [qmv](https://www.nongnu.org/renameutils/):
+
+```
+cmd bulkrename ${{
+    clear
+    qmv -d $fx
+    lf -remote "send $id unselect"
+}}
+
+map R bulkrename
+```
+
 # Enhancing the `rename` command
 
 Since [#1162](https://github.com/gokcehan/lf/pull/1162), `lf` by default places the cursor right before the extension when renaming a file. However you can add additional bindings for other renaming schemes with the following config:
