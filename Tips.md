@@ -502,7 +502,7 @@ This will give you the following behavior for the following keybindings:
 |    `i`     | `rename` with the cursor placed at the extension (original behavior) | `rename: foo\|.txt`          |
 |    `I`     | `rename` with the cursor placed at the beginning                     | `rename: \|foo.txt`          |
 |    `A`     | `rename` with the cursor placed at the end                           | `rename: foo.txt\|`          |
-|    `c`     | `rename` with the filename stem deleted                              | `rename: \|.txt`             |
+|    `c`     | `rename` with the portion before the extension deleted               | `rename: \|.txt`             |
 |    `C`     | `rename` with the entire filename deleted                            | `rename: \|`                 |
 
 # Follow symlinks
