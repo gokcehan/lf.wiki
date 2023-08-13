@@ -296,6 +296,11 @@ If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can di
            ;;
    esac
 
+> **Note**
+>
+> This only works partially for KDE konsole (images can't be cleaned up automatically, only by redrawing the screen with `ctrl+l`).
+> In the official Sixel manual, printing new characters over an image is undefined, but most other terminals will overwrite the image.
+
 ### With stpv and ctpv
 
 [stpv](https://github.com/Naheel-Azawy/stpv) and
