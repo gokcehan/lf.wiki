@@ -275,6 +275,27 @@ fi
 pistol "$file"
 ```
 
+### With Sixel
+
+If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can display image previews in Sixel format:
+
+1. Install [`chafa`](https://github.com/hpjansson/chafa) or any similar program that can convert images to Sixel.
+2. Set the `sixel` and `previewer` options in your config file.
+3. Add the following `previewer` script:
+
+   ```shell
+   #!/bin/sh
+
+   case "$(file -Lb --mime-type -- "$1")" in
+       image/*)
+           chafa -f sixel -s "$2x$3" --animate false "$1"
+           exit 1
+           ;;
+       *)
+           cat "$1"
+           ;;
+   esac
+
 ### With stpv and ctpv
 
 [stpv](https://github.com/Naheel-Azawy/stpv) and
