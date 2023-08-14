@@ -1,5 +1,9 @@
 This page lists some [ranger](https://github.com/ranger/ranger) goodies to be used with `lf`.
 
+# Transition guide for ranger users
+
+[This](https://github.com/grebeard/lf-howto/) provides a step by step guide on how to configure lf to behave more like ranger.
+
 # Scope
 
 Ranger has a [scope.sh](https://github.com/ranger/ranger/blob/master/ranger/data/scope.sh) file to preview files.
