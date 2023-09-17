@@ -1,1 +1,1 @@
-(See [CONTRIBUTING.md](CONTRIBUTING.md))
+(See [CONTRIBUTING.md](https://github.com/gokcehan/lf/blob/master/CONTRIBUTING.md))
