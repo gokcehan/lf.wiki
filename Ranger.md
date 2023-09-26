@@ -47,6 +47,7 @@ You can also list all possible ways to open a file with a command/mapping as fol
 
 ```
 cmd open-with ${{
+    clear
     set -f
     rifle -l $fx
     read -p "Open with: " method
