@@ -336,6 +336,8 @@ setlocal /mnt/movies/ noreverse
 
 ```
 
+to your lfrc.
+
 (Note that `/` at the end of the path makes the option recursive, see `lf -doc` for more)
 
 
