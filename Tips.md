@@ -277,6 +277,7 @@ map p paste_try_cow
 
 # Persistent options (e.g. sorting) for some directories
 
+
 Let's say you generally prefer your sorting to be
 
 ```sh
@@ -286,6 +287,9 @@ set reverse
 ```
 
 but for some selected directories (e.g. for movies / tv series) you would prefer natural sort.
+
+<details>
+  <summary>Hack for r30 and lower</summary>
 
 Lf doesn't remember options changed at runtime, but luckily we do have `on-cd` and `user_{key}` options.
 
@@ -318,6 +322,22 @@ cmd on-cd &{{
 on-cd
 
 ```
+
+</details>
+
+__But this is much better served by the `setlocal` option introduced in r31__
+
+e.g. to recreate the example above you would need to just add 
+
+```
+
+setlocal /mnt/movies/ sortby natural
+setlocal /mnt/movies/ noreverse
+
+```
+
+(Note that `/` at the end of the path makes the option recursive, see `lf -doc` for more)
+
 
 # Command/Mapping to create new directories
 
