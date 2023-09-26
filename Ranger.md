@@ -86,7 +86,7 @@ Enable file and directory information like rangers defaults:
 
 ### Add directory with f7 ###
 
-	map <f-7> push :mkdir<space>
+	map <f-7> push :mkdir<space>""<c-b>
 
 
 ### leave some space at the top and the bottom of the screen ###
