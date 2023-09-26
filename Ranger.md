@@ -49,8 +49,8 @@ You can also list all possible ways to open a file with a command/mapping as fol
 cmd open-with ${{
     clear
     set -f
-    rifle -l $fx
-    read -p "Open with: " method
+    rifle -l $fx | sed -e "s/:[a-Z]*:[a-Z]*:/ \| /"
+    read -p "open with: " method
     rifle -p $method $fx
 }}
 map r open-with
