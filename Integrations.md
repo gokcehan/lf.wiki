@@ -333,6 +333,9 @@ cmd zle-init :{{
 
 &[[ -n "$ZLE_FIFO" ]] && lf -remote "send $id zle-init"
 ```
+## [ZSH Select with LF](https://github.com/chmouel/zsh-select-with-lf) plugin
+
+An alternative to this available as a plugin is located here: https://github.com/chmouel/zsh-select-with-lf 
 
 # YouTube
 
