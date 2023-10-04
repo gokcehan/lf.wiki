@@ -40,7 +40,7 @@ export OPENER='rifle'
 Alternatively you can configure the file opener in lf by changing the open command in your lfrc file:
 
 ```
-cmd open $set -f; rifle -p 0 $fx
+cmd open $set -f; rifle -p 0 "$fx"
 ```
 
 You can also list all possible ways to open a file with a command/mapping as follows:
