@@ -88,20 +88,25 @@ Here are a few examples for different values of the option:
 
 This uses ANSI codes, see for example [this reference](https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#colors--graphics-mode).
 
-# Move to next/previous sibling directory
+# Move up/down in the parent directory
 
-Although there is no native support for moving to the next/previous sibling directory in `lf`, this can be achieved by chaining commands:
+Although there is no native support for moving `up`/`down` in the parent directory, this can be achieved by chaining commands:
 
 ```
 map J :updir; down; open
 map K :updir; up; open
 ```
 
-There is a caveat where if the sibling is a file, then it will be selected and opened instead. However, the `dironly` option can be used to prevent a file from being selected:
+There is a caveat where if the next entry in the parent directory is a file, then it will be selected and opened instead. However, the `dironly` option can be used to prevent a file from being selected:
 
 ```
-map J :updir; set dironly true; down; set dironly false; open
-map K :updir; set dironly true; up; set dironly false; open
+cmd move-parent &{{
+    dironly="setlocal '$(dirname "$PWD")' dironly"
+    lf -remote "send $id :updir; $dironly true; $1; $dironly false; open"
+}}
+
+map J move-parent down
+map K move-parent up
 ```
 
 # Copy or move files on client instead of server
