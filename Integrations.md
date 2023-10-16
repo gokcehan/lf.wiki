@@ -432,4 +432,14 @@ the lfcd function for bash, that makes it so that when quitting lf, the working 
 
 https://github.com/gokcehan/lf/blob/master/etc/lfcd.fish
 
+# [starship](https://starship.rs)
 
+Starship is a cross-shell prompt dislplaying info, like the git branch or go version of the current working directory.
+
+```
+cmd on-cd &{{
+    export STARSHIP_SHELL=
+    fmt="$(starship prompt)"
+    lf -remote "send $id set promptfmt \"$fmt\""
+}}
+```
