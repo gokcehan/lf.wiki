@@ -230,17 +230,14 @@ To automatically unmount archives after exiting, it is necessary to invoke `lf` 
 alias lf=lfwrapper
 
 lfwrapper() {
-    cleanup() {
-        awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir
-        do
-            umount "$mntdir"
-            rmdir "$mntdir"
-        done
-    }
-
-    trap cleanup EXIT
-
     command lf "$@"
+
+    # cleanup
+    awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir
+    do
+        umount "$mntdir"
+        rmdir "$mntdir"
+    done
 }
 ```
 
