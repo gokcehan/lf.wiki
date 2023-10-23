@@ -212,57 +212,47 @@ cmd paste $cp-p --lf-paste $id
 
 # [archivemount](https://github.com/cybernoid/archivemount)
 
-archivemount can be used to browse archives like directories.
-To integrate it with lf, the `open` command can be changed as follows:
+`archivemount` can be used to browse archives like directories.
+To integrate `archivemount` with `lf`, define a mapping to invoke it on a selected archive file:
 
-```
-cmd open ${{
-    case "$f" in
-        *.tar.bz|*.tar.bz2|*.tbz|*.tbz2|*.tar.gz|*.tgz|*.tar.xz|*.txz|*.zip|*.rar|*.iso)
-            mntdir="$f-archivemount"
-            if [ ! -d "$mntdir" ]; then
-                mkdir "$mntdir"
-                archivemount "$f" "$mntdir"
-                echo "$mntdir" >> "/tmp/__lf_archivemount_$id"
-            fi
-            mntdir="$(printf '%s' "$mntdir" | sed 's/\\/\\\\/g;s/"/\\"/g')"
-            lf -remote "send $id cd \"$mntdir\""
-            lf -remote "send $id reload"
-            ;;
-        *)
-            for f in $fx; do
-                $OPENER $f > /dev/null 2> /dev/null &
-            done;;
-    esac
+```shell
+map am ${{
+    mntdir="${f}.mnt"
+    mkdir -p "$mntdir"
+    archivemount "$f" "$mntdir"
+    lf -remote "send $id cd $mntdir"
 }}
 ```
 
-To unmount archives after exiting, a wrapper over lf can be done like this (integrating with lfcd):
+To automatically unmount archives after exiting, it is necessary to invoke `lf` as a wrapper script. This is because archives cannot be unmounted while the user is currently inside them, which means that unmounting has to be performed after `lf` exits.
 
+```shell
+alias lf=lfwrapper
+
+lfwrapper() {
+    cleanup() {
+        awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir
+        do
+            umount "$mntdir"
+            rmdir "$mntdir"
+        done
+    }
+
+    trap cleanup EXIT
+
+    command lf "$@"
+}
 ```
-lfcd () {
-    tmp="$(mktemp)"
-    fid="$(mktemp)"
-    lf -command '$printf $id > '"$fid"'' -last-dir-path="$tmp" "$@"
-    id="$(cat "$fid")"
-    archivemount_dir="/tmp/__lf_archivemount_$id"
-    if [ -f "$archivemount_dir" ]; then
-        cat "$archivemount_dir" | \
-            while read -r line; do
-                sudo umount "$line"
-                rmdir "$line"
-            done
-        rm -f "$archivemount_dir"
-    fi
-    if [ -f "$tmp" ]; then
-        dir="$(cat "$tmp")"
-        rm -f "$tmp"
-        if [ -d "$dir" ]; then
-            if [ "$dir" != "$(pwd)" ]; then
-                cd "$dir"
-            fi
-        fi
-    fi
+
+It is possible to integrate with `lfcd` as well. There is the possibility that the user might exit `lf` while inside an archive, in which case the destination can be set to the first existing parent directory.
+
+```shell
+lfcd() {
+    dir=$(lf -print-last-dir "$@")
+    while ! cd "$dir" 2> /dev/null
+    do
+        dir=$(dirname "$dir")
+    done
 }
 ```
 
