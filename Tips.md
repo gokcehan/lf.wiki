@@ -41,20 +41,19 @@ If you also want to have dual panes, you need to utilize a terminal multiplexer 
 
 # Dynamically set number of columns
 
-You can check the terminal width on startup and set number of columns accordingly:
+You can configure the `on-redraw` hook command to set the number of columns based on the current terminal width:
 
-    ${{
-        w=$(tput cols)
-        if [ $w -le 80 ]; then
-            lf -remote "send $id set ratios 1:2"
-        elif [ $w -le 160 ]; then
-            lf -remote "send $id set ratios 1:2:3"
-        else
-            lf -remote "send $id set ratios 1:2:3:5"
-        fi
-    }}
-
-You can also define this as a named command (e.g. `cmd recol &{{ .. }}`) and then call it once on startup (e.g. `recol`) so it will also be available as a command.
+```
+cmd on-redraw %{{
+    if [ $lf_width -le 80 ]; then
+        lf -remote "send $id set ratios 1:2"
+    elif [ $lf_width -le 160 ]; then
+        lf -remote "send $id set ratios 1:2:3"
+    else
+        lf -remote "send $id set ratios 1:2:3:5"
+    fi
+}}
+```
 
 # Toggling the preview column
 
