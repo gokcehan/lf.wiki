@@ -847,15 +847,19 @@ cmd select-dirs &{{
 
 This is useful if you e.g. want to use [rofi](https://github.com/davatorium/rofi) to search for specific instance of lf.
 
-In shell you could change the title of your terminal to current directory with
+Operating System Commands (OSC) offer an escape sequence for changing the title of the terminal. The following changes the title to current directory:
 
 ```sh
 printf "\033]0; $PWD\007"
 ```
 
-However, it's not a standard, so it doesn't work in some terminals. I found it working in [alacritty](https://github.com/alacritty/alacritty), [st](http://st.suckless.org/), [kitty](https://github.com/kovidgoyal/kitty) and [rxvt-unicode](http://software.schmorp.de/pkg/rxvt-unicode.html), but not in e.g. KDE's [konsole](https://konsole.kde.org/) (haven't tested others).
+However, it's not a standard, so it doesn't work in some terminals. It is confirmed to be working in [alacritty](https://github.com/alacritty/alacritty), [st](http://st.suckless.org/), [kitty](https://github.com/kovidgoyal/kitty) and [rxvt-unicode](http://software.schmorp.de/pkg/rxvt-unicode.html). KDE's [konsole](https://konsole.kde.org/) uses slightly a different escape sequence:
 
-We could utilize this escape sequence in lf via special `on-cd` command, which runs when directory is changed.
+```sh
+	printf "\033]30; $PWD\007"
+```
+
+We can use this in lf via special `on-cd` command, which runs when directory is changed.
 
 ```sh
 cmd on-cd &{{
@@ -872,13 +876,13 @@ on-cd
 If you want to show `~` instead of `/home/username`, change printf line to
 
 ```sh
-printf "\033]0; $(pwd | sed "s|$HOME|~|")\007" > /dev/tty
+printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
 ```
 
 It might also be useful to show a program name.
 
 ```sh
-printf "\033]0; $(pwd | sed "s|$HOME|~|") - lf\007" > /dev/tty
+printf "\033]0; lf - ${PWD/#$HOME/\~}\007" > /dev/tty
 ```
 
 <details>
