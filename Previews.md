@@ -8,7 +8,7 @@
 > - https://github.com/ueber-devel/ueberzug
 > - https://github.com/jstkdng/ueberzugpp
 
-If you wish to use Überzug for image previews, it is necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your PATH, you will be using this file to start lf with preview utilities:
+If you want to use Überzug for image previews, it will be necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your PATH. You will be using this file to start lf with preview utilities:
 ```sh
 #!/bin/sh
 set -e
@@ -37,7 +37,7 @@ fi
 ```
 Make sure the file is executable. Using a preview cache in `~/.cache/lf` is optional. You may remove those lines if you don't need them, but take note that the previewer script must also be modified so as not to use an image cache as well.
 
-Now, make a file named `draw_img.sh` in the `lf` configuration folder with the contents below:
+Now, make a file named `draw_img.sh` in the `lf` configuration folder with the following contents:
 ```sh
 #!/bin/sh
 if [ -n "$FIFO_UEBERZUG" ]; then
@@ -54,7 +54,7 @@ if [ -n "$FIFO_UEBERZUG" ]; then
 fi
 ```
 
-It will now be necessary to modify your previewer script to call our `draw_img.sh` script. Make a file named "previewer.sh" under lf configuration folder, also make sure it's executable. Your previewer script may look like this:
+Next, modify your previewer script to call our `draw_img.sh` script. Make a file named "previewer.sh" under the lf configuration directory, and make sure it's executable. Your previewer script may look like this:
 ```sh
 #!/bin/sh
 draw() {
@@ -101,9 +101,9 @@ fi
 file -Lb -- "$1" | fold -s -w "$width"
 exit 0
 ```
-Take note that the `draw()` function exits with code 1. This is to signal `lf` not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again. 
+Take note that the `draw()` function exits with code 1. This is to signal lf not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again. 
 
-Now place the following lines in your lfrc:
+Now, place the following lines in your lfrc:
 ```
 set previewer ~/.config/lf/previewer.sh
 set cleaner ~/.config/lf/clear_img.sh
@@ -115,13 +115,11 @@ More extensive examples are available at the following repositories:
   * https://github.com/slavistan/lf-gadgets/tree/master/lf-ueberzug
   * https://github.com/OliverLew/dotfiles/tree/master/lf
   * https://github.com/cirala/lfimg
-
-[stpv](https://github.com/Naheel-Azawy/stpv) and [ctpv](https://github.com/NikitaIvanovV/ctpv)
-are standalone programs for adding previews. [Read more](#with-stpv-and-ctpv) on how to integrate them into lf.
+  * https://github.com/Naheel-Azawy/stpv and https://github.com/NikitaIvanovV/ctpv (Read more [here](#with-stpv-and-ctpv))
 
 ### With w3mimgdisplay
 
-Make a file named `draw_img.sh` in the `lf` configuration folder with the contents below.
+Make a file named `draw_img.sh` in the `lf` configuration folder with the contents below:
 ```sh
 #!/usr/bin/env bash
 
@@ -303,11 +301,8 @@ If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can di
 
 ### With stpv and ctpv
 
-[stpv](https://github.com/Naheel-Azawy/stpv) and
-[ctpv](https://github.com/NikitaIvanovV/ctpv) are
-previewer utilities made for integration into lf.
-No wrapper scripts needed, you only need to add 4 lines in
-lf config to make one of them work.
+[stpv](https://github.com/Naheel-Azawy/stpv) and [ctpv](https://github.com/NikitaIvanovV/ctpv) are previewer utilities made for integrating into lf.
+No wrapper scripts are needed. You only need to add 4 lines in lf config to make either one of them work.
 
 stpv is a POSIX shell script, while ctpv is a rewrite of stpv written in C.
 ctpv is faster and has a few additional features.
