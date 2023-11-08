@@ -856,7 +856,7 @@ printf "\033]0; $PWD\007"
 However, it's not a standard, so it doesn't work in some terminals. It is confirmed to be working in [alacritty](https://github.com/alacritty/alacritty), [st](http://st.suckless.org/), [kitty](https://github.com/kovidgoyal/kitty) and [rxvt-unicode](http://software.schmorp.de/pkg/rxvt-unicode.html). KDE's [konsole](https://konsole.kde.org/) uses slightly a different escape sequence:
 
 ```sh
-	printf "\033]30; $PWD\007"
+printf "\033]30; $PWD\007"
 ```
 
 We can use this in lf via special `on-cd` command, which runs when directory is changed.
@@ -879,10 +879,16 @@ If you want to show `~` instead of `/home/username`, change printf line to
 printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
 ```
 
+Or to strictly match POSIX standard (compatible with more shells):
+
+```sh
+printf "\033]0; $(pwd | sed "s|$HOME|~|")\007"
+```
+
 It might also be useful to show a program name.
 
 ```sh
-printf "\033]0; lf - ${PWD/#$HOME/\~}\007" > /dev/tty
+printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
 ```
 
 <details>
