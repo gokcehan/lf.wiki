@@ -422,6 +422,37 @@ You have to send variable to lf from shell scope using remote call. For example 
 
     map gG $lf -remote "send $id cd $GOPATH"
 
+However it is possible to wrap this in a utility command which uses `eval` to expand the environment variables and then invoke `lf -remote` to send the result back to `lf`:
+
+```
+cmd eval &{{
+    cmd="send $id"
+    for arg; do
+        cmd="$cmd $(eval "printf '%q' \"$arg\"")"
+    done
+    lf -remote "$cmd"
+}}
+```
+
+This makes it possible to use environment variables in settings:
+
+```
+eval set previewer "$XDG_CONFIG_HOME/lf/previewer"
+eval set cleaner "$XDG_CONFIG_HOME/lf/cleaner"
+```
+
+Environment variables can also be used in commands:
+
+```
+eval cd "$HOME/Documents"
+```
+
+Command substitution works too:
+
+```
+eval echo "$(date)"
+```
+
 # Split words by default in `zsh`
 
 `zsh` does not split words by default as described [here](http://zsh.sourceforge.net/FAQ/zshfaq03.html), which makes it difficult to work with `$fs` and `$fx` variables, but a compatibility option named `shwordsplit` (`-y` or `--sh-word-split`) is provided for this purpose.
