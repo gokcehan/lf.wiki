@@ -404,7 +404,9 @@ ffmpeg can be used to convert videos to .mp3, compress videos to save space, and
 
 The following script converts (selected) files of type webm,mkv,mp4 to mp3, then moves them to a set music folder (in this case $MUSIC being an enviroment variable)
 
-It checks for videos without an audio layer (via ffprobe, so if you don't need it, remove that if check) and notifies the user upon completion via notify-send (also optional, can be removed alongside the 4 variables used)
+If it's not webm,mkv,mp4, the selected file is ignored.
+
+It also checks for videos without an audio layer (via ffprobe, so if you don't need it, remove that if check) and notifies the user upon completion via notify-send (also optional, can be removed alongside the 4 variables used)
 
 If an argument passes into this command/function, it also deletes the original video files.
 
@@ -413,6 +415,7 @@ If an argument passes into this command/function, it also deletes the original v
 cmd stripvideolayer ${{
    clear; tput cup $(($(tput lines)/3)); tput bold
    set -f
+   clear;
 
    music_folder="${MUSIC}";
    is_valid_filetype=0;
@@ -475,6 +478,78 @@ cmd stripvideolayer ${{
 
 map u stripvideolayer
 map <a-u> stripvideolayer delete_after_encoding
+```
+
+The following script **compresses** the (selected) files of type webm,mkv,mp4
+
+It is essentially a glorified `ffmpeg -i input.video -vcodec libx265 -crf "$compressionRatio" output.mp4;`
+
+Recommended for videos downloaded off websites (especially .webm/.mkv) and for mass-selecting a 10GB+ video folder and just letting it run in the background for hours, saving many gigabytes.
+
+The compression ratio is determined by the user input (30 being default, which even at crystal-clear videos is hard to see difference, but 30 is rarely worth it on mp4 videos)
+
+```shell
+
+cmd compressvideo ${{
+   clear; tput cup $(($(tput lines)/3)); tput bold
+   set -f
+   clear;
+
+   is_mp4_already=0;
+   converted_filenames=""; #notify-send variable
+   converted_files_count=0; #notify-send variable
+   compressionRatio="31"; #30 is impossible to notice difference
+
+   echo "Compression Ratio? (default: 31, maximum: 50)";
+   read compressionRatio;
+
+   #If not a number (e.g. empty), give default 31 value
+   if ! [[ $compressionRatio =~ '^[0-9]+$' ]]; then
+      compressionRatio="31"
+   fi
+
+   for pickedFilepath in $fx; do
+      is_valid_filetype=0;
+
+      #could instead use ffprobe but would get more complicated as the filetype suffix becomes unknown
+      case $pickedFilepath in
+         *.mp4)
+            is_valid_filetype=1 && is_mp4_already=1 ;;
+         *.webm)
+            is_valid_filetype=1 && is_mp4_already=0;;
+         *.mkv)
+            is_valid_filetype=1 && is_mp4_already=0;;
+      esac
+
+      if [[ $is_valid_filetype -eq 0 ]]; then
+         continue 1 ;
+      fi;
+
+      if [[ $is_mp4_already -eq 1 ]]; then
+         tempFilepath=$(echo "$pickedFilepath" | sed 's|.mp4|(CONVERTING).mp4|');
+         mv -f "$pickedFilepath" "$tempFilepath";
+
+         ffmpeg -i "$tempFilepath" -vcodec libx265 -crf "$compressionRatio" "$pickedFilepath";
+         rm -f -- "$tempFilepath";
+      else
+         newFilepath=$(echo "$pickedFilepath" | sed 's/\(.webm\|.mkv\)/.mp4/');
+         ffmpeg -i "$pickedFilepath" -vcodec libx265 -crf "$compressionRatio" "$newFilepath";
+         rm -f -- "$pickedFilepath";
+      fi
+
+      ((converted_files_count=converted_files_count+1));
+      converted_filenames="$converted_filenames"$'\n'"$pickedFilepath";
+
+   done
+
+   #Notify the user of the results
+   if [[ $converted_files_count -gt 0 ]]; then
+      converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
+      notify-send "Compressed Videos($converted_files_count): $converted_filenames";
+   fi;
+}}
+
+
 ```
 
 # [atool](https://www.nongnu.org/atool/)
