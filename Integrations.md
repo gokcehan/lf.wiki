@@ -398,7 +398,7 @@ REM
 
 7z x %1 -o%~n1 -y 1> %LOCALAPPDATA%\lf\extract.log 2>&1
 ```
-# [ffmpeg](https://ffmpeg.org/)
+# [FFmpeg](https://ffmpeg.org/)
 
 ffmpeg can be used to convert videos to .mp3, compress videos to save space, and more.
 
@@ -414,8 +414,7 @@ If an argument passes into this command/function, it also deletes the original v
 
 cmd stripvideolayer ${{
    clear;
-   set -f
-   clear;
+   set -f;
 
    music_folder="${MUSIC}";
    is_valid_filetype=0;
@@ -492,8 +491,7 @@ The compression ratio is determined by the user input (30 being default, which e
 
 cmd compressvideo ${{
    clear;
-   set -f
-   clear;
+   set -f;
 
    is_mp4_already=0;
    converted_filenames=""; #notify-send variable
