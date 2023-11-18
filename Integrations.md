@@ -413,7 +413,7 @@ If an argument passes into this command/function, it also deletes the original v
 ```shell
 
 cmd stripvideolayer ${{
-   clear; tput cup $(($(tput lines)/3)); tput bold
+   clear;
    set -f
    clear;
 
@@ -491,7 +491,7 @@ The compression ratio is determined by the user input (30 being default, which e
 ```shell
 
 cmd compressvideo ${{
-   clear; tput cup $(($(tput lines)/3)); tput bold
+   clear;
    set -f
    clear;
 
@@ -514,7 +514,7 @@ cmd compressvideo ${{
       #could instead use ffprobe but would get more complicated as the filetype suffix becomes unknown
       case $pickedFilepath in
          *.mp4)
-            is_valid_filetype=1 && is_mp4_already=1 ;;
+            is_valid_filetype=1 && is_mp4_already=1;;
          *.webm)
             is_valid_filetype=1 && is_mp4_already=0;;
          *.mkv)
