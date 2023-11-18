@@ -1,8 +1,7 @@
 # Image Previews
 ### With Überzug
 
-> **Note**
->
+> [!NOTE]
 > The original [Überzug](https://github.com/seebye/ueberzug) project is no longer maintained. You might want to use one of the alternative forks instead:
 >
 > - https://github.com/ueber-devel/ueberzug
@@ -294,8 +293,7 @@ If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can di
            ;;
    esac
 
-> **Note**
->
+> [!NOTE]
 > This only works partially for KDE konsole (images can't be cleaned up automatically, only by redrawing the screen with `ctrl+l`).
 > In the official Sixel manual, printing new characters over an image is undefined, but most other terminals will overwrite the image.
 
