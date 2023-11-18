@@ -456,20 +456,21 @@ cmd stripvideolayer ${{
       if [[ $# -eq 1 ]]; then
 	rm -f -- $pickedFilepath;
       fi
-      done
+   done
 
-      #Notify the user of the results
-      if [[ $converted_files_count -gt 0 ]]; then
-         converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
-         notify-send "Converted MP3 Files($converted_files_count): $converted_filenames";
-      fi;
+   #Notify the user of the results
+   if [[ $converted_files_count -gt 0 ]]; then
+      converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
+      notify-send "Converted MP3 Files($converted_files_count): $converted_filenames";
+   fi;
 
-      if [[ $videos_without_audio_streams_count -gt 0 ]]; then
-         videos_without_audio_streams=$(echo "$videos_without_audio_streams" | sed 's|.*\/||');
-         notify-send "Videos without audio stream($videos_without_audio_streams_count): $videos_without_audio_streams";
-      fi;
+   if [[ $videos_without_audio_streams_count -gt 0 ]]; then
+      videos_without_audio_streams=$(echo "$videos_without_audio_streams" | sed 's|.*\/||');
+      notify-send "Videos without audio stream($videos_without_audio_streams_count): $videos_without_audio_streams";
+   fi;
 
-      #lf -remote "send $id unselect";
+   #Uncomment the below line if you want to automatically unselect the original converted video files
+   #lf -remote "send $id unselect";
 }}
 
 map u stripvideolayer
