@@ -398,6 +398,83 @@ REM
 
 7z x %1 -o%~n1 -y 1> %LOCALAPPDATA%\lf\extract.log 2>&1
 ```
+# [ffmpeg](https://ffmpeg.org/)
+
+ffmpeg can be used to convert videos to .mp3, compress videos to save space, and more.
+
+The following script converts (selected) files of type webm,mkv,mp4 to mp3, then moves them to a set music folder (in this case $MUSIC being an enviroment variable)
+
+It checks for videos without an audio layer (via ffprobe, so if you don't need it, remove that if check) and notifies the user upon completion via notify-send (also optional, can be removed alongside the 4 variables used)
+
+If an argument passes into this command/function, it also deletes the original video files.
+
+```shell
+
+cmd stripvideolayer ${{
+   clear; tput cup $(($(tput lines)/3)); tput bold
+   set -f
+
+   music_folder="${MUSIC}";
+   is_valid_filetype=0;
+	
+   #Variables for notify-send
+   converted_filenames="";
+   converted_files_count=0;
+   videos_without_audio_streams="";
+   videos_without_audio_streams_count=0;
+
+   for pickedFilepath in $fx; do
+      case $pickedFilepath in
+	*.mp4)
+	  is_valid_filetype=1 ;;
+	*.webm)
+	  is_valid_filetype=1 ;;
+	*.mkv)
+	  is_valid_filetype=1 ;;
+      esac
+
+      if [[ is_valid_filetype -eq 0 ]]; then
+         echo 'Skipping ${pickedFilepath}' && continue 1 ;
+      fi;
+
+      parsed_MP3=$(echo "$pickedFilepath" | sed 's/\(.mp4\|.webm\|.mkv\)/.mp3/' | sed 's|.*\/||');
+      parsed_MP3="${music_folder}/${parsed_MP3}";
+
+      #Using ffprobe because videos without audiostream result in exit code 1 which stops this entire loop of many files
+      #Remove (alongside its 2 variables) if you don't record videos without audio (which are admittedly rare)
+      if [[ $(ffprobe -loglevel error -show_entries stream=codec_type -of csv=p=0 "$pickedFilepath") != *"audio"* ]]; then
+	  ((videos_without_audio_streams_count=videos_without_audio_streams_count+1));
+	  videos_without_audio_streams="$videos_without_audio_streams"$'\n'"$pickedFilepath";
+	  continue 1;
+      fi
+
+      ffmpeg -i "$pickedFilepath" "$parsed_MP3";
+
+      ((converted_files_count=converted_files_count+1));
+      converted_filenames="$converted_filenames"$'\n'"$pickedFilepath";
+
+      if [[ $# -eq 1 ]]; then
+	rm -f -- $pickedFilepath;
+      fi
+      done
+
+      #Notify the user of the results
+      if [[ $converted_files_count -gt 0 ]]; then
+         converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
+         notify-send "Converted MP3 Files($converted_files_count): $converted_filenames";
+      fi;
+
+      if [[ $videos_without_audio_streams_count -gt 0 ]]; then
+         videos_without_audio_streams=$(echo "$videos_without_audio_streams" | sed 's|.*\/||');
+         notify-send "Videos without audio stream($videos_without_audio_streams_count): $videos_without_audio_streams";
+      fi;
+
+      #lf -remote "send $id unselect";
+}}
+
+map u stripvideolayer
+map <a-u> stripvideolayer delete_after_encoding
+```
 
 # [atool](https://www.nongnu.org/atool/)
 
