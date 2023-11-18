@@ -406,7 +406,7 @@ The following script converts (selected) files of type webm,mkv,mp4 to mp3, then
 
 If it's not webm,mkv,mp4, the selected file is ignored.
 
-It also checks for videos without an audio layer (via ffprobe, so if you don't need it, remove that if check) and notifies the user upon completion via notify-send (also optional, can be removed alongside the 4 variables used)
+It also checks for videos without an audio layer (via [ffprobe](https://ffmpeg.org/ffprobe.html#toc-Description), so if you don't need it, remove that if check) and notifies the user upon completion via [notify-send](https://man.archlinux.org/man/notify-send.1.en) (also optional, can be removed alongside the 4 variables used)
 
 If an argument passes into this command/function, it also deletes the original video files.
 
@@ -483,7 +483,7 @@ The following script **compresses** the (selected) files of type webm,mkv,mp4
 
 It is essentially a glorified `ffmpeg -i input.video -vcodec libx265 -crf "$compressionRatio" output.mp4;`
 
-Recommended for videos downloaded off websites (especially .webm/.mkv) and for mass-selecting a 10GB+ video folder and just letting it run in the background for hours, saving many gigabytes.
+Recommended for videos downloaded off websites (especially .webm/.mkv) and for mass-selecting a 10GB+ video folder and just letting it run in the background for hours, saving many gigabytes. And whenever it's finished, it [notifies](https://man.archlinux.org/man/notify-send.1.en) the user.
 
 The compression ratio is determined by the user input (30 being default, which even at crystal-clear videos is hard to see difference, but 30 is rarely worth it on mp4 videos)
 
