@@ -54,8 +54,7 @@ Note that autojump relies on shell prompts to build and update its database, so 
 
 # [exa](https://the.exa.website/)
 
-> **Note**
->
+> [!NOTE]
 > `exa` is no longer maintained. Consider using [`eza`](https://eza.rocks/) instead.
 
 `exa` can be used to provide the file information shown in the bottom left corner:
