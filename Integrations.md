@@ -416,9 +416,6 @@ cmd stripvideolayer ${{
    clear;
    set -f;
 
-   music_folder="${MUSIC}";
-   is_valid_filetype=0;
-	
    #Variables for notify-send
    converted_filenames="";
    converted_files_count=0;
@@ -427,20 +424,14 @@ cmd stripvideolayer ${{
 
    for pickedFilepath in $fx; do
       case $pickedFilepath in
-	*.mp4)
-	  is_valid_filetype=1 ;;
-	*.webm)
-	  is_valid_filetype=1 ;;
-	*.mkv)
-	  is_valid_filetype=1 ;;
+	*.mp4 | *.webm | *.mkv)
+	  ;;
+	*)
+	   echo 'Skipping ${pickedFilepath}' && continue 1;;
       esac
 
-      if [[ is_valid_filetype -eq 0 ]]; then
-         echo 'Skipping ${pickedFilepath}' && continue 1 ;
-      fi;
-
       parsed_MP3=$(echo "$pickedFilepath" | sed 's/\(.mp4\|.webm\|.mkv\)/.mp3/' | sed 's|.*\/||');
-      parsed_MP3="${music_folder}/${parsed_MP3}";
+      parsed_MP3="~/Music/${parsed_MP3}";
 
       #Using ffprobe because videos without audiostream result in exit code 1 which stops this entire loop of many files
       #Remove (alongside its 2 variables) if you don't record videos without audio (which are admittedly rare)
@@ -460,15 +451,15 @@ cmd stripvideolayer ${{
       fi
    done
 
-   #Notify the user of the results
+   #Notify the results to the user
    if [[ $converted_files_count -gt 0 ]]; then
       converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
-      notify-send "Converted MP3 Files($converted_files_count): $converted_filenames";
+      notify-send "Converted MP3 Files($converted_files_count):" "$converted_filenames";
    fi;
 
    if [[ $videos_without_audio_streams_count -gt 0 ]]; then
       videos_without_audio_streams=$(echo "$videos_without_audio_streams" | sed 's|.*\/||');
-      notify-send "Videos without audio stream($videos_without_audio_streams_count): $videos_without_audio_streams";
+      notify-send "Videos without audio stream($videos_without_audio_streams_count):" "$videos_without_audio_streams";
    fi;
 
    #Uncomment the below line if you want to automatically unselect the original converted video files
@@ -493,47 +484,36 @@ cmd compressvideo ${{
    clear;
    set -f;
 
-   is_mp4_already=0;
    converted_filenames=""; #notify-send variable
    converted_files_count=0; #notify-send variable
-   compressionRatio="31"; #30 is impossible to notice difference
 
-   echo "Compression Ratio? (default: 31, maximum: 50)";
-   read compressionRatio;
+   echo "Compression Rate? (default: 31, maximum: 50)";
+   read compressionRate;
 
    #If not a number (e.g. empty), give default 31 value
-   if ! [[ $compressionRatio =~ '^[0-9]+$' ]]; then
-      compressionRatio="31"
-   fi
+   #if ! [[ $cr =~ "^[0-5][0-9]$" ]]; then
+      #echo "Is not a number" && sleep 1;
+      #compressionRate="31";
+   #fi
 
    for pickedFilepath in $fx; do
-      is_valid_filetype=0;
-
       #could instead use ffprobe but would get more complicated as the filetype suffix becomes unknown
       case $pickedFilepath in
          *.mp4)
-            is_valid_filetype=1 && is_mp4_already=1;;
-         *.webm)
-            is_valid_filetype=1 && is_mp4_already=0;;
-         *.mkv)
-            is_valid_filetype=1 && is_mp4_already=0;;
+		tempFilepath=$(echo "$pickedFilepath" | sed 's|.mp4|(CONVERTING).mp4|');
+		mv -f "$pickedFilepath" "$tempFilepath";
+
+		ffmpeg -i "$tempFilepath" -vcodec libx265 -crf "$compressionRate" "$pickedFilepath";
+		rm -f -- "$tempFilepath";
+		;;
+         *.webm | *.mkv)
+		newFilepath=$(echo "$pickedFilepath" | sed 's/\(.webm\|.mkv\)/.mp4/');
+		ffmpeg -i "$pickedFilepath" -vcodec libx265 -crf "$compressionRate" "$newFilepath";
+		rm -f -- "$pickedFilepath";
+		;;
+	 *)
+	   continue 1;;
       esac
-
-      if [[ $is_valid_filetype -eq 0 ]]; then
-         continue 1 ;
-      fi;
-
-      if [[ $is_mp4_already -eq 1 ]]; then
-         tempFilepath=$(echo "$pickedFilepath" | sed 's|.mp4|(CONVERTING).mp4|');
-         mv -f "$pickedFilepath" "$tempFilepath";
-
-         ffmpeg -i "$tempFilepath" -vcodec libx265 -crf "$compressionRatio" "$pickedFilepath";
-         rm -f -- "$tempFilepath";
-      else
-         newFilepath=$(echo "$pickedFilepath" | sed 's/\(.webm\|.mkv\)/.mp4/');
-         ffmpeg -i "$pickedFilepath" -vcodec libx265 -crf "$compressionRatio" "$newFilepath";
-         rm -f -- "$pickedFilepath";
-      fi
 
       ((converted_files_count=converted_files_count+1));
       converted_filenames="$converted_filenames"$'\n'"$pickedFilepath";
@@ -543,10 +523,9 @@ cmd compressvideo ${{
    #Notify the user of the results
    if [[ $converted_files_count -gt 0 ]]; then
       converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
-      notify-send "Compressed Videos($converted_files_count): $converted_filenames";
+      notify-send "Compressed Videos($converted_files_count):" "$converted_filenames";
    fi;
 }}
-
 
 ```
 
