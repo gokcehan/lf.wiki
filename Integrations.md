@@ -402,7 +402,7 @@ REM
 
 ffmpeg can be used to convert videos to .mp3, compress videos to save space, and more.
 
-The following script converts (selected) files of type webm,mkv,mp4 to mp3, then moves them to a set music folder (in this case $MUSIC being an enviroment variable)
+The following script converts (selected) files of type webm,mkv,mp4 to mp3, then moves them to the ~/Music folder.
 
 If it's not webm,mkv,mp4, the selected file is ignored.
 
