@@ -1,5 +1,10 @@
 Most of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a posix compatible shell. You may need to adjust these to your setup accordingly.
 
+> [!TIP]
+> For shell scripting, you can use https://shellcheck.net/ to check for common errors.
+> - Use a shebang of `#!/bin/sh` for POSIX `sh` scripts.
+> - Use a shebang of `#!/bin/bash` for `bash` scripts.
+
 # Edit and reload config file
 
 It is possible to assign a keybinding for editing and reloading the config file. This is convenient especially when you are making config changes as a new user:
