@@ -19,7 +19,11 @@ map zz push :z-jump<space>
 
 zoxide is a smarter `cd` command that helps you jump to any directory in just a few keystrokes. Integrating zoxide with lf is simple:
 
+
+
 ```shell
+# bash
+
 cmd z %{{
 	result="$(zoxide query --exclude $PWD $@ | sed 's/\\/\\\\/g;s/"/\\"/g')"
 	lf -remote "send $id cd \"$result\""
@@ -30,6 +34,25 @@ cmd zi ${{
 	lf -remote "send $id cd \"$result\""
 }}
 ```
+ 
+
+```shell
+# Powershell > 7.4 
+
+cmd z ${{
+	[Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
+	$result = ((zoxide query --exclude $PWD $args[0]) -replace "/", "//")
+	lf -remote "send $env:id cd '$result'"
+}}
+
+cmd zi ${{
+	[Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
+	$result=((zoxide query -i) -replace "/", "//")
+	lf -remote "send $id cd '$result'"
+}}
+```
+
+
 
 # [trash-cli](https://github.com/andreafrancia/trash-cli)
 
