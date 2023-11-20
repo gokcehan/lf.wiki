@@ -39,6 +39,8 @@ cmd zi ${{
 ```shell
 # Powershell > 7.4 
 
+set shellflag "-cwa"
+
 cmd z ${{
 	[Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
 	$result = ((zoxide query --exclude $PWD $args[0]) -replace "/", "//")
