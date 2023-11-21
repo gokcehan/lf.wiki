@@ -100,7 +100,7 @@ fi
 file -Lb -- "$1" | fold -s -w "$width"
 exit 0
 ```
-Take note that the `draw()` function exits with code 1. This is to signal lf not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again. 
+Take note that the `draw()` function exits with code 1. This is to signal lf not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again.
 
 Now, place the following lines in your lfrc:
 ```
