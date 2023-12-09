@@ -238,7 +238,7 @@ cmd paste_try_cow &{{
                 done
 
                 set +e
-                cp_out="$(cp -rn --reflink=always -- "$i" "$PWD/$name" 2>&1)"
+                cp_out="$(cp -rn --preserve=all --reflink=always -- "$i" "$PWD/$name" 2>&1)"
                 set -e
 
                 if [ ! -z "$cp_out" ]; then
