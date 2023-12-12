@@ -4,10 +4,10 @@
 > [!NOTE]
 > The original [Überzug](https://github.com/seebye/ueberzug) project is no longer maintained. You might want to use one of the alternative forks instead:
 >
-> - https://github.com/ueber-devel/ueberzug
 > - https://github.com/jstkdng/ueberzugpp
+> - https://github.com/ueber-devel/ueberzug
 
-If you want to use Überzug for image previews, it will be necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your PATH. You will be using this file to start lf with preview utilities:
+If you want to use Überzug for image previews, it will be necessary to start both lf and Überzug in a wrapper script. Place a file with the following contents in your `PATH`. You will be using this file to start lf with preview utilities:
 ```sh
 #!/bin/sh
 set -e
@@ -354,7 +354,9 @@ set -euo pipefail
      bash ~/.config/lf/preview.sh "$@"
 )
 ```
-Set your previewer to the sandbox script and have your real preview script at ~/.config/lf/preview.sh
+Set your previewer to the sandbox script and have your real preview script at `~/.config/lf/preview.sh`
 
-`set previewer ~/.config/lf/previewSandbox.sh`
+```
+set previewer ~/.config/lf/previewSandbox.sh
+```
 
