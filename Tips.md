@@ -1044,3 +1044,47 @@ cmd profile &lf -remote "send $id source ~/.config/lf/profiles/$1"
 ```
 
 With this, it should be possible to switch profiles using `profile foo` and `profile bar`. You may want to additionally create a profile with the default settings and source it before switching profiles, so that settings from the previous profile are not retained.
+
+# cd to current directory on quit
+
+`lf` provides a function `lfcd` to cd into `lf` current directory on quit.
+
+This implies you must execute either `lf` or `lfcd` and cannot change your mind about whether to cd to the current directory on quit after running one or the other.
+
+Following allows to quit `lf` normally using `q` hotkey or cd to current directory on quit using `Q` hotkey.
+
+Create script `lf.bash` in your `~/.config/lf` directory with following contents:
+
+```
+lf() {
+    export LF_CD_FILE=~/.config/lf/.lfcd-$$
+    command lf 
+    if [ -s "$LF_CD_FILE" ]; then
+        local DIR="$(realpath "$(cat "$LF_CD_FILE")")"
+        if [ "$DIR" != "$PWD" ]; then
+            echo "cd to $DIR"
+            cd "$DIR"
+        fi
+        rm "$LF_CD_FILE"
+    fi
+    unset LF_CD_FILE
+}
+```
+
+Source this file in your `.bashrc`:
+
+`source ~/.config/lf/lf.bash`
+
+Then add following to your `lfrc` config file:
+
+```
+cmd quit-and-cd &{{
+    pwd > $LF_CD_FILE
+    lf -remote "send $id quit"
+}}
+
+map Q quit-and-cd
+
+```
+
+Then you just run `lf` normally and quit with `q` or `Q`.
