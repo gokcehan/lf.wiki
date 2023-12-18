@@ -1058,7 +1058,7 @@ Create script `lf.bash` in your `~/.config/lf` directory with following contents
 ```
 lf() {
     export LF_CD_FILE=~/.config/lf/.lfcd-$$
-    command lf 
+    command lf $@
     if [ -s "$LF_CD_FILE" ]; then
         local DIR="$(realpath "$(cat "$LF_CD_FILE")")"
         if [ "$DIR" != "$PWD" ]; then
