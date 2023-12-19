@@ -981,6 +981,7 @@ The `incfilter` option is normally used for providing a preview of filtered file
 
 ```shell
 set incfilter
+set user_filter false
 
 map f :filter; set user_filter true
 
