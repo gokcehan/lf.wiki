@@ -305,29 +305,41 @@ map p alt-paste copy
 For multiple instances of `lf`, it is necessary to keep the file selection in sync.
 
 ```shell
-cmd select-sync &{{
-    lf -remote "send unselect"
-    if [ -n "$fs" ]; then
-        files=$(echo "$fs" | tr '\n' '\0' | xargs -0 printf ' %q')
-        lf -remote "send toggle $files"
+cmd load-select &{{
+    # skip if triggered via save-select from itself
+    if [ "$1" = "$id" ]; then
+        exit 0
+    fi
+
+    lf -remote "send $id unselect"
+    if [ -s ~/.local/share/lf/select ]; then
+        files=$(tr '\n' '\0' < ~/.local/share/lf/select | xargs -0 printf ' %q')
+        lf -remote "send $id toggle $files"
     fi
 }}
 
-map <space> :toggle; down; select-sync
-map u :unselect; select-sync
-map v :invert; select-sync
+cmd save-select &{{
+    printf "%s" "$fs" > ~/.local/share/lf/select
+    lf -remote "send load-select $id"
+}}
+
+map <space> :toggle; down; save-select
+map u :unselect; save-select
+map v :invert; save-select
 
 cmd alt-paste &{{
     if [ -n "$fs" ]; then
-        files=$(echo "$fs" | tr '\n' '\0' | xargs -0 printf ' %q')
+        lf -remote "send $id $1"
         lf -remote "send unselect"
-        lf -remote "send $id :toggle $files; $1"
     fi
     lf -remote "send $id paste"
 }}
 
 map P alt-paste cut
 map p alt-paste copy
+
+# load selection on startup
+load-select
 ```
 
 # Persistent options (e.g. sorting) for some directories
