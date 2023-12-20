@@ -329,8 +329,7 @@ map v :invert; save-select
 
 cmd alt-paste &{{
     if [ -n "$fs" ]; then
-        lf -remote "send $id $1"
-        lf -remote "send unselect"
+        lf -remote "send $id :$1; save-select"
     fi
     lf -remote "send $id paste"
 }}
