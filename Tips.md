@@ -284,6 +284,52 @@ cmd paste_try_cow &{{
 map p paste_try_cow
 ```
 
+# Alternate `paste` workflow (`select` then `move`/`copy`)
+
+This alternate workflow allows you to choose whether you want to cut or copy the
+files when pasting. The result is a two-step method where you select the files,
+then either move or copy the files to the destination.
+
+```shell
+cmd alt-paste &{{
+    if [ -n "$fs" ]; then
+        lf -remote "send $id $1"
+    fi
+    lf -remote "send $id paste"
+}}
+
+map P alt-paste cut
+map p alt-paste copy
+```
+
+For multiple instances of `lf`, it is necessary to keep the file selection in sync.
+
+```shell
+cmd select-sync &{{
+    lf -remote "send unselect"
+    if [ -n "$fs" ]; then
+        files=$(echo "$fs" | tr '\n' '\0' | xargs -0 printf ' %q')
+        lf -remote "send toggle $files"
+    fi
+}}
+
+map <space> :toggle; down; select-sync
+map u :unselect; select-sync
+map v :invert; select-sync
+
+cmd alt-paste &{{
+    if [ -n "$fs" ]; then
+        files=$(echo "$fs" | tr '\n' '\0' | xargs -0 printf ' %q')
+        lf -remote "send unselect"
+        lf -remote "send $id :toggle $files; $1"
+    fi
+    lf -remote "send $id paste"
+}}
+
+map P alt-paste cut
+map p alt-paste copy
+```
+
 # Persistent options (e.g. sorting) for some directories
 
 
