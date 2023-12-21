@@ -52,3 +52,13 @@ cmd open &{{
 	esac
 }}
 ```
+
+## Running shell command results in non-zero exit status
+
+The error message `running shell: exit status ...` means you ran a shell command (e.g. `$false`) but it returned something other than `0` and hence did not run successfully. This should be resolved by fixing the issue with the command itself to ensure that it runs successfully.
+
+However this is not always possible, and as an alternative you can suppress the failure so that `lf` doesn't report it. For example, to ignore errors when opening files using `nvim`:
+
+```
+cmd open $nvim "$f" || true
+```
