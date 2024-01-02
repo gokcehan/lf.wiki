@@ -1146,3 +1146,22 @@ map Q quit-and-cd
 ```
 
 Then you just run `lf` normally and quit with `q` or `Q`.
+
+# Configuration dependent on version
+
+You might want to check your `.lfrc` file into source control, or otherwise share it between machines with different versions of `lf` installed. If you do this, you might run into a situation where you want to set options differently dependent on the version of `lf` being used.
+
+For example, `set cursorpreviewfmt` is not supported on lf prior to version 29. You can work around this with some code in your `.lfrc` like this:
+
+```
+cmd set_lf_vars ${{
+    if [ $(lf --version) -ge 29 ]; then
+        # See https://github.com/gokcehan/lf/issues/1258
+        lf -remote "send $id set cursorpreviewfmt \"\\033[7m\""
+    fi
+}}
+
+:set_lf_vars
+```
+
+This will create a custom command which checks the version of `lf`, runs logic conditionally using remote commands, and then runs that command immediately.
