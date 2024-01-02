@@ -1165,3 +1165,19 @@ cmd set_lf_vars ${{
 ```
 
 This will create a custom command which checks the version of `lf`, runs logic conditionally using remote commands, and then runs that command immediately.
+
+# Configuration dependent on OS
+
+Similarly to the tip above, you can also set configuration parameters based upon the operating system you are running on. As an example, this code snippet sets a mapping that yanks the current path differently, depending on whether you are using Linux or MacOS:
+
+```
+cmd set_os_mappings ${{
+    if [[ ${OSTYPE} == darwin* ]]; then
+        lf -remote "send $id map Y \$printf \"%s\" \"\$fx\" | pbcopy"
+    else
+        lf -remote "send $id map Y \$printf \"%s\" \"\$fx\" | xclip -selection clipboard"
+    fi
+}}
+
+:set_os_mappings
+```
