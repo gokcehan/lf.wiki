@@ -297,6 +297,9 @@ If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can di
 > This only works partially for KDE konsole (images can't be cleaned up automatically, only by redrawing the screen with `ctrl+l`).
 > In the official Sixel manual, printing new characters over an image is undefined, but most other terminals will overwrite the image.
 
+> [!NOTE]
+> Sixel previews will appear distorted if `chafa` is run in a new session (e.g. `bwrap` sandbox with the `--new-session` option). This is because `chafa` is unable to obtain the terminal cell size in pixels, which is necessary to calculate the pixel size of the Sixel image.
+
 ### With stpv and ctpv
 
 [stpv](https://github.com/Naheel-Azawy/stpv) and [ctpv](https://github.com/NikitaIvanovV/ctpv) are previewer utilities made for integrating into lf.
