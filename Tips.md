@@ -284,6 +284,14 @@ cmd paste_try_cow &{{
 map p paste_try_cow
 ```
 
+# Clear selected files after copying and pasting
+
+By default, the list of selected files is cleared after executing `cut` followed by `paste`, but the list is retained after `copy` followed by `paste`. This matches the behavior of a number of other file managers. To ensure the selected files are cleared after `copy`/`paste`, you can add the `clear` command:
+
+```
+map p :paste; clear
+```
+
 # Alternate `paste` workflow (`select` then `move`/`copy`)
 
 This alternate workflow allows you to choose whether you want to cut or copy the
