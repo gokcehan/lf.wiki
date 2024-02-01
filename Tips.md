@@ -753,7 +753,7 @@ cmd newfold ${{
 
 # Add to cut/copied files
 
-Like rangers `da` and `dr`. Implementing this for copying files is mostly the same, simply rename `move` to `copy` where applicable.
+Like rangers `da`, `dr`, and `dt`. Implementing this for copying files is mostly the same, simply rename `move` to `copy` where applicable.
 
 NOTE this can also be used to switch a file selection from move to copy or vice versa.
 
@@ -761,50 +761,27 @@ WARN `$'\n'` is not POSIX compliant.
 
 ```
 cmd cut-add %{{
-    files=$(lf -remote load | tail -n +2)
     newline=$'\n'
-
-    # change to $fx to add current file when no toggled
-    # files exist.
-    if [ -n "$files" ]; then
-        new_files=$(echo "$files${newline}$fs" | sort | uniq)
-    else
-        new_files=$fs
-    fi
-    # remove empty lines from the file list, because they keep messing
-    # up the selection.
-    new_files=$(echo "$new_files" | sed --quiet -e '/^$/d' -e 'p')
-
-    lf -remote "save${newline}move${newline}${new_files}${newline}"
+    sed -i '1s/.*/move/' "$XDG_DATA_HOME/lf/files"
+    echo "$fx" >> "$XDG_DATA_HOME/lf/files"
     lf -remote "send $id unselect${newline}send $id sync"
 }}
 
 cmd cut-remove %{{
-    files=$(lf -remote load)
-    operation=$(echo "$files" | head -n1)
-
-    if [ "$operation" != "move" ]; then
-        lf -remote "send $id echoerr no files in cut list."
-        exit 1
-    fi
-
-    files=$(echo "$files" | tail -n +2)
     newline=$'\n'
+    sed -i '1s/.*/move/' "$XDG_DATA_HOME/lf/files"
+    while read -r file; do
+        sed -i "\|$file|d" "$XDG_DATA_HOME/lf/files"
+    done <<< "$fx"
+    lf -remote "send $id unselect${newline}send $id sync"
+}}
 
-    # change to $fx to remove current file when no toggled
-    # files exist.
-    if [ -n "$files" ]; then
-        # here we want all files in $files that aren't in $fs, making sure
-        # that none of the entries in $fs are included, even when they aren't
-        # in $files. To do this we concatenate $files and $fs (twice), printing
-        # only the uniqe lines.
-        new_files=$(echo "$files$newline$fs$newline$fs" | sort | uniq -u)
-    else
-        new_files=$files
-    fi
-    new_files=$(echo "$new_files" | sed --quiet -e '/^$/d' -e 'p')
-
-    lf -remote "save${newline}move${newline}${new_files}${newline}"
+cmd cut-toggle %{{
+    newline=$'\n'
+    files=$(comm --output-delimiter="" -3 \
+        <(tail -n +2 "$XDG_DATA_HOME/lf/files" | sort) \
+        <(echo "$fx" | sort) | tr -d '\0')
+    printf "move\n$files" > "$XDG_DATA_HOME/lf/files"
     lf -remote "send $id unselect${newline}send $id sync"
 }}
 ```
