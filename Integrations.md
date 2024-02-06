@@ -33,6 +33,10 @@ cmd zi ${{
 	result="$(zoxide query -i | sed 's/\\/\\\\/g;s/"/\\"/g')"
 	lf -remote "send $id cd \"$result\""
 }}
+
+cmd on-cd &{{
+        zoxide add "$PWD"
+}}
 ```
  
 
@@ -51,6 +55,10 @@ cmd zi ${{
 	[Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
 	$result=((zoxide query -i) -replace "/", "//")
 	lf -remote "send $id cd '$result'"
+}}
+
+cmd on-cd &{{
+        zoxide add "$PWD"
 }}
 ```
 
