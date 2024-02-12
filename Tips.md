@@ -1156,3 +1156,27 @@ cmd set_os_mappings ${{
 
 :set_os_mappings
 ```
+
+# Automatically complete partially typed commands
+
+When using the command line, it is possible to use `cmd-complete` to automatically complete the typed command (if unambiguous) just before running it. This allows for shorthands. For example, use `:del` as a shorthand for `:delete`, and `:setf foo` as a shorthand for `:setfilter foo`.
+
+```shell
+cmap <enter> &{{
+    if [ "$lf_mode" = "command" ]; then
+        lf -remote "send $id complete-cmd"
+    else
+        lf -remote "send $id cmd-enter"
+    fi
+}}
+
+cmd complete-cmd :{{
+    # position cursor at the end of the first word
+    cmd-home
+    cmd-word
+
+    # perform tab completion before running the command
+    cmd-complete
+    cmd-enter
+}}
+```
