@@ -94,12 +94,9 @@ It is possible to write a handler to open `lf` in response to "Open in folder" r
 #include <stdlib.h>
 #include <dbus/dbus.h>
 
-// CHANGE THE DEFINITION  BELOW TO CONFIGURE HOW LF IS INVOKED
-// The first argument is the terminal
-// The second argument is the path to be opened
-#define LF_COMMAND_FORMAT "%s lf '%s' &"
-
 static void show_items(DBusMessage* message) {
+    // set TERMINAL to configure the terminal in which lf is opened
+    const char *term = getenv("TERMINAL");
     DBusMessageIter iter;
     dbus_message_iter_init(message, &iter);
     DBusMessageIter array;
@@ -109,7 +106,7 @@ static void show_items(DBusMessage* message) {
         dbus_message_iter_get_basic(&array, &item);
         item += 7; // remove 'file://' prefix
         char* cmd;
-        asprintf(&cmd, LF_COMMAND_FORMAT, getenv("TERMINAL"), item);
+        asprintf(&cmd, "%s lf '%s' &", term, item);
         system(cmd);
         free(cmd);
         dbus_message_iter_next(&array);
@@ -154,6 +151,8 @@ Compile using the following command:
 ```shell
 gcc -o file-handler file-handler.c $(pkg-config --cflags --libs dbus-1)
 ```
+
+Then set the `TERMINAL` environment variable to configure which terminal is used to open `lf`. Flags can be added if required, e.g. use a value of `alacritty -e` for Alacritty.
 
 # [exa](https://the.exa.website/)
 
