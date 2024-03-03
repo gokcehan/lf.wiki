@@ -977,6 +977,33 @@ printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
   (it actually changes instantly, i just pull updates only once per second)
 </details>
 
+# Reporting the current directory to the terminal
+
+`lf` can be configured to send an OSC 7 terminal sequence whenever it changes directories, which advises the terminal on what the current directory is supposed to be:
+
+```shell
+# set pane_path when changing directory
+cmd on-cd &{{
+    printf "\e]7;$PWD\e\\" > /dev/tty
+}}
+
+# unset pane_path when quitting
+cmd on-quit &{{
+    printf "\e]7;\e\\" > /dev/tty
+}}
+
+# trigger on-cd upon startup
+on-cd
+```
+
+This is useful when trying to open a new pane/tab from the current directory shown in `lf`. In addition this also works with `tmux`, which uses the OSC 7 terminal sequence to set the variable `pane_path`. Below is a configuration which opens panes at the location of `pane_path`, falling back to `pane_current_path` if not set:
+
+```tmux
+# use pane_path, falling back to pane_current_path
+bind v split-window -h -c "#{?pane_path,#{pane_path},#{pane_current_path}}"
+bind s split-window -v -c "#{?pane_path,#{pane_path},#{pane_current_path}}"
+```
+
 # Warn about nested instances
 
 Add the following to your `lfrc` to show a warning on startup if `lf` is running as a nested instance:
