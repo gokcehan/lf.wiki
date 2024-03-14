@@ -295,6 +295,10 @@ cmd fzf_search ${{
 map gs :fzf_search
 ```
 
+# [sshfs](https://github.com/libfuse/sshfs)
+
+You can use `sshfs` to mount remote filesystems and then browse them in `lf`.
+
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
 Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
