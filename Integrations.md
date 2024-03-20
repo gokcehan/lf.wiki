@@ -655,7 +655,7 @@ https://github.com/gokcehan/lf/blob/master/etc/lfcd.fish
 
 # [starship](https://starship.rs)
 
-Starship is a cross-shell prompt dislplaying info, like the git branch or go version of the current working directory.
+Starship is a cross-shell prompt displaying info, like the git branch or go version of the current working directory.
 
 ```
 cmd on-cd &{{
