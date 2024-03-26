@@ -65,4 +65,6 @@ cmd open $nvim "$f" || true
 
 ## Mapping `ctrl+i` results in mapping `tab`
 
-Many terminal emulators send the same terminal sequence when pressing `ctrl+i` or `tab`, which means programs like `lf` cannot distinguish between the two inputs. It is possible to check what key event is received by just pressing a key combination - if it is not bound to an action then an error message saying `unknown mapping ...` will show up.
+Many terminal emulators send the same terminal sequence when pressing `ctrl+i` or `tab`, which means programs like `lf` cannot distinguish between the two inputs. There are various other key combinations that cannot be distinguished, `ctrl+i` or `tab` is just one such example.
+
+It is possible to check what key event is received by just pressing a key combination - if it is not bound to an action then an error message saying `unknown mapping ...` will show up.
