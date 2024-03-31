@@ -299,6 +299,8 @@ map gs :fzf_search
 
 You can use `sshfs` to mount remote filesystems and then browse them in `lf`.
 
+To prevent `operation not permitted` errors when attempting to move files across devices on the same mount point, pass the [-o workaround=renamexdev](https://www.man7.org/linux/man-pages/man1/sshfs.1.html#CAVEATS_/_WORKAROUNDS) argument to `sshfs`.
+
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
 Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
