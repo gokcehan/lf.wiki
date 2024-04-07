@@ -315,7 +315,7 @@ For multiple instances of `lf`, it is necessary to keep the file selection in sy
 ```shell
 cmd load-select &{{
     # skip if triggered via save-select from itself
-    if [ "$1" = "$id" ]; then
+    if [ $# -eq 1 ] && [ "$1" = "$id" ]; then
         exit 0
     fi
 
