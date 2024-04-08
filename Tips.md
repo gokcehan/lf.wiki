@@ -331,9 +331,15 @@ cmd save-select &{{
     lf -remote "send load-select $id"
 }}
 
+# redefine existing maps to invoke save-select afterwards
 map <space> :toggle; down; save-select
 map u :unselect; save-select
 map v :invert; save-select
+
+# define wrapper command for glob-select since it needs to forward an argument
+cmd globsel &{{
+    lf -remote "send $id :glob-select \"$1\"; save-select"
+}}
 
 cmd alt-paste &{{
     if [ -n "$fs" ]; then
