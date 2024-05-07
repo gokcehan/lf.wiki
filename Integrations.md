@@ -327,7 +327,7 @@ map am ${{
     mntdir="${f}.mnt"
     mkdir -p "$mntdir"
     archivemount "$f" "$mntdir"
-    lf -remote "send $id cd $mntdir"
+    lf -remote "send $id cd '$mntdir'"
 }}
 ```
 
@@ -342,8 +342,9 @@ lfwrapper() {
     # cleanup
     awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir
     do
-        umount "$mntdir"
-        rmdir "$mntdir"
+        sanitized_input=$(printf "$mntdir")
+        umount "$sanitized_input"
+        rmdir "$sanitized_input"
     done
 }
 ```
