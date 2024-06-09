@@ -69,7 +69,7 @@ Many terminal emulators send the same terminal sequence when pressing `ctrl+i` o
 
 It is possible to check what key event is received by just pressing a key combination - if it is not bound to an action then an error message saying `unknown mapping ...` will show up.
 
-## Multiline shell commands don't work on Windows CMD
+## Multiline shell commands don't work on Windows
 
 On Windows, the default interpreter for shell commands is Windows CMD, which doesn't support multiline commands. So the following definition won't work:
 
