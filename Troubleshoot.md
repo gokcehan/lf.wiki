@@ -68,3 +68,42 @@ cmd open $nvim "$f" || true
 Many terminal emulators send the same terminal sequence when pressing `ctrl+i` or `tab`, which means programs like `lf` cannot distinguish between the two inputs. There are various other key combinations that cannot be distinguished, `ctrl+i`/`tab` is just one such example.
 
 It is possible to check what key event is received by just pressing a key combination - if it is not bound to an action then an error message saying `unknown mapping ...` will show up.
+
+## Multiline shell commands don't work on Windows CMD
+
+On Windows, the default interpreter for shell commands is Windows CMD, which doesn't support multiline commands. So the following definition won't work:
+
+```
+cmd foobar !{{
+    echo foo
+    echo bar
+}}
+```
+
+One workaround is to save the commands into a batch script, and then invoke it from `lf`:
+
+`foobar.bat`:
+
+```cmd
+@echo off
+
+echo foo
+echo bar
+```
+
+`lfrc`:
+
+```
+cmd foobar !foobar.bat
+```
+
+An alternative solution is to use a more modern shell like PowerShell instead of Windows:
+
+```
+set shell pwsh
+
+cmd foobar !{{
+    echo foo
+    echo bar
+}}
+```
