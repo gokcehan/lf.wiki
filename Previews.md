@@ -152,8 +152,7 @@ h="$3"
 x="$4"
 y="$5"
 
-mime="$(file -Lb --mime-type "$file")"
-case "$mime" in 
+case "$(file -Lb --mime-type "$file")" in 
   image/*)
     draw "$file"
     ;;
@@ -179,7 +178,6 @@ If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can di
 
 ```shell
 #!/bin/sh
-
 case "$(file -Lb --mime-type -- "$1")" in
   image/*)
     chafa -f sixel -s "$2x$3" --animate off --polite on "$1"
