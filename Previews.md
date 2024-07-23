@@ -15,8 +15,12 @@ set -euf
 if [ -n "${DISPLAY-}" ] && [ -z "${FIFO_UEBERZUG-}" ]; then
   export FIFO_UEBERZUG="${TMPDIR:-/tmp}/lf-ueberzug-$$"
 
+  cleanup() {
+    exec 3>&-
+    rm -- "$FIFO_UEBERZUG"
+  }
+
   mkfifo -- "$FIFO_UEBERZUG"
-  trap 'rm -- "$FIFO_UEBERZUG"' EXIT
   # Execute ueberzug in a loop in case it crashes. Ueberzug dies if its
   # associated window is closed. This breaks image previews when using tmux and
   # reattaching to an existing session.
@@ -25,14 +29,14 @@ if [ -n "${DISPLAY-}" ] && [ -z "${FIFO_UEBERZUG-}" ]; then
   # have closed their respective file descriptors. Holding a file descriptor
   # will effectively keep ueberzug alive as long as lf lives.
   exec 3>"$FIFO_UEBERZUG"
+  trap cleanup EXIT
 
   [ -d "$HOME/.cache/lf" ] || mkdir -p -- "$HOME/.cache/lf"
 
-  # Start lf and implicitly pass in the file descriptor
-  lf "$@" &
-  # Close the file descriptor. Now only lf itself has the FIFO opened for writing.
-  exec 3>&-
-  wait
+  # Start lf without passing in the file descriptor. This is done to avoid the
+  # lf server being passed the file descriptor, which would cause ueberzug to
+  # live longer than is strictly necessary.
+  lf "$@" 3>&-
 else
   exec lf "$@"
 fi
