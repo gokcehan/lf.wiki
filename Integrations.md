@@ -208,7 +208,6 @@ cmd on-cd &{{
     GIT_PS1_COMPRESSSPARSESTATE=auto
     git="$(__git_ps1 " [GIT BRANCH:> %s]")" || true
     fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m$git\033[0m"
-    fmt="$(printf '%s' "$fmt" | sed 's/\\/\\\\/g;s/"/\\"/g')"
     lf -remote "send $id set promptfmt \"$fmt\""
 }}
 ```
@@ -233,7 +232,6 @@ cmd on-cd &{{
     else
         fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%d\033[0m\033[1m%f\033[0m"
     fi
-    fmt="$(printf '%s' "$fmt" | sed 's/\\/\\\\/g;s/"/\\"/g')"
     lf -remote "send $id set promptfmt \"$fmt\""
 }}
 ```  
