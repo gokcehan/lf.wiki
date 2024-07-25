@@ -341,7 +341,7 @@ lfwrapper() {
 
     # cleanup
     awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir; do
-        sanitized_input=$(printf "$mntdir") # /etc/mtab uses octal representation of spaces (possible other symbols too), printf would convert octal representation, so that it can be used in the umount & rmdir commands.
+        sanitized_input="$(printf "$mntdir")" # /etc/mtab uses octal representation of spaces (possible other symbols too), printf would convert octal representation, so that it can be used in the umount & rmdir commands.
         umount "$sanitized_input"
         rmdir "$sanitized_input"
     done
