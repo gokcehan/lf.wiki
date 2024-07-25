@@ -31,8 +31,6 @@ if [ -n "${DISPLAY-}" ] && [ -z "${FIFO_UEBERZUG-}" ]; then
   exec 3>"$FIFO_UEBERZUG"
   trap cleanup EXIT
 
-  [ -d "$HOME/.cache/lf" ] || mkdir -p -- "$HOME/.cache/lf"
-
   # Start lf without passing in the file descriptor. This is done to avoid the
   # lf server being passed the file descriptor, which would cause ueberzug to
   # live longer than is strictly necessary.
@@ -41,7 +39,6 @@ else
   exec lf "$@"
 fi
 ```
-Using a preview cache in `~/.cache/lf` is optional. You may remove those lines if you don't need them, but take note that the previewer script must also be modified so as not to use an image cache as well.
 
 Now, make a file named `cleaner` in the `lf` configuration directory with the following contents:
 ```sh
@@ -60,14 +57,13 @@ draw() {
 }
 
 hash() {
-  printf '%s/.cache/lf/%s' "$HOME" \
-    "$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "$1")" | sha256sum | cut -d' ' -f1)"
+  cache="$HOME/.cache/lf/$(stat --printf '%n\0%i\0%F\0%s\0%W\0%Y' -- "$(readlink -f -- "$1")" | sha256sum | cut -d' ' -f1).jpg"
 }
 
 cache() {
-  cache="$1"
   if ! [ -f "$cache" ]; then
-    shift
+    dir="$(dirname -- "$cache")"
+    [ -d "$dir" ] || mkdir -p -- "$dir"
     "$@"
   fi
   draw "$cache"
@@ -79,30 +75,35 @@ height="$3"
 x="$4"
 y="$5"
 
-if [ -n "$FIFO_UEBERZUG" ]; then
-  case "$(file -Lb --mime-type -- "$file")" in
-    image/*)
-      orientation="$(magick identify -format '%[EXIF:Orientation]\n' -- "$file")"
-      if [ -n "$orientation" ] && [ "$orientation" != 1 ]; then
-        cache="$(hash "$file").jpg"
-        cache "$cache" magick -- "$file" -auto-orient "$cache"
+case "$(file -Lb --mime-type -- "$file")" in
+  image/*)
+    if [ -n "$FIFO_UEBERZUG" ]; then
+      # ueberzug doesn't handle image orientation correctly
+      orientation="$(magick identify -format '%[orientation]\n' -- "$file")"
+      if [ -n "$orientation" ] \
+          && [ "$orientation" != Undefined ] \
+          && [ "$orientation" != TopLeft ]; then
+        hash "$file"
+        cache magick -- "$file" -auto-orient "$cache"
       else
         draw "$file"
       fi
-      ;;
-    video/*)
-      cache="$(hash "$file").jpg"
-      cache "$cache" ffmpegthumbnailer -i "$file" -o "$cache" -s 0
-      ;;
-    text/*)
-      cat "$file"
-      ;;
-  esac
-fi
+    fi
+    ;;
+  video/*)
+    if [ -n "$FIFO_UEBERZUG" ]; then
+      hash "$file"
+      cache ffmpegthumbnailer -i "$file" -o "$cache" -s 0
+    fi
+    ;;
+  text/*) exec cat "$file";;
+esac
 
 file -Lb -- "$file" | fold -s -w "$width"
 exit 0
 ```
+Using a preview cache in `~/.cache/lf` is entirely optional.
+
 Make sure all of the above files are executable. Take note that the `draw()` function exits with code 1. This is to signal lf not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again.
 
 Finally, place the following lines in your lfrc:
