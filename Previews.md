@@ -96,7 +96,9 @@ case "$(file -Lb --mime-type -- "$file")" in
       cache ffmpegthumbnailer -i "$file" -o "$cache" -s 0
     fi
     ;;
-  text/*) exec cat "$file";;
+  text/*)
+    exec cat "$file"
+    ;;
 esac
 
 file -Lb -- "$file" | fold -s -w "$width"
