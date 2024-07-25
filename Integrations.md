@@ -7,8 +7,7 @@ A new cd command that helps you navigate faster by learning your habits.
 
 ```shell
 cmd z-jump ${{
-  # ZLUA_SCRIPT="/path/to/z.lua"  # Usually unnecessary
-  lf -remote "send ${id} cd \"$($ZLUA_SCRIPT -e $@ | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+    lf -remote "send $id cd \"$(/path/to/z.lua -e "$@" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 map Z push :z-jump<space>-I<space>
 map zb push :z-jump<space>-b<space>
@@ -19,26 +18,23 @@ map zz push :z-jump<space>
 
 zoxide is a smarter `cd` command that helps you jump to any directory in just a few keystrokes. Integrating zoxide with lf is simple:
 
-
-
 ```shell
 # bash/any POSIX shell
 
 cmd z %{{
-	result="$(zoxide query --exclude $PWD "$@")"
-	lf -remote "send $id cd '$result'"
+    result="$(zoxide query --exclude "$PWD" "$@" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    lf -remote "send $id cd \"$result\""
 }}
 
 cmd zi ${{
-	result="$(zoxide query -i)"
-	lf -remote "send $id cd '$result'"
+    result="$(zoxide query -i | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    lf -remote "send $id cd \"$result\""
 }}
 
 cmd on-cd &{{
-        zoxide add "$PWD"
+    zoxide add "$PWD"
 }}
 ```
- 
 
 ```shell
 # Powershell > 7.4 
@@ -46,29 +42,27 @@ cmd on-cd &{{
 set shellflag "-cwa"
 
 cmd z ${{
-	[Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
-	$result = ((zoxide query --exclude $PWD $args[0]) -replace "/", "//")
-	lf -remote "send $env:id cd '$result'"
+    [Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
+    $result = ((zoxide query --exclude $PWD $args[0]) -replace "/", "//")
+    lf -remote "send $env:id cd '$result'"
 }}
 
 cmd zi ${{
-	[Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
-	$result=((zoxide query -i) -replace "/", "//")
-	lf -remote "send $id cd '$result'"
+    [Console]::OutputEncoding = [System.Text.Encoding]::GetEncoding("UTF-8")
+    $result=((zoxide query -i) -replace "/", "//")
+    lf -remote "send $id cd '$result'"
 }}
 
 cmd on-cd &{{
-        zoxide add "$PWD"
+    zoxide add "$PWD"
 }}
 ```
-
-
 
 # [trash-cli](https://github.com/andreafrancia/trash-cli)
 
 trash-cli can be used as command line interface for [FreeDesktop.org Trash specification](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html). trash-cli already provides separate commands for trash operations (i.e. `trash-put`, `trash-empty`, `trash-list`, `trash-restore`, `trash-rm`) so you can simply map these commands to a key:
 
-```
+```shell
 cmd trash %trash-put $fx
 ```
 
@@ -78,8 +72,8 @@ Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
 
 autojump can be used to jump to a directory in lf that contains a given string:
 
-```
-cmd aj %lf -remote "send $id cd '$(autojump $1 | sed 's/\\/\\\\/g;s/"/\\"/g')'"
+```shell
+cmd aj %lf -remote "send $id cd \"$(autojump "$1" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 map a push :aj<space>
 ```
 
@@ -154,16 +148,13 @@ gcc -o file-handler file-handler.c $(pkg-config --cflags --libs dbus-1)
 
 Then set the `TERMINAL` environment variable to configure which terminal is used to open `lf`. Flags can be added if required, e.g. use a value of `alacritty -e` for Alacritty.
 
-# [exa](https://the.exa.website/)
+# [eza](https://eza.rocks/)
 
-> [!NOTE]
-> `exa` is no longer maintained. Consider using [`eza`](https://eza.rocks/) instead.
+`eza` can be used to provide the file information shown in the bottom left corner:
 
-`exa` can be used to provide the file information shown in the bottom left corner:
-
-```
+```shell
 cmd on-select &{{
-    lf -remote "send $id set statfmt \"$(exa -ld --color=always "$f")\""
+    lf -remote "send $id set statfmt \"$(eza -ld --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 ```
 
@@ -171,7 +162,7 @@ cmd on-select &{{
 
 fasd can be used to navigate directories:
 
-```
+```shell
 cmd fasd_dir ${{
     res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty)"
     if [ -n "$res" ]; then
@@ -192,12 +183,11 @@ map go :fasd_dir
 
 A couple of useful Git commands that can be run directly from LF if you're in a git project.
 
-```
+```shell
 cmd git_branch ${{
     git branch | fzf | xargs git checkout
-    pwd_shell=$(pwd | sed 's/\\/\\\\/g;s/"/\\"/g')
-    lf -remote "send $id updir"
-    lf -remote "send $id cd \"$pwd_shell\""
+    pwd_shell="$(pwd | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    lf -remote "send $id updir; cd \"$pwd_shell\""
 }}
 map gb :git_branch
 map gp ${{clear; git pull --rebase || true; echo "press ENTER"; read ENTER}}
@@ -207,7 +197,7 @@ map gl ${{clear; git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%C
 
 An example on-cd command to show some git related information:
 
-```
+```shell
 cmd on-cd &{{
     # display git repository status in your prompt
     source /usr/share/git/completion/git-prompt.sh
@@ -216,31 +206,35 @@ cmd on-cd &{{
     GIT_PS1_SHOWUNTRACKEDFILES=auto
     GIT_PS1_SHOWUPSTREAM=auto
     GIT_PS1_COMPRESSSPARSESTATE=auto
-    git=$(__git_ps1 " [GIT BRANCH:> %s]") || true
+    git="$(__git_ps1 " [GIT BRANCH:> %s]")" || true
     fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m$git\033[0m"
+    fmt="$(printf '%s' "$fmt" | sed 's/\\/\\\\/g;s/"/\\"/g')"
     lf -remote "send $id set promptfmt \"$fmt\""
 }}
 ```
+
 Another example on-cd command to show some git, mercury and subversion repository information only on parent directory.
 This will clear prompt when outside of parent directory of a git repository.
-```
+
+```shell
 cmd on-cd &{{
-	# display repository status in your prompt
-	if [ -d .git ] || [ -f .git ]; then
-		branch=$(git branch --show-current 2>/dev/null) || true
-		remote=$(git config --get branch.$branch.remote 2>/dev/null) || true
-		url=$(git remote get-url $remote 2>/dev/null) || true
-		fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m [GIT BRANCH:> $branch >> $url]\033[0m"
-	elif [ -d .hg ]; then
-		hg=$(hg branch 2>/dev/null) || true
-		fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m [HG BRANCH:> $hg]\033[0m"
-	elif [ -d .svn ]; then
-		svn=$(svn info 2>/dev/null | awk '/^URL: /{print $2}') || true
-		fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m [SVN URL:> $svn]\033[0m"
-	else
-		fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%d\033[0m\033[1m%f\033[0m"
-	fi
-	lf -remote "send $id set promptfmt \"$fmt\""
+    # display repository status in your prompt
+    if [ -d .git ] || [ -f .git ]; then
+        branch="$(git branch --show-current 2>/dev/null)" || true
+        remote="$(git config --get "branch.$branch.remote" 2>/dev/null)" || true
+        url="$(git remote get-url "$remote" 2>/dev/null)" || true
+        fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m [GIT BRANCH:> $branch >> $url]\033[0m"
+    elif [ -d .hg ]; then
+        hg="$(hg branch 2>/dev/null)" || true
+        fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m [HG BRANCH:> $hg]\033[0m"
+    elif [ -d .svn ]; then
+        svn="$(svn info 2>/dev/null | awk '/^URL: /{print $2}')" || true
+        fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%w\033[0m\033[33;1m [SVN URL:> $svn]\033[0m"
+    else
+        fmt="\033[32;1m%u@%h\033[0m:\033[34;1m%d\033[0m\033[1m%f\033[0m"
+    fi
+    fmt="$(printf '%s' "$fmt" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    lf -remote "send $id set promptfmt \"$fmt\""
 }}
 ```  
 
@@ -248,22 +242,22 @@ cmd on-cd &{{
 
 You can bind keys in lf to your usual fzf commands:
 
-```
-map f $vi $(fzf)
+```shell
+map f $$EDITOR $(fzf)
 ```
 
 It is also possible to define commands with arguments to use with fzf:
 
-```
-cmd fzf $vi $(find . -name "$1" | fzf)
+```shell
+cmd fzf $$EDITOR $(find . -name "$1" | fzf)
 map f push :fzf<space>
 ```
 
 If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
 
-```
+```shell
 cmd fzf_jump ${{
-    res="$(find . -maxdepth 1 | fzf --reverse --header='Jump to location')"
+    res="$(find . -maxdepth 1 | fzf --reverse --header="Jump to location")"
     if [ -n "$res" ]; then
         if [ -d "$res" ]; then
             cmd="cd"
@@ -281,16 +275,16 @@ map <c-f> :fzf_jump
 
 Combining [fzf with ripgrep](https://github.com/junegunn/fzf#3-interactive-ripgrep-integration), you can interactively search in the contents of files under the current directory and select a file from the results:
 
-```
+```shell
 cmd fzf_search ${{
-    RG_PREFIX="rg --column --line-number --no-heading --color=always --smart-case "
-    res="$(
-        FZF_DEFAULT_COMMAND="$RG_PREFIX ''" \
-            fzf --bind "change:reload:$RG_PREFIX {q} || true" \
-            --ansi --layout=reverse --header 'Search in files' \
-            | cut -d':' -f1 | sed 's/\\/\\\\/g;s/"/\\"/g'
-    )"
-    [ -n "$res" ] && lf -remote "send $id select \"$res\""
+    cmd="rg --column --line-number --no-heading --color=always --smart-case"
+    fzf --ansi --disabled --layout=reverse --header="Search in files" --delimiter=: \
+        --bind="start:reload([ -n {q} ] && $cmd -- {q} || true)" \
+        --bind="change:reload([ -n {q} ] && $cmd -- {q} || true)" \
+        --bind='enter:become(lf -remote "send $id select \"$(printf "%s" {1} | sed '\''s/\\/\\\\/g;s/"/\\"/g'\'')\"")' \
+        --preview='cat -- {1}' # Use your favorite previewer here (bat, source-highlight, etc.)
+        # Alternatively you can even use the same previewer you've configured for lf
+        #--preview='~/.config/lf/cleaner; ~/.config/lf/previewer {1} "$FZF_PREVIEW_COLUMNS" "$FZF_PREVIEW_LINES" "$FZF_PREVIEW_LEFT" "$FZF_PREVIEW_TOP"')"
 }}
 map gs :fzf_search
 ```
@@ -303,10 +297,16 @@ To prevent `operation not permitted` errors when attempting to move files across
 
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
-Vim script in `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
-There is a separate vim plugin [lf.vim](https://github.com/ptzz/lf.vim) that provides more features and can be used in gvim and neovim as well.
+The bundled Vim script plugin `etc/lf.vim` only works in terminal vim and provides only a basic `:LF` command.
+There are a number of vim plugins providing more features which can be used in gvim and neovim as well:
 
-[vim-floaterm](https://github.com/voldikss/vim-floaterm#use-as-a-ranger-plugin) also provides a lf wrapper which allows to use lf in the nvim's floating window.
+* [lf.vim](https://github.com/ptzz/lf.vim)
+* [lf.nvim](https://github.com/lmburns/lf.nvim)
+
+Here are some that aren't specific to lf:
+* [vim-floaterm](https://github.com/voldikss/vim-floaterm#use-as-a-ranger-plugin) (uses nvim's floating window)
+* [fm-nvim](https://github.com/is0n/fm-nvim)
+* [tfm.nvim](https://github.com/Rolv-Apneseth/tfm.nvim)
 
 # [cp-p](https://github.com/Naheel-Azawy/cp-p)
 
@@ -314,7 +314,7 @@ Yet another way to copy and move showing progress but using only cp, mv, and cp-
 This also shows the speed and the ETA.
 
 ```
-cmd paste $cp-p --lf-paste $id
+cmd paste $cp-p --lf-paste "$id"
 ```
 
 # [archivemount](https://github.com/cybernoid/archivemount)
@@ -324,10 +324,10 @@ To integrate `archivemount` with `lf`, define a mapping to invoke it on a select
 
 ```shell
 map am ${{
-    mntdir="${f}.mnt"
-    mkdir -p "$mntdir"
+    mntdir="$f.mnt"
+    mkdir -p -- "$mntdir"
     archivemount "$f" "$mntdir"
-    lf -remote "send $id cd '$mntdir'"
+    lf -remote "send $id cd \"$(printf '%s' "$mntdir" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 ```
 
@@ -340,8 +340,7 @@ lfwrapper() {
     command lf "$@"
 
     # cleanup
-    awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir
-    do
+    awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir; do
         sanitized_input=$(printf "$mntdir") # /etc/mtab uses octal representation of spaces (possible other symbols too), printf would convert octal representation, so that it can be used in the umount & rmdir commands.
         umount "$sanitized_input"
         rmdir "$sanitized_input"
@@ -353,10 +352,9 @@ It is possible to integrate with `lfcd` as well. There is the possibility that t
 
 ```shell
 lfcd() {
-    dir=$(lf -print-last-dir "$@")
-    while ! cd "$dir" 2> /dev/null
-    do
-        dir=$(dirname "$dir")
+    dir="$(lf -print-last-dir "$@")"
+    while ! cd "$dir" 2>/dev/null; do
+        dir="$(dirname -- "$dir")"
     done
 }
 ```
@@ -403,7 +401,7 @@ If you don't use tmux, you can modify the command to open a terminal emulator wi
 
 Finally, add this to `lfrc`:
 
-```
+```zsh
 cmd zle-cd %printf 'cd %q && zle reset-prompt\n' "$PWD" >&$ZLE_FIFO
 
 cmd zle-insert-relative %{{
@@ -426,6 +424,7 @@ cmd zle-init :{{
 
 &[[ -n "$ZLE_FIFO" ]] && lf -remote "send $id zle-init"
 ```
+
 ## [ZSH Select with LF](https://github.com/chmouel/zsh-select-with-lf) plugin
 
 An alternative to this available as a plugin is located here: https://github.com/chmouel/zsh-select-with-lf 
@@ -461,12 +460,12 @@ then you can use <kbd>space</kbd> to preview any files. Notice that this mapping
 
 Convert audio files to mp3s using lame:
 
-```
+```shell
 # convert to mp3 files using lame
 cmd mp3 ${{
     set -f
-    outname=$(echo "$f" | cut -f 1 -d '.')
-    lame -V --preset standard $f "${outname}.mp3"
+    outname="$(printf '%s' "$f" | cut -d. -f1)"
+    lame -V --preset standard $f "$outname.mp3"
 }}
 ```
 
@@ -474,11 +473,11 @@ cmd mp3 ${{
 
 Run `node` scripts in a directory
 
-```
+```shell
 cmd node_script ${{
-    script=$(cat package.json | jq -r '.scripts | keys[] ' | sort | fzf --height 20%) && npm run $(echo "$script")
+    script="$(jq -r '.scripts | keys[]' <package.json | sort | fzf --height 20%)"
+    npm run "$script"
 }}
-
 ```
 
 # [7zip](https://www.7-zip.org/)
@@ -507,6 +506,7 @@ REM
 
 7z x %1 -o%~n1 -y 1> %LOCALAPPDATA%\lf\extract.log 2>&1
 ```
+
 # [FFmpeg](https://ffmpeg.org/)
 
 ffmpeg can be used to convert videos to .mp3, compress videos to save space, and more.
@@ -520,59 +520,56 @@ It also checks for videos without an audio layer (via [ffprobe](https://ffmpeg.o
 If an argument passes into this command/function, it also deletes the original video files.
 
 ```shell
-
 cmd stripvideolayer ${{
-   clear;
-   set -f;
+    clear
+    set -f
 
-   #Variables for notify-send
-   converted_filenames="";
-   converted_files_count=0;
-   videos_without_audio_streams="";
-   videos_without_audio_streams_count=0;
+    # Variables for notify-send
+    converted_filenames=""
+    converted_files_count=0
+    videos_without_audio_streams=""
+    videos_without_audio_streams_count=0
 
-   for pickedFilepath in $fx; do
-      case $pickedFilepath in
-	*.mp4 | *.webm | *.mkv)
-	  ;;
-	*)
-	   echo 'Skipping ${pickedFilepath}' && continue 1;;
-      esac
+    for pickedFilepath in $fx; do
+        case $pickedFilepath in
+	    *.mp4 | *.webm | *.mkv) ;;
+	    *) echo "Skipping $pickedFilepath" && continue 1;;
+        esac
 
-      parsed_MP3=$(echo "$pickedFilepath" | sed 's/\(.mp4\|.webm\|.mkv\)/.mp3/' | sed 's|.*\/||');
-      parsed_MP3="~/Music/${parsed_MP3}";
+        parsed_MP3="$(printf '%s' "$pickedFilepath" | sed 's/\(.mp4\|.webm\|.mkv\)/.mp3/' | sed 's|.*\/||')"
+        parsed_MP3="$HOME/Music/$parsed_MP3"
 
-      #Using ffprobe because videos without audiostream result in exit code 1 which stops this entire loop of many files
-      #Remove (alongside its 2 variables) if you don't record videos without audio (which are admittedly rare)
-      if [[ $(ffprobe -loglevel error -show_entries stream=codec_type -of csv=p=0 "$pickedFilepath") != *"audio"* ]]; then
-	  ((videos_without_audio_streams_count=videos_without_audio_streams_count+1));
-	  videos_without_audio_streams="$videos_without_audio_streams"$'\n'"$pickedFilepath";
-	  continue 1;
-      fi
+        # Using ffprobe because videos without audiostream result in exit code 1 which stops this entire loop of many files
+        # Remove (alongside its 2 variables) if you don't record videos without audio (which are admittedly rare)
+        if [[ $(ffprobe -loglevel error -show_entries stream=codec_type -of csv=p=0 "$pickedFilepath") != *"audio"* ]]; then
+            ((videos_without_audio_streams_count=videos_without_audio_streams_count+1))
+            videos_without_audio_streams="$videos_without_audio_streams"$'\n'"$pickedFilepath"
+            continue 1
+        fi
 
-      ffmpeg -i "$pickedFilepath" "$parsed_MP3";
+        ffmpeg -i "$pickedFilepath" "$parsed_MP3"
 
-      ((converted_files_count=converted_files_count+1));
-      converted_filenames="$converted_filenames"$'\n'"$pickedFilepath";
+        ((converted_files_count=converted_files_count+1))
+        converted_filenames="$converted_filenames"$'\n'"$pickedFilepath"
 
-      if [[ $# -eq 1 ]]; then
-	rm -f -- $pickedFilepath;
-      fi
-   done
+        if [[ $# -eq 1 ]]; then
+            rm -f -- "$pickedFilepath"
+        fi
+    done
 
-   #Notify the results to the user
-   if [[ $converted_files_count -gt 0 ]]; then
-      converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
-      notify-send "Converted MP3 Files($converted_files_count):" "$converted_filenames";
-   fi;
+    # Notify the results to the user
+    if [[ $converted_files_count -gt 0 ]]; then
+        converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||')
+        notify-send "Converted MP3 Files($converted_files_count):" "$converted_filenames"
+    fi
 
-   if [[ $videos_without_audio_streams_count -gt 0 ]]; then
-      videos_without_audio_streams=$(echo "$videos_without_audio_streams" | sed 's|.*\/||');
-      notify-send "Videos without audio stream($videos_without_audio_streams_count):" "$videos_without_audio_streams";
-   fi;
+    if [[ $videos_without_audio_streams_count -gt 0 ]]; then
+        videos_without_audio_streams=$(echo "$videos_without_audio_streams" | sed 's|.*\/||')
+        notify-send "Videos without audio stream($videos_without_audio_streams_count):" "$videos_without_audio_streams"
+    fi
 
-   #Uncomment the below line if you want to automatically unselect the original converted video files
-   #lf -remote "send $id unselect";
+    # Uncomment the below line if you want to automatically unselect the original converted video files
+    #lf -remote "send $id unselect"
 }}
 
 map u stripvideolayer
@@ -588,62 +585,59 @@ Recommended for videos downloaded off websites (especially .webm/.mkv) and for m
 The compression ratio is determined by the user input (30 being default, which even at crystal-clear videos is hard to see difference, but 30 is rarely worth it on mp4 videos)
 
 ```shell
-
 cmd compressvideo ${{
-   clear;
-   set -f;
+    clear
+    set -f
 
-   converted_filenames=""; #notify-send variable
-   converted_files_count=0; #notify-send variable
+    converted_filenames="" # notify-send variable
+    converted_files_count=0 # notify-send variable
 
-   echo "Compression Rate? (default: 31, maximum: 50)";
-   read compressionRate;
+    echo "Compression Rate? (default: 31, maximum: 50)"
+    read compressionRate
 
-   #If not a number (e.g. empty), give default 31 value
-   if ! [[ $cr =~ ^[0-5][0-9]$ ]]; then
-      compressionRate="31";
-   fi
+    # If not a number (e.g. empty), give default 31 value
+    if ! [[ $cr =~ ^[0-5][0-9]$ ]]; then
+        compressionRate="31"
+    fi
 
-   for pickedFilepath in $fx; do
-      #could instead use ffprobe but would get more complicated as the filetype suffix becomes unknown
-      case $pickedFilepath in
-         *.mp4)
-		tempFilepath=$(echo "$pickedFilepath" | sed 's|.mp4|(CONVERTING).mp4|');
-		mv -f "$pickedFilepath" "$tempFilepath";
+    for pickedFilepath in $fx; do
+        # could instead use ffprobe but would get more complicated as the filetype suffix becomes unknown
+        case "$pickedFilepath" in
+            *.mp4)
+                tempFilepath="$(printf '%s' "$pickedFilepath" | sed 's|.mp4|(CONVERTING).mp4|')"
+                mv -f "$pickedFilepath" "$tempFilepath"
 
-		ffmpeg -i "$tempFilepath" -vcodec libx265 -crf "$compressionRate" "$pickedFilepath";
-		rm -f -- "$tempFilepath";
-		;;
-         *.webm | *.mkv)
-		newFilepath=$(echo "$pickedFilepath" | sed 's/\(.webm\|.mkv\)/.mp4/');
-		ffmpeg -i "$pickedFilepath" -vcodec libx265 -crf "$compressionRate" "$newFilepath";
-		rm -f -- "$pickedFilepath";
-		;;
-	 *)
-	   continue 1;;
-      esac
+                ffmpeg -i "$tempFilepath" -vcodec libx265 -crf "$compressionRate" "$pickedFilepath"
+                rm -f -- "$tempFilepath"
+                ;;
+            *.webm | *.mkv)
+                newFilepath="$(printf '%s' "$pickedFilepath" | sed 's/\(.webm\|.mkv\)/.mp4/')"
+                ffmpeg -i "$pickedFilepath" -vcodec libx265 -crf "$compressionRate" "$newFilepath"
+                rm -f -- "$pickedFilepath"
+                ;;
+            *) continue 1;;
+        esac
 
-      ((converted_files_count=converted_files_count+1));
-      converted_filenames="$converted_filenames"$'\n'"$pickedFilepath";
+        ((converted_files_count=converted_files_count+1))
+        converted_filenames="$converted_filenames"$'\n'"$pickedFilepath"
 
-   done
+    done
 
-   #Notify the user of the results
-   if [[ $converted_files_count -gt 0 ]]; then
-      converted_filenames=$(echo "$converted_filenames" | sed 's|.*\/||');
-      notify-send "Compressed Videos($converted_files_count):" "$converted_filenames";
-   fi;
+    # Notify the user of the results
+    if [[ $converted_files_count -gt 0 ]]; then
+        converted_filenames="$(printf '%s' "$converted_filenames" | sed 's|.*\/||')"
+        notify-send "Compressed Videos($converted_files_count):" "$converted_filenames"
+    fi
 }}
-
 ```
 
 # [atool](https://www.nongnu.org/atool/)
 
 Atool works as a simple frontend for various compression tools and can be used as a simple extract solution for many formats:
-```
+```shell
 cmd extract ${{
     set -f
-    atool -x $f
+    atool -x $fx
 }}
 ```
 
@@ -660,10 +654,9 @@ https://github.com/gokcehan/lf/blob/master/etc/lfcd.fish
 
 Starship is a cross-shell prompt displaying info, like the git branch or go version of the current working directory.
 
-```
+```shell
 cmd on-cd &{{
-    export STARSHIP_SHELL=
-    fmt="$(starship prompt)"
+    fmt="$(STARSHIP_SHELL= starship prompt | sed 's/\\/\\\\/g;s/"/\\"/g')"
     lf -remote "send $id set promptfmt \"$fmt\""
 }}
 ```
