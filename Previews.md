@@ -46,9 +46,7 @@ Using a preview cache in `~/.cache/lf` is optional. You may remove those lines i
 Now, make a file named `cleaner` in the `lf` configuration directory with the following contents:
 ```sh
 #!/bin/sh
-if [ -n "$FIFO_UEBERZUG" ]; then
-  printf '{"action":"remove","identifier":"preview"}\n' >"$FIFO_UEBERZUG"
-fi
+[ -n "$FIFO_UEBERZUG" ] && printf '{"action":"remove","identifier":"preview"}\n' >"$FIFO_UEBERZUG"
 ```
 
 Next, make a file named `previewer` in the `lf` configuration directory. Your previewer script may look like this:
