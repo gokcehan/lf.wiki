@@ -102,11 +102,11 @@ esac
 file -Lb -- "$file" | fold -s -w "$width"
 exit 0
 ```
-Using a preview cache in `~/.cache/lf` is entirely optional.
+Using a preview cache in `~/.cache/lf` is entirely optional. A path under `/tmp/` may be used instead.
 
-Make sure all of the above files are executable. Take note that the `draw()` function exits with code 1. This is to signal lf not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again.
+Make sure all of the above files are executable. Take note that the `draw()` function exits with code 1. This is to signal `lf` not to cache the result of the previewer script so that the next time the user selects the same file the previewer script will be executed again.
 
-Finally, place the following lines in your lfrc:
+Finally, place the following lines in your `lfrc`:
 ```
 set previewer ~/.config/lf/previewer
 set cleaner ~/.config/lf/cleaner
@@ -126,21 +126,21 @@ More extensive examples are available at the following repositories:
 
 The following setup will use [kitty](https://sw.kovidgoyal.net/kitty/) to display images, and fall back to [pistol](https://github.com/doronbehar/pistol) for everything else. Other terminals like [wezterm](https://github.com/wez/wezterm) and Konsole also implement Kitty's image protocol, so those can be substituted if desired.
 
-As usual, we'll specify a previewer and a cleaner in ~/.config/lf/lfrc:
+As usual, we'll specify a previewer and a cleaner in `~/.config/lf/lfrc`:
 
 ```
 set previewer ~/.config/lf/previewer
 set cleaner ~/.config/lf/cleaner
 ```
 
-The cleaner script is **~/.config/lf/cleaner**:
+The cleaner script is `~/.config/lf/cleaner`:
 
 ```sh
 #!/bin/sh
 exec kitty +kitten icat --clear --stdin no --silent --transfer-mode file </dev/null >/dev/tty
 ```
 
-And the previewer is at **~/.config/lf/previewer**:
+And the previewer is `~/.config/lf/previewer`:
 
 ```sh
 #!/bin/sh
@@ -232,7 +232,7 @@ set cleaner ctpvclear
 
 Make a file named `draw_img.sh` in the `lf` configuration folder with the contents below:
 ```sh
-#!/usr/bin/env bash
+#!/bin/bash
 
 clear_screen() {
     printf '\e[%sH\e[9999C\e[1J%b\e[1;%sr' \
@@ -300,10 +300,8 @@ printf '6;%s;%s;%s;%s\n3;' \
 
 clear_screen
 ```
-Now add key mappings corresponding to the script.
 
-### As key mappings
-If you only want to preview images on a case by case basis, you may map the `draw_img.sh` script to a key:
+Now add key mappings corresponding to the script.
 ```
 map - $~/.config/lf/draw_img.sh "$f"
 ```
@@ -325,7 +323,7 @@ In case there is a vulnerability in a preview parser like pdftotext, it is possi
 
 ```sh
 #!/bin/bash
-## previewSandbox.sh at ~/.config/lf/
+## ~/.config/lf/previewer_sandbox
 
 set -euo pipefail
 (
@@ -349,8 +347,8 @@ set -euo pipefail
      bash ~/.config/lf/preview.sh "$@"
 )
 ```
-Set your previewer to the sandbox script and have your real preview script at `~/.config/lf/preview.sh`
+Set your previewer to the sandbox script and have your real preview script at `~/.config/lf/previewer`
 
 ```
-set previewer ~/.config/lf/previewSandbox.sh
+set previewer ~/.config/lf/previewer_sandbox
 ```
