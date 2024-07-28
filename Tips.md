@@ -151,6 +151,8 @@ By default `lf` saves the names of files to be copied or moved on the server fir
     map d %mv -i -- $fs .
     map p
 
+Note that GNU `cp` has the default option: `--reflink=auto`, which performs a lightweight copy when possible. Hence, these mappings (and some of the ones below) have the advantage of utilizing CoW when this feature is available on the filesystem.
+
 # Make backups when copying or moving
 
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
@@ -211,96 +213,6 @@ You can use an alternative file copying program that provides progress informati
     }}
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also uses this part of the screen.
-
-# Use copy-on-write when possible
-
-This snippet:
-
-1. Tries to use CoW (reflinks) on btrfs, zfs and xfs
-2. Falls back to lf's native paste **(keeps progress %)** if it can't
-3. Handles matching names in destination with `.~1~` like lf
-4. Forwards cp errors to status line, if any
-
-(Read before using)
-
-```sh
-cmd paste-cow &{{
-    # # This was very helpful for debugging:
-    # log_file="$HOME/lf-reflink-log-$(date +'%Y-%m-%d_%H-%M-%S')"
-    # exec 1>> $log_file 2>&1
-    # set -x
-
-    # In theory, this may fail,
-    # but I tested it on selection with 10k files - everything worked
-    set -- $(cat ~/.local/share/lf/files)
-    mode="$1"
-    shift
-
-    if [ "$mode" = copy ]; then
-        # Reflink if all items of selection and the destination are on the
-        # same mount point and it is CoW fs.
-        # (to make sure reflink never fails in first place, so we don't have to
-        # clean up)
-
-        src_targets="$(df --output=target -- "$@" | sed '1d' | sort -u)"
-
-        if [ "$(printf '%s\n' "$src_targets" | wc -l)" -eq 1 ] && \
-                [ "$(df --output=target -- "$PWD" | tail -n1)" = "$src_targets" ] && \
-                df --type=btrfs --type=xfs --type=zfs -- "$PWD" >/dev/null 2>&1; then
-            printf 'selected copy and cp reflink paste\n'
-
-            start="$(date '+%s')"
-
-            # Handle same names in dst
-            # TODO parallelism, idk - but exit/return/break won't stop the loop from subshell...
-            for i in "$@"; do
-                name="${i##*/}"
-                original="$name"
-
-                count="0"
-                while [ -w "$PWD/$name" ]; do
-                    name="$original.~$((count += 1))~"
-                done
-
-                cp_out="$(cp -rn --preserve=all --reflink=always -- "$i" "$PWD/$name" 2>&1 | sed 's/\\/\\\\/g;s/"/\\"/g')"
-                if [ -n "$cp_out" ]; then
-                    lf -remote "send $id echoerr \"$cp_out\""
-                    exit
-                fi
-            done
-
-            finish="$(( $(date '+%s') - start ))"
-            t=""
-            if [ "$finish" -gt 2 ]; then
-                t="${finish}s"
-            fi
-
-            # Or just skip a file when names are the same.
-            # (A LOT faster if you e.g. pasting selection of 10k files)
-            # cp -rn --reflink=always -- "$@" .
-
-            lf -remote "send clear"
-
-            green='\033[32m'
-            reset='\033[0m'
-            lf -remote "send $id echo \"${green}reflinked!${reset}\" $t"
-        else
-            printf 'selected copy and lf native paste\n'
-            lf -remote "send $id paste"
-            lf -remote "send clear"
-        fi
-    elif [ "$mode" = move ]; then
-        printf 'selected move and lf native paste\n'
-        lf -remote "send $id paste"
-        lf -remote "send clear"
-    fi
-
-    lf -remote "send load"
-}}
-
-# name is different to avoid recursion
-map p paste-cow
-```
 
 # Clear selected files after copying and pasting
 
