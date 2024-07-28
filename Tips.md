@@ -38,9 +38,7 @@ map C edit-config
 
 It is possible to start `lf` with the default settings by passing a dummy blank file for the `-config` option, which will prevent the user config file `lfrc` from being loaded:
 
-```
-lf -config /dev/null
-```
+    lf -config /dev/null
 
 # Enable Borders
 
@@ -126,10 +124,8 @@ This uses ANSI codes, see for example [this reference](https://gist.github.com/f
 
 Although there is no native support for moving `up`/`down` in the parent directory, this can be achieved by chaining commands:
 
-```
-map J :updir; down; open
-map K :updir; up; open
-```
+    map J :updir; down; open
+    map K :updir; up; open
 
 There is a caveat where if the next entry in the parent directory is a file, then it will be selected and opened instead. However, the `dironly` option can be used to prevent a file from being selected:
 
@@ -157,17 +153,19 @@ Note that GNU `cp` has the default option: `--reflink=auto`, which performs a li
 
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
 
-    cmd paste %{{
-        set -- $(cat ~/.local/share/lf/files)
-        mode="$1"
-        shift
-        case "$mode" in
-            copy) cp -r --backup=numbered -- "$@" .;;
-            move) mv --backup=numbered -- "$@" .;;
-        esac
-        rm ~/.local/share/lf/files
-        lf -remote "send clear"
-    }}
+```
+cmd paste %{{
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+    case "$mode" in
+        copy) cp -r --backup=numbered -- "$@" .;;
+        move) mv --backup=numbered -- "$@" .;;
+    esac
+    rm ~/.local/share/lf/files
+    lf -remote "send clear"
+}}
+```
 
 See `man cp` or `man mv` for more information.
 
@@ -175,17 +173,19 @@ See `man cp` or `man mv` for more information.
 
 You can define an asynchronous paste command to do file copying and moving asynchronously:
 
-    cmd paste &{{
-        set -- $(cat ~/.local/share/lf/files)
-        mode="$1"
-        shift
-        case "$mode" in
-            copy) cp -rn -- "$@" .;;
-            move) mv -n -- "$@" .;;
-        esac
-        rm ~/.local/share/lf/files
-        lf -remote "send clear"
-    }}
+```
+cmd paste &{{
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+    case "$mode" in
+        copy) cp -rn -- "$@" .;;
+        move) mv -n -- "$@" .;;
+    esac
+    rm ~/.local/share/lf/files
+    lf -remote "send clear"
+}}
+```
 
 You can also define this command with a different name (e.g. `cmd paste-async &{{ .. }}`) and then bind it to a different key (e.g. `map P paste-async`) to use it selectively.
 
@@ -193,24 +193,26 @@ You can also define this command with a different name (e.g. `cmd paste-async &{
 
 You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
 
-    cmd paste &{{
-        set -- $(cat ~/.local/share/lf/files)
-        mode="$1"
-        shift
-        case "$mode" in
-            copy)
-                rsync -av --ignore-existing --progress -- "$@" . |
-                stdbuf -i0 -o0 -e0 tr '\r' '\n' |
-                while IFS= read -r line; do
-                    line="$(printf '%s' "$line" | sed 's/\\/\\\\/g;s/"/\\"/g')"
-                    lf -remote "send $id echo \"$line\""
-                done
-                ;;
-            move) mv -n -- "$@" .;;
-        esac
-        rm ~/.local/share/lf/files
-        lf -remote "send clear"
-    }}
+```
+cmd paste &{{
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+    case "$mode" in
+        copy)
+            rsync -av --ignore-existing --progress -- "$@" . |
+            stdbuf -i0 -o0 -e0 tr '\r' '\n' |
+            while IFS= read -r line; do
+                line="$(printf '%s' "$line" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+                lf -remote "send $id echo \"$line\""
+            done
+            ;;
+        move) mv -n -- "$@" .;;
+    esac
+    rm ~/.local/share/lf/files
+    lf -remote "send clear"
+}}
+```
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also uses this part of the screen.
 
@@ -218,9 +220,7 @@ Information is shown at the bottom of the screen every second but it is overwrit
 
 By default, the list of selected files is cleared after executing `cut` followed by `paste`, but the list is retained after `copy` followed by `paste`. This matches the behavior of a number of other file managers. To ensure the selected files are cleared after `copy`/`paste`, you can add the `clear` command:
 
-```
-map p :paste; clear
-```
+    map p :paste; clear
 
 # Alternate `paste` workflow (`select` then `move`/`copy`)
 
@@ -257,7 +257,7 @@ cmd load-select &{{
 }}
 
 cmd save-select &{{
-    printf '%s' "$fs" > ~/.local/share/lf/select
+    printf '%s\n' "$fs" > ~/.local/share/lf/select
     lf -remote "send load-select $id"
 }}
 
@@ -291,11 +291,9 @@ load-select
 
 Let's say you generally prefer your sorting to be
 
-```sh
-# "latest modified first"
-set sortby time
-set reverse
-```
+    # latest modified first
+    set sortby time
+    set reverse
 
 but for some selected directories (e.g. for movies / tv series) you would prefer natural sort.
 
@@ -331,7 +329,6 @@ cmd on-cd &{{
 
 # run on startup too
 on-cd
-
 ```
 
 </details>
@@ -340,14 +337,12 @@ __But this is much better served by the `setlocal` option introduced in r31__
 
 e.g. to recreate the example above you would need to just add the following lines to your lfrc:
 
-
 ```
 setlocal /mnt/movies/ sortby natural
 setlocal /mnt/movies/ noreverse
 ```
 
 (Note that `/` at the end of the path makes the option recursive, see `lf -doc` for more)
-
 
 # Command/Mapping to create new directories
 
@@ -469,22 +464,16 @@ cmd eval &{{
 
 This makes it possible to use environment variables in settings:
 
-```
-eval set previewer "$XDG_CONFIG_HOME/lf/previewer"
-eval set cleaner "$XDG_CONFIG_HOME/lf/cleaner"
-```
+    eval set previewer "$XDG_CONFIG_HOME/lf/previewer"
+    eval set cleaner "$XDG_CONFIG_HOME/lf/cleaner"
 
 Environment variables can also be used in commands:
 
-```
-eval cd "$HOME/Documents"
-```
+    eval cd "$HOME/Documents"
 
 Command substitution works too:
 
-```
-eval echo "$(date)"
-```
+    eval echo "$(date)"
 
 # Split words by default in `zsh`
 
@@ -528,9 +517,7 @@ This command either works on selected files or non-hidden files in the current d
 
 Another very compact possibility which renames the selected items only with ``vidir`` is:
 
-```
-map <f-2> $printf '%s\n' "$fx" | vidir -
-```
+    map <f-2> $printf '%s\n' "$fx" | vidir -
 
 Or, if you want more features, such as support for cyclic renames (A -> B, B -> A,...), for creating missing folders, `git mv`, and with safeguards against deleting / overwriting files, and without annoying numbers before filenames - consider using [dmulholl/vimv](https://github.com/dmulholl/vimv).
 
@@ -639,9 +626,7 @@ map P :link
 
 You might be missing the possibility to put the `lf` job into the background with the default `ctrl` and `z` keys.
 
-```
-map <c-z> $kill -STOP "$PPID"
-```
+    map <c-z> $kill -STOP "$PPID"
 
 # New folder with selected item(s)
 
@@ -734,9 +719,7 @@ map \\ push :run-escaped<space>
 
 Press `.` to repeat the last command typed on the command line:
 
-```
-map . :read; cmd-history-prev; cmd-enter
-```
+    map . :read; cmd-history-prev; cmd-enter
 
 # Share any file w/ a 256MiB limit
 
@@ -748,10 +731,8 @@ The returned URL will be appended to the clipboard (Linux). Use `pbcopy` instead
 
 In `lf` the `i` key is the default mapping for previewing files. It is convenient to make `i` also quit the `less` pager. Hence you can use the same key to open a file and to close it.
 
-```
-$ echo "i quit" >> ~/.config/lf/less
-$ lesskey -o ~/.config/lf/less.lesskey ~/.config/lf/less
-```
+    $ echo "i quit" >> ~/.config/lf/less
+    $ lesskey -o ~/.config/lf/less.lesskey ~/.config/lf/less
 
 Make sure your `PAGER` is set to be `less`.
 
@@ -860,9 +841,7 @@ bind s split-window -v -c '#{?pane_path,#{pane_path},#{pane_current_path}}'
 
 Add the following to your `lfrc` to show a warning on startup if `lf` is running as a nested instance:
 
-```
-&[ "$LF_LEVEL" -eq 1 ] || lf -remote "send $id echoerr \"Warning: You're in a nested lf instance!\""
-```
+    &[ "$LF_LEVEL" -eq 1 ] || lf -remote "send $id echoerr \"Warning: You're in a nested lf instance!\""
 
 # Show nesting level in [powerlevel10k](https://github.com/romkatv/powerlevel10k) zsh prompt
 
@@ -870,11 +849,9 @@ To show the current nesting level (`$LF_LEVEL`) in your prompt when using p10k, 
 
 1. Add the following function anywhere in the config file. Replace "📂" with whichever icon you want to use and is supported by your terminal/font.
 
-```
-function prompt_lf() {
-    p10k segment -f 208 -i '📂' -t "$LF_LEVEL" -c "$LF_LEVEL"
-}
-```
+    function prompt_lf() {
+        p10k segment -f 208 -i '📂' -t "$LF_LEVEL" -c "$LF_LEVEL"
+    }
 
 2. Add `lf` to your prompt ( `POWERLEVEL9K_LEFT_PROMPT_ELEMENTS` or `POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS` at the top of the file)
 
@@ -935,25 +912,19 @@ Although `lf` doesn't directly support profiles/themes, it is possible to emulat
 
 `~/.config/lf/profiles/foo`:
 
-```
-set info size
-set promptfmt "\033[32m%u\033[34m%d\033[0m%f"
-set ratios 1:1:1
-```
+    set info size
+    set promptfmt "\033[32m%u\033[34m%d\033[0m%f"
+    set ratios 1:1:1
 
 `~/.config/lf/profiles/bar`:
 
-```
-set info time
-set promptfmt "\033[36m%d\033[33m%f"
-set ratios 1:1:2
-```
+    set info time
+    set promptfmt "\033[36m%d\033[33m%f"
+    set ratios 1:1:2
 
 `lfrc` file:
 
-```
-cmd profile &lf -remote "send $id source ~/.config/lf/profiles/$1"
-```
+    cmd profile &lf -remote "send $id source ~/.config/lf/profiles/$1"
 
 With this, it should be possible to switch profiles using `profile foo` and `profile bar`. You may want to additionally create a profile with the default settings and source it before switching profiles, so that settings from the previous profile are not retained.
 
