@@ -1,9 +1,25 @@
-Most of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a posix compatible shell. You may need to adjust these to your setup accordingly.
+Most of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a POSIX compatible shell. You may need to adjust these to your setup accordingly.
 
 > [!TIP]
 > For shell scripting, you can use https://shellcheck.net/ to check for common errors.
 > - Use a shebang of `#!/bin/sh` for POSIX `sh` scripts.
 > - Use a shebang of `#!/bin/bash` for `bash` scripts.
+
+> [!NOTE]
+> Because of the nature of `lf -remote`, in many of the examples below `sed` is used as a means of escaping special characters.
+> This is necessary for arguments which contain single or double quotes, a backslash, or even a newline.
+> If you find yourself with repeated uses of `sed` in your configuration, consider using the following script instead:
+>
+>     #!/bin/sh
+>     exec sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/'
+>
+> Name the script `lf-escape` and use it like so:
+>
+>     lf -remote "send $id select $(printf '%s' "$file" | lf-escape)"
+>
+> This has the advantage (over the command used in many of the examples) of correctly escaping newlines and automatically adding quotes around the given argument.
+> This was omitted from the `sed` commands below for the sake of brevity.
+> If, for whatever reason, you have filenames containing newlines on your system (unlikely but possible), consider using the above script.
 
 # Edit and reload config file
 
@@ -29,7 +45,7 @@ lf -config /dev/null
 # Enable Borders
 
 If you want to have borders around the columns:
-    
+
     set drawbox
 
 # Dual pane single column mode
@@ -44,15 +60,29 @@ If you also want to have dual panes, you need to utilize a terminal multiplexer 
 
     alias mc='tmux split -h lf; lf'
 
+Alternatively, you can accomplish the same thing by dynamically defining lf's startup configuration like so:
+
+    mc() {
+        cmd="lf -config <(cat ~/.config/lf/lfrc - <<EOF
+    set nopreview
+    set ratios 1
+    set info size:time
+    EOF
+    )"
+        tmux split -h "$cmd"; eval "$cmd"
+    }
+
+This has the advantage of not needing to modify your main lf configuration.
+
 # Dynamically set number of columns
 
 You can configure the `on-redraw` hook command to set the number of columns based on the current terminal width:
 
 ```
 cmd on-redraw %{{
-    if [ $lf_width -le 80 ]; then
+    if [ "$lf_width" -le 80 ]; then
         lf -remote "send $id set ratios 1:2"
-    elif [ $lf_width -le 160 ]; then
+    elif [ "$lf_width" -le 160 ]; then
         lf -remote "send $id set ratios 1:2:3"
     else
         lf -remote "send $id set ratios 1:2:3:5"
@@ -65,15 +95,15 @@ cmd on-redraw %{{
 Although previews can be toggled using the `preview` option, the number of columns displayed remains the same, which results in the directories being shifted to a different column. To prevent the directories from being shifted, the number of columns also adjusted when toggling the preview:
 
 ```
-cmd toggle_preview %{{
-    if [ "$lf_preview" = "true" ]; then
+cmd toggle-preview %{{
+    if [ "$lf_preview" = true ]; then
         lf -remote "send $id :set preview false; set ratios 1:5"
     else
         lf -remote "send $id :set preview true; set ratios 1:2:3"
     fi
 }}
 
-map zp toggle_preview
+map zp toggle-preview
 ```
 
 Note that the order of commands can matter. For example, `preview` cannot be enabled if `ratios` contains only a single number, so if `ratios` is currently set to `1`, then you must use `set ratios 1:1; set preview true` instead of `set preview true; set ratios 1:1`.
@@ -105,7 +135,7 @@ There is a caveat where if the next entry in the parent directory is a file, the
 
 ```
 cmd move-parent &{{
-    dironly="setlocal '$(dirname "$PWD")' dironly"
+    dironly="setlocal \"$(dirname -- "$PWD" | sed 's/\\/\\\\/g;s/"/\\"/g')\" dironly"
     lf -remote "send $id :updir; $dironly true; $1; $dironly false; open"
 }}
 
@@ -170,7 +200,8 @@ You can use an alternative file copying program that provides progress informati
                 rsync -av --ignore-existing --progress -- "$@" . |
                 stdbuf -i0 -o0 -e0 tr '\r' '\n' |
                 while IFS= read -r line; do
-                    lf -remote "send $id echo $line"
+                    line="$(printf '%s' "$line" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+                    lf -remote "send $id echo \"$line\""
                 done
                 ;;
             move) mv -n -- "$@" .;;
@@ -179,7 +210,7 @@ You can use an alternative file copying program that provides progress informati
         lf -remote "send clear"
     }}
 
-Information is shown at the bottom of the screen every second but it is overwritten for each action that also use this part of the screen.
+Information is shown at the bottom of the screen every second but it is overwritten for each action that also uses this part of the screen.
 
 # Use copy-on-write when possible
 
@@ -190,25 +221,22 @@ This snippet:
 3. Handles matching names in destination with `.~1~` like lf
 4. Forwards cp errors to status line, if any
 
-Tested and works with `set shell bash` with `set shellopts '-eu'` (and GNU coreutils).
-
 (Read before using)
 
 ```sh
-cmd paste_try_cow &{{
+cmd paste-cow &{{
     # # This was very helpful for debugging:
     # log_file="$HOME/lf-reflink-log-$(date +'%Y-%m-%d_%H-%M-%S')"
-    # [ -f "$log_file" ] || touch "$log_file"
     # exec 1>> $log_file 2>&1
     # set -x
 
     # In theory, this may fail,
-    # but I tested it on selection with 10k files - everything worked (bash)
+    # but I tested it on selection with 10k files - everything worked
     set -- $(cat ~/.local/share/lf/files)
     mode="$1"
     shift
 
-    if [ $mode = 'copy' ]; then
+    if [ "$mode" = copy ]; then
         # Reflink if all items of selection and the destination are on the
         # same mount point and it is CoW fs.
         # (to make sure reflink never fails in first place, so we don't have to
@@ -216,14 +244,12 @@ cmd paste_try_cow &{{
 
         src_targets="$(df --output=target -- "$@" | sed '1d' | sort -u)"
 
-        if [ "$(df --output=target -- "$PWD" | tail -n 1)" = \
-             "$(echo "$src_targets" | tail -n 1)" ] && \
-             (( "$(echo "$src_targets" | wc -l)" == 1 )) && \
-             [[ "$(df --output=fstype -- "$PWD" | tail -n 1)" =~ ^(btrfs|xfs|zfs)$ ]]; then
+        if [ "$(printf '%s\n' "$src_targets" | wc -l)" -eq 1 ] && \
+                [ "$(df --output=target -- "$PWD" | tail -n1)" = "$src_targets" ] && \
+                df --type=btrfs --type=xfs --type=zfs -- "$PWD" >/dev/null 2>&1; then
+            printf 'selected copy and cp reflink paste\n'
 
-            echo 'selected copy and cp reflink paste'
-
-            start=$(date '+%s')
+            start="$(date '+%s')"
 
             # Handle same names in dst
             # TODO parallelism, idk - but exit/return/break won't stop the loop from subshell...
@@ -231,25 +257,21 @@ cmd paste_try_cow &{{
                 name="${i##*/}"
                 original="$name"
 
-                count=0
+                count="0"
                 while [ -w "$PWD/$name" ]; do
-                    count=$((count+1))
-                    name="$original.~$count~"
+                    name="$original.~$((count += 1))~"
                 done
 
-                set +e
-                cp_out="$(cp -rn --preserve=all --reflink=always -- "$i" "$PWD/$name" 2>&1)"
-                set -e
-
-                if [ ! -z "$cp_out" ]; then
-                    lf -remote "send $id echoerr $cp_out"
-                    exit 0
+                cp_out="$(cp -rn --preserve=all --reflink=always -- "$i" "$PWD/$name" 2>&1 | sed 's/\\/\\\\/g;s/"/\\"/g')"
+                if [ -n "$cp_out" ]; then
+                    lf -remote "send $id echoerr \"$cp_out\""
+                    exit
                 fi
             done
 
-            finish=$(( $(date '+%s') - $start ))
-            t=''
-            if (( $finish > 2 )); then
+            finish="$(( $(date '+%s') - start ))"
+            t=""
+            if [ "$finish" -gt 2 ]; then
                 t="${finish}s"
             fi
 
@@ -259,29 +281,25 @@ cmd paste_try_cow &{{
 
             lf -remote "send clear"
 
-            green=$'\u001b[32m'
-            reset=$'\u001b[0m'
-            lf -remote "send $id echo ${green}reflinked!${reset} $t"
+            green='\033[32m'
+            reset='\033[0m'
+            lf -remote "send $id echo \"${green}reflinked!${reset}\" $t"
         else
-            echo 'selected copy and lf native paste'
+            printf 'selected copy and lf native paste\n'
             lf -remote "send $id paste"
             lf -remote "send clear"
         fi
-
-    elif [ $mode = 'move' ]; then
-        echo 'selected move and lf native paste'
+    elif [ "$mode" = move ]; then
+        printf 'selected move and lf native paste\n'
         lf -remote "send $id paste"
         lf -remote "send clear"
     fi
 
-    # # for debug
-    # set +x
-
     lf -remote "send load"
 }}
 
-# name is different to avoid recursive calls
-map p paste_try_cow
+# name is different to avoid recursion
+map p paste-cow
 ```
 
 # Clear selected files after copying and pasting
@@ -316,18 +334,18 @@ For multiple instances of `lf`, it is necessary to keep the file selection in sy
 cmd load-select &{{
     # skip if triggered via save-select from itself
     if [ $# -eq 1 ] && [ "$1" = "$id" ]; then
-        exit 0
+        exit
     fi
 
     lf -remote "send $id unselect"
     if [ -s ~/.local/share/lf/select ]; then
-        files=$(tr '\n' '\0' < ~/.local/share/lf/select | xargs -0 printf ' %q')
+        files="$(sed 's/\\/\\\\/g;s/"/\\"/g;s/^/"/;s/$/"/' ~/.local/share/lf/select | tr '\n' ' ')"
         lf -remote "send $id toggle $files"
     fi
 }}
 
 cmd save-select &{{
-    printf "%s" "$fs" > ~/.local/share/lf/select
+    printf '%s' "$fs" > ~/.local/share/lf/select
     lf -remote "send load-select $id"
 }}
 
@@ -338,7 +356,8 @@ map v :invert; save-select
 
 # define wrapper command for glob-select since it needs to forward an argument
 cmd globsel &{{
-    lf -remote "send $id :glob-select \"$1\"; save-select"
+    glob="$(printf '%s' "$1" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    lf -remote "send $id :glob-select \"$glob\"; save-select"
 }}
 
 cmd alt-paste &{{
@@ -371,7 +390,7 @@ but for some selected directories (e.g. for movies / tv series) you would prefer
 <details>
   <summary>Hack for r30 and lower</summary>
 
-Lf doesn't remember options changed at runtime, but luckily we do have `on-cd` and `user_{key}` options.
+lf doesn't remember options changed at runtime, but luckily we do have `on-cd` and `user_{key}` options.
 
 Here is how the said example could be implemented using it:
 
@@ -387,7 +406,7 @@ cmd on-cd &{{
             ;;
         *)
             # restore sorting on directory exit
-            if [[ "$lf_user_prev_sortby" != "" ]]; then
+            if [ -n "$lf_user_prev_sortby" ]; then
                 lf -remote "send $id set sortby $lf_user_prev_sortby"
                 lf -remote "send $id set reverse"
 
@@ -407,16 +426,13 @@ on-cd
 
 __But this is much better served by the `setlocal` option introduced in r31__
 
-e.g. to recreate the example above you would need to just add 
+e.g. to recreate the example above you would need to just add the following lines to your lfrc:
+
 
 ```
-
 setlocal /mnt/movies/ sortby natural
 setlocal /mnt/movies/ noreverse
-
 ```
-
-to your lfrc.
 
 (Note that `/` at the end of the path makes the option recursive, see `lf -doc` for more)
 
@@ -451,12 +467,13 @@ If you want to select the new directory afterwards, you can call a remote `selec
 ```
 cmd mkdir %{{
     IFS=" "
-    mkdir -p -- "$*"
-    lf -remote "send $id select \"$*\""
+    file="$*"
+    mkdir -p -- "$file"
+    lf -remote "send $id select \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 ```
 
-The above snippets can't handle double quotes in directory names. A better way is to do everything in a programming language. Here is an example.
+Here's an example that uses `raku`:
 
 lf-mkdir
 
@@ -476,6 +493,34 @@ map Md %lf-mkdir
 
 # Creating new files
 
+You can use the underlying `touch` command to create new files.
+Simply replace occurrences of `mkdir` in the above section with `touch`.
+
+    map a push %touch<space>
+
+As a custom command:
+
+    cmd touch %touch "$@"
+    map a push :touch<space>
+
+With all arguments joined into a single one:
+
+    cmd touch %IFS=" "; touch -- "$*"
+    map a push :touch<space>
+
+With subsequent file selection:
+
+```
+cmd touch %{{
+    IFS=" "
+    file="$*"
+    touch -- "$file"
+    lf -remote "send $id select \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+}}
+```
+
+Here's an example that uses `raku`:
+
 lf-mkfile
 
 ```
@@ -491,20 +536,20 @@ lfrc
 map Mf %lf-mkfile
 ```
 
-# Use enviromental variable in command or mapping
+# Use environment variables in command or mapping
 
-You can't use environmental (shell) variables directly in mappings and internal commands.
-You have to send variable to lf from shell scope using remote call. For example - when you want to map `g G` to `cd $GOPATH` you can use:
+You can't use environment variables directly in mappings and internal commands.
+In order to utilize environment variables, `lf -remote` must be called. For example, here's a configuration line which maps `gG` to `cd $GOPATH`:
 
     map gG $lf -remote "send $id cd $GOPATH"
 
-However it is possible to wrap this in a utility command which uses `eval` to expand the environment variables and then invoke `lf -remote` to send the result back to `lf`:
+It is possible to wrap this in a utility command which uses `eval` to expand the environment variables and then invoke `lf -remote` to send the result back to `lf`:
 
 ```
 cmd eval &{{
     cmd="send $id"
     for arg; do
-        cmd="$cmd $(eval "printf '%q' \"$arg\"")"
+        cmd="$cmd $(eval "printf '%s' \"$arg\"" | sed 's/\\/\\\\/g;s/ /\\ /g;s/"/\\"/g')"
     done
     lf -remote "$cmd"
 }}
@@ -547,12 +592,12 @@ You can define a command to rename multiple files at the same time using your te
         old="$(mktemp)"
         new="$(mktemp)"
         if [ -n "$fs" ]; then
-            fs="$(basename -a $fs)"
+            fs="$(basename -a -- $fs)"
         else
             fs="$(ls)"
         fi
-        printf '%s\n' "$fs" >"$old"
-        printf '%s\n' "$fs" >"$new"
+        printf '%s\n' "$fs" > "$old"
+        printf '%s\n' "$fs" > "$new"
         $EDITOR "$new"
         [ "$(wc -l < "$new")" -ne "$(wc -l < "$old")" ] && exit
         paste "$old" "$new" | while IFS= read -r names; do
@@ -575,7 +620,7 @@ Another very compact possibility which renames the selected items only with ``vi
 map <f-2> $printf '%s\n' "$fx" | vidir -
 ```
 
-Or, if you want more features, such as support for cyclic renames (A -> B, B -> A,...), for creating missing folders, `git mv`, and with safeguards against deleting / overwriting files, and without annoying numbers before filenames - consider using [dmulholl/vimv](https://github.com/dmulholl/vimv). 
+Or, if you want more features, such as support for cyclic renames (A -> B, B -> A,...), for creating missing folders, `git mv`, and with safeguards against deleting / overwriting files, and without annoying numbers before filenames - consider using [dmulholl/vimv](https://github.com/dmulholl/vimv).
 
 (same name as another vimv, but this one is more feature rich and written in rust, don't forget to read its `--help`).
 
@@ -590,7 +635,19 @@ cmd bulkrename ${{
 map R bulkrename
 ```
 
-Another option is [File::Name::Editor](https://codeberg.org/amano.kenji/raku-File-Name-Editor) written in raku language.
+Another option is [qmv](https://www.nongnu.org/renameutils/):
+
+```
+cmd bulkrename ${{
+    clear
+    qmv -d -- $fx
+    lf -remote "send $id unselect"
+}}
+
+map R bulkrename
+```
+
+Yet another option is [File::Name::Editor](https://codeberg.org/amano.kenji/raku-File-Name-Editor) written in the raku language.
 
 ```
 cmd bulkrename ${{
@@ -598,18 +655,6 @@ cmd bulkrename ${{
   file-name-editor --confirm $(basename -a -- $fx)
   lf -remote "send $id unselect"
 }}
-map R bulkrename
-```
-
-Yet another option is [qmv](https://www.nongnu.org/renameutils/):
-
-```
-cmd bulkrename ${{
-    clear
-    qmv -d $fx
-    lf -remote "send $id unselect"
-}}
-
 map R bulkrename
 ```
 
@@ -639,13 +684,14 @@ This will give you the following behavior for the following keybindings:
 |    `C`     | `rename` with the entire filename deleted                            | `rename: \|`                 |
 
 # Follow symlinks
+
 You can define a command to follow links:
 
 ```
-cmd follow_link %{{
-  lf -remote "send ${id} select '$(readlink $f)'"
+cmd follow-link %{{
+  lf -remote "send $id select \"$(readlink -- "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
-map gL follow_link
+map gL follow-link
 ```
 
 # Create symlinks (soft / hard)
@@ -661,7 +707,7 @@ cmd link %{{
     shift
     if [ "$#" -lt 1 ]; then
         lf -remote "send $id echo no files to link"
-        exit 0
+        exit
     fi
     case "$mode" in
         # symbolically copy mode is indicating a soft link
@@ -675,12 +721,14 @@ cmd link %{{
 map P :link
 ```
 
-`P` is used for both soft and hard linking. The "cut" mode of files donates a hard link is requested, while a "copy" mode donates a soft link is requested.
+`P` is used for both soft and hard linking. The "cut" mode of files denotes a hard link, while a "copy" mode denotes a soft link.
 
-# Put lf into background
+# Put lf in the background
+
 You might be missing the possibility to put the `lf` job into the background with the default `ctrl` and `z` keys.
+
 ```
-map <c-z> $ kill -STOP $PPID
+map <c-z> $kill -STOP "$PPID"
 ```
 
 # Use `gio trash` if available
@@ -727,15 +775,16 @@ original names and locations, preventing overwrites. The OS suggests deleting it
 the trash when running low on space. Functionality for finding files that were moved to
 trash and restoring them to their original locations is available.
 
-Assuming `gio trash` is in use the next command provides a way to restore selected files 
+Assuming `gio trash` is in use the next command provides a way to restore selected files
 when browsing the `Trash` folder, located at `~/.local/share/Trash/files/`:
 
 ```
 cmd trash-restore %{{
-  set -f
-  ft=$(basename -a $fx|sed -e 's/^/trash:\/\/\//')
-  gio trash --restore $ft
-  echo 'restored' $(basename -a $fx)
+    set -f
+    ft="$(basename -a -- $fx | sed 's|^|trash:///|')"
+    gio trash --restore $ft
+    printf 'restored'
+    printf ' %s' $(basename -a -- $fx)
 }}
 ```
 
@@ -743,15 +792,13 @@ cmd trash-restore %{{
 
 A function similar to macOS Finder.app
 
-If you use `zsh`, make sure you `set shellopts '-euy'` as described above for proper `$fx` split.
-
 ```
 map <a-n> newfold
 
 cmd newfold ${{
     set -f
-    printf "Directory name: "
-    read newd
+    printf 'Directory name: '
+    read -r newd
     mkdir -- "$newd"
     mv -- $fx "$newd"
 }}
@@ -761,102 +808,59 @@ cmd newfold ${{
 
 Like rangers `da`, `dr`, and `dt`. Implementing this for copying files is mostly the same, simply rename `move` to `copy` where applicable.
 
-NOTE this can also be used to switch a file selection from move to copy or vice versa.
-
-WARN `$'\n'` is not POSIX compliant.
+Note that this can also be used to switch a file selection from move to copy or vice versa.
 
 ```
 cmd cut-add %{{
-    newline=$'\n'
-    sed -i '1s/.*/move/' "$XDG_DATA_HOME/lf/files"
-    echo "$fx" >> "$XDG_DATA_HOME/lf/files"
-    lf -remote "send $id unselect${newline}send $id sync"
+    sed -i '1s/.*/move/' ~/.local/share/lf/files
+    printf '%s\n' "$fx" >> ~/.local/share/lf/files
+    lf -remote "send $id :unselect; sync"
 }}
 
 cmd cut-remove %{{
-    newline=$'\n'
-    sed -i '1s/.*/move/' "$XDG_DATA_HOME/lf/files"
-    while read -r file; do
-        sed -i "\|$file|d" "$XDG_DATA_HOME/lf/files"
-    done <<< "$fx"
-    lf -remote "send $id unselect${newline}send $id sync"
+    sed -i '1s/.*/move/' ~/.local/share/lf/files
+    printf '%s\n' "$fx" | while IFS= read -r file; do
+        sed -i "\|$file|d" ~/.local/share/lf/files
+    done
+    lf -remote "send $id :unselect; sync"
 }}
 
 cmd cut-toggle %{{
-    newline=$'\n'
-    files=$(comm --output-delimiter="" -3 \
-        <(tail -n +2 "$XDG_DATA_HOME/lf/files" | sort) \
-        <(echo "$fx" | sort) | tr -d '\0')
-    printf "move\n$files" > "$XDG_DATA_HOME/lf/files"
-    lf -remote "send $id unselect${newline}send $id sync"
+    files="$(comm --output-delimiter= -3 \
+        <(tail -n+2 ~/.local/share/lf/files | sort) \
+        <(printf '%s\n' "$fx" | sort) | tr -d '\0')"
+    printf 'move\n%s\n' "$files" > ~/.local/share/lf/files
+    lf -remote "send $id :unselect; sync"
 }}
 ```
 
 # Yank paths into your clipboard
 
-the following commands each use xclip to copy files onto your clipboard. This depends on xclip so it probably won't work on windows. I suggest anyone who wants to use it cross platform create a script to automate platform dependent clipboard tools and then replace `xclip` below with that script. These commands strip the trailing line break.
+The following commands each use xclip to copy file paths/names into your clipboard. These commands strip the trailing line break.
 
 ```
-cmd yank-dirname $dirname -- "$f" | head -c-1 | xclip -i -selection clipboard
-cmd yank-path $printf '%s' "$fx" | xclip -i -selection clipboard
+cmd yank-file $printf '%s' "$f" | xclip -i -selection clipboard
+cmd yank-paths $printf '%s' "$fx" | xclip -i -selection clipboard
+cmd yank-dirname $printf '%s' "$PWD" | xclip -i -selection clipboard
 cmd yank-basename $basename -a -- $fx | head -c-1 | xclip -i -selection clipboard
-
-cmd yank-basename-without-extension ${{
-    echo "$fx" |
-      xargs -r -d '\n' basename -a |
-      awk -e '{
-        for (i=length($0); i > 0; i--) {
-          if (substr($0, i, 1) == ".") {
-            if (i == 1) print $0
-            else print substr($0, 0, i-1)
-
-            break
-          }
-        }
-
-        if (i == 0)
-          print $0
-      }' |
-      if [ -n "$fs" ]; then cat; else tr -d '\n'; fi |
-      xclip -i -selection clipboard
-}}
+cmd yank-basename-without-extension $basename -a -- $fx | sed -E 's/\.[^.]+$//' | head -c-1 | xclip -i -selection clipboard
 ```
 
-Here's an alternative implementation of `yank-basename-without-extension`
-
-```
-cmd yank-basename-without-extension &basename -a -- $fx | rev | cut -d. -f2- | rev | head -c-1 | xclip -i -selection clipboard
-```
-
-Here's another implementation which treats any character after the first "." as part of the extension.
+Here's an alternative implementation of `yank-basename-without-extension` which treats any character after the first "." as part of the extension.
 
 ```
 cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-1 | xclip -i -selection clipboard
 ```
 
-## Ctrl+C to copy one file path
-
-If you just want use Ctrl+c to copy the path to the current file into the clipboard (and the paste it with the terminal's Ctrl+Shift+v shortcut), use the following:
-
-```
-cmd copy_to_clipboard %{{
-    if type pbcopy > /dev/null 2>&1; then
-    printf '%s' "$f" | pbcopy
-    elif type xsel > /dev/null 2>&1; then
-    printf '%s' "$f" | xsel -ib
-    fi
-}}
-map <c-c> :copy_to_clipboard
-```
-Note that it uses pbcopy on OS X and xsel on Linux.
+Feel free to substitute xclip for your clipboard manager of choice (`xsel -ib`, or even `pbcoby` for Mac OSX).
 
 # Open with a specific application
 
 ```
-cmd open-with-gui &$@ $fx ## opens with a gui application outside lf client
-cmd open-with-cli $$@ $fx ## opens with a cli application inside lf client
-map O push :open-with-gui<space> ## input application
-map o push :open-with-cli<space> ## input application
+cmd open-with-gui &$@ $fx # opens asynchronously, intended for GUI applications
+cmd open-with-cli $$@ $fx # opens synchronously, intended for CLI/TUI applications
+map O push :open-with-gui<space>
+map o push :open-with-cli<space>
 ```
 
 # Run a command with spaces escaped
@@ -879,51 +883,44 @@ Press `.` to repeat the last command typed on the command line:
 map . :read; cmd-history-prev; cmd-enter
 ```
 
-# Share any file 256MiB limit
+# Share any file w/ a 256MiB limit
 
-returned url wil be appended to clipboard (linux) edit to pbcopy for osx
+The returned URL will be appended to the clipboard (Linux). Use `pbcopy` instead for OSX.
 
     cmd share $curl -F"file=@$fx" https://0x0.st | xclip -selection c
 
 # Toggle preview with the `i` key (with the `less` pager)
-In `lf` the `i` key is the default for previewing files. It is convenient to let `i` also quit the `less` pager. Hence you uses the same key to open preview and to close it, and here is how to do:
+
+In `lf` the `i` key is the default mapping for previewing files. It is convenient to make `i` also quit the `less` pager. Hence you can use the same key to open a file and to close it.
+
 ```
-$ echo "i quit" > ~/.config/lf/less
+$ echo "i quit" >> ~/.config/lf/less
 $ lesskey -o ~/.config/lf/less.lesskey ~/.config/lf/less
 ```
-In the `lf` config activate the preview and set the preview script for less to use this cusom key binding.
-```
-set preview
-set previewer "less -k ~/.config/less.lesskey"
-```
+
+Make sure your `PAGER` is set to be `less`.
 
 # Select all files or directories in the current directory
 
 ```
 cmd select-files &{{
-    get_files() {
-        if [ "$lf_hidden" = 'false' ]; then
-            find "$PWD" -mindepth 1 -maxdepth 1 -type f -not -name '.*' -print0
-        else
-            find "$PWD" -mindepth 1 -maxdepth 1 -type f -print0
-        fi |
-        xargs -0 printf ' %q'
-    }
+    set -f
+    files="$(
+        find "$PWD" -mindepth 1 -maxdepth 1 -type f $([ "$lf_hidden" = false ] && printf '%s\n' -not -name '.*') -print0 |
+        sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' |
+        tr '\0' ' ')"
 
-    lf -remote "send $id :unselect; toggle $(get_files)"
+    lf -remote "send $id :unselect; toggle $files"
 }}
 
 cmd select-dirs &{{
-    get_dirs() {
-        if [ "$lf_hidden" = 'false' ]; then
-            find "$PWD" -mindepth 1 -maxdepth 1 -type d -not -name '.*' -print0
-        else
-            find "$PWD" -mindepth 1 -maxdepth 1 -type d -print0
-        fi |
-        xargs -0 printf ' %q'
-    }
+    set -f
+    dirs="$(
+        find "$PWD" -mindepth 1 -maxdepth 1 -type d $([ "$lf_hidden" = false ] && printf '%s\n' -not -name '.*') -print0 |
+        sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' |
+        tr '\0' ' ')"
 
-    lf -remote "send $id :unselect; toggle $(get_dirs)"
+    lf -remote "send $id :unselect; toggle $dirs"
 }}
 ```
 
@@ -934,45 +931,43 @@ This is useful if you e.g. want to use [rofi](https://github.com/davatorium/rofi
 Operating System Commands (OSC) offer an escape sequence for changing the title of the terminal. The following changes the title to current directory:
 
 ```sh
-printf "\033]0; $PWD\007"
+printf '\033]0; %s\007' "$PWD"
 ```
 
 However, it's not a standard, so it doesn't work in some terminals. It is confirmed to be working in [alacritty](https://github.com/alacritty/alacritty), [st](http://st.suckless.org/), [kitty](https://github.com/kovidgoyal/kitty) and [rxvt-unicode](http://software.schmorp.de/pkg/rxvt-unicode.html). KDE's [konsole](https://konsole.kde.org/) uses slightly a different escape sequence:
 
 ```sh
-printf "\033]30; $PWD\007"
+printf '\033]30; %s\007' "$PWD"
 ```
 
 We can use this in lf via special `on-cd` command, which runs when directory is changed.
 
 ```sh
-cmd on-cd &{{
-    # '&' commands run silently in background (which is what we want here),
-    # but are not connected to stdout.
-    # To make sure our escape sequence still reaches stdout we pipe it to /dev/tty
-    printf "\033]0; $PWD\007" > /dev/tty
-}}
+# '&' commands run silently in background (which is what we want here),
+# but are not connected to stdout.
+# To make sure our escape sequence still reaches stdout we pipe it to /dev/tty
+cmd on-cd &printf '\033]0; %s\007' "$PWD" > /dev/tty
 
 # also run at startup
 on-cd
 ```
 
-If you want to show `~` instead of `/home/username`, change printf line to
+If you want to show `~` instead of `/home/username`, change the printf line to
 
 ```sh
-printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
+printf '\033]0; %s\007' "${PWD/#$HOME/\~}" > /dev/tty
 ```
 
 Or to strictly match POSIX standard (compatible with more shells):
 
 ```sh
-printf "\033]0; $(pwd | sed "s|$HOME|~|")\007"
+printf '\033]0; %s\007' "$(pwd | sed "s|^$HOME|~|")" > /dev/tty
 ```
 
 It might also be useful to show a program name.
 
 ```sh
-printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
+printf '\033]0; lf - %s\007' "${PWD/#$HOME/\~}" > /dev/tty
 ```
 
 <details>
@@ -980,7 +975,7 @@ printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
 
   ![demo gif](https://user-images.githubusercontent.com/14999778/92522474-73488400-f227-11ea-9300-5daf537d6291.gif)
 
-  (it actually changes instantly, i just pull updates only once per second)
+  (it actually changes instantly, I just pull updates only once per second)
 </details>
 
 # Reporting the current directory to the terminal
@@ -989,14 +984,10 @@ printf "\033]0; ${PWD/#$HOME/\~}\007" > /dev/tty
 
 ```shell
 # set pane_path when changing directory
-cmd on-cd &{{
-    printf "\e]7;$PWD\e\\" > /dev/tty
-}}
+cmd on-cd &printf '\033]7;%s\033\' "$PWD" > /dev/tty
 
 # unset pane_path when quitting
-cmd on-quit &{{
-    printf "\e]7;\e\\" > /dev/tty
-}}
+cmd on-quit &printf '\033]7;\033\' > /dev/tty
 
 # trigger on-cd upon startup
 on-cd
@@ -1006,8 +997,8 @@ This is useful when trying to open a new pane/tab from the current directory sho
 
 ```tmux
 # use pane_path, falling back to pane_current_path
-bind v split-window -h -c "#{?pane_path,#{pane_path},#{pane_current_path}}"
-bind s split-window -v -c "#{?pane_path,#{pane_path},#{pane_current_path}}"
+bind v split-window -h -c '#{?pane_path,#{pane_path},#{pane_current_path}}'
+bind s split-window -v -c '#{?pane_path,#{pane_path},#{pane_current_path}}'
 ```
 
 # Warn about nested instances
@@ -1015,7 +1006,7 @@ bind s split-window -v -c "#{?pane_path,#{pane_path},#{pane_current_path}}"
 Add the following to your `lfrc` to show a warning on startup if `lf` is running as a nested instance:
 
 ```
-&[ $LF_LEVEL -eq 1 ] || lf -remote "send $id echoerr \"Warning: You're in a nested lf instance!\""
+&[ "$LF_LEVEL" -eq 1 ] || lf -remote "send $id echoerr \"Warning: You're in a nested lf instance!\""
 ```
 
 # Show nesting level in [powerlevel10k](https://github.com/romkatv/powerlevel10k) zsh prompt
@@ -1025,28 +1016,28 @@ To show the current nesting level (`$LF_LEVEL`) in your prompt when using p10k, 
 1. Add the following function anywhere in the config file. Replace "📂" with whichever icon you want to use and is supported by your terminal/font.
 
 ```
-  function prompt_lf() {
+function prompt_lf() {
     p10k segment -f 208 -i '📂' -t "$LF_LEVEL" -c "$LF_LEVEL"
-  }
+}
 ```
 
 2. Add `lf` to your prompt ( `POWERLEVEL9K_LEFT_PROMPT_ELEMENTS` or `POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS` at the top of the file)
 
-This prompt segment will only be shown when the shell is "nested" in an lf instance. 
+This prompt segment will only be shown when the shell is "nested" in an lf instance.
 
 # Searchable bookmarks
 
 First, set an environment variable called `LF_BOOKMARK_PATH` to an empty folder which will contain your bookmarks, then add the following to your `lfrc`.
 
 ```sh
-cmd bookmark_jump ${{
-    res="$(cat $LF_BOOKMARK_PATH/$(ls $LF_BOOKMARK_PATH | fzf))"
+cmd bookmark-jump ${{
+    res="$(cat -- "$LF_BOOKMARK_PATH/$(ls -- "$LF_BOOKMARK_PATH" | fzf)" | sed 's/\\/\\\\/g;s/"/\\"/g')"
     lf -remote "send $id cd \"$res\""
 }}
 
-cmd bookmark_create ${{
-    read ans
-    echo $PWD > $LF_BOOKMARK_PATH/$ans
+cmd bookmark-create ${{
+    read -r ans
+    printf '%s\n' "$PWD" > "$LF_BOOKMARK_PATH/$ans"
 }}
 ```
 
@@ -1061,7 +1052,7 @@ map f filter
 
 cmap <enter> &{{
     # select and open file
-    if [ "$lf_mode" = "filter" ]; then
+    if [ "$lf_mode" = filter ]; then
         lf -remote "send $id :cmd-enter; setfilter; open"
     else
         lf -remote "send $id cmd-enter"
@@ -1070,14 +1061,14 @@ cmap <enter> &{{
 
 cmap <a-n> &{{
     # go to next file
-    if [ "$lf_mode" = "filter" ]; then
+    if [ "$lf_mode" = filter ]; then
         lf -remote "send $id down"
     fi
 }}
 
 cmap <a-p> &{{
     # go to previous file
-    if [ "$lf_mode" = "filter" ]; then
+    if [ "$lf_mode" = filter ]; then
         lf -remote "send $id up"
     fi
 }}
@@ -1123,12 +1114,12 @@ Create script `lf.bash` in your `~/.config/lf` directory with following contents
 
 ```
 lf() {
-    export LF_CD_FILE=/var/tmp/.lfcd-$$
-    command lf $@
+    export LF_CD_FILE="/var/tmp/.lfcd-$$"
+    command lf "$@"
     if [ -s "$LF_CD_FILE" ]; then
-        local DIR="$(realpath "$(cat "$LF_CD_FILE")")"
+        local DIR="$(realpath -- "$(cat -- "$LF_CD_FILE")")"
         if [ "$DIR" != "$PWD" ]; then
-            echo "cd to $DIR"
+            printf 'cd to %s\n' "$DIR"
             cd "$DIR"
         fi
         rm "$LF_CD_FILE"
@@ -1145,12 +1136,11 @@ Then add following to your `lfrc` config file:
 
 ```
 cmd quit-and-cd &{{
-    pwd > $LF_CD_FILE
+    pwd > "$LF_CD_FILE"
     lf -remote "send $id quit"
 }}
 
 map Q quit-and-cd
-
 ```
 
 Then you just run `lf` normally and quit with `q` or `Q`.
@@ -1162,14 +1152,12 @@ You might want to check your `.lfrc` file into source control, or otherwise shar
 For example, `set cursorpreviewfmt` is not supported on lf prior to version 29. You can work around this with some code in your `.lfrc` like this:
 
 ```
-cmd set_lf_vars ${{
-    if [ $(lf --version) -ge 29 ]; then
+${{
+    if [ "$(lf --version)" -ge 29 ]; then
         # See https://github.com/gokcehan/lf/issues/1258
         lf -remote "send $id set cursorpreviewfmt \"\\033[7m\""
     fi
 }}
-
-:set_lf_vars
 ```
 
 This will create a custom command which checks the version of `lf`, runs logic conditionally using remote commands, and then runs that command immediately.
@@ -1179,15 +1167,13 @@ This will create a custom command which checks the version of `lf`, runs logic c
 Similarly to the tip above, you can also set configuration parameters based upon the operating system you are running on. As an example, this code snippet sets a mapping that yanks the current path differently, depending on whether you are using Linux or MacOS:
 
 ```
-cmd set_os_mappings ${{
-    if [[ ${OSTYPE} == darwin* ]]; then
-        lf -remote "send $id map Y \$printf \"%s\" \"\$fx\" | pbcopy"
+${{
+    if [ "$(uname -s)" = Darwin ]; then
+        lf -remote "send $id map Y \$printf '%s' \"\$fx\" | pbcopy"
     else
-        lf -remote "send $id map Y \$printf \"%s\" \"\$fx\" | xclip -selection clipboard"
+        lf -remote "send $id map Y \$printf '%s' \"\$fx\" | xclip -selection clipboard"
     fi
 }}
-
-:set_os_mappings
 ```
 
 # Automatically complete partially typed commands
@@ -1196,7 +1182,7 @@ When using the command line, it is possible to use `cmd-complete` to automatical
 
 ```shell
 cmap <enter> &{{
-    if [ "$lf_mode" = "command" ]; then
+    if [ "$lf_mode" = command ]; then
         lf -remote "send $id complete-cmd"
     else
         lf -remote "send $id cmd-enter"
