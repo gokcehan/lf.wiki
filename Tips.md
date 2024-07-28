@@ -63,12 +63,12 @@ If you also want to have dual panes, you need to utilize a terminal multiplexer 
 Alternatively, you can accomplish the same thing by dynamically defining lf's startup configuration like so:
 
     mc() {
-        cmd="lf -config <(cat ~/.config/lf/lfrc - <<EOF
+        cmd='lf -config <(cat ~/.config/lf/lfrc - <<EOF
     set nopreview
     set ratios 1
     set info size:time
     EOF
-    )"
+    )'
         tmux split -h "$cmd"; eval "$cmd"
     }
 
