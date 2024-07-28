@@ -37,7 +37,7 @@ cmd on-cd &{{
 ```
 
 ```shell
-# Powershell > 7.4 
+# Powershell > 7.4
 
 set shellflag "-cwa"
 
@@ -173,7 +173,7 @@ cmd fasd_dir ${{
         fi
         res="$(printf '%s' "$res" | sed 's/\\/\\\\/g;s/"/\\"/g')"
         lf -remote "send $id $cmd \"$res\""
-    fi  
+    fi
 }}
 
 map go :fasd_dir
@@ -234,7 +234,7 @@ cmd on-cd &{{
     fi
     lf -remote "send $id set promptfmt \"$fmt\""
 }}
-```  
+```
 
 # [fzf](https://github.com/junegunn/fzf)
 
@@ -425,7 +425,7 @@ cmd zle-init :{{
 
 ## [ZSH Select with LF](https://github.com/chmouel/zsh-select-with-lf) plugin
 
-An alternative to this available as a plugin is located here: https://github.com/chmouel/zsh-select-with-lf 
+An alternative to this available as a plugin is located here: https://github.com/chmouel/zsh-select-with-lf
 
 # YouTube
 
@@ -498,7 +498,7 @@ REM LF Archive Extract script
 REM
 REM Use 7zip for extractor
 REM
-REM Extract archive contents into destination folder 
+REM Extract archive contents into destination folder
 REM with the same name as the archive file
 REM
 
@@ -641,10 +641,9 @@ cmd extract ${{
 
 Since file extraction tools are occasionally affected by vulnerabilities that may allow overwriting files anywhere in the filesystem, it may be a good idea to sandbox the extraction process using this [script](https://github.com/valoq/bwscripts/blob/master/profiles/atool)
 
+# [fish](https://fishshell.com/)
 
-# [fish](https://fishshell.com/) 
-
-the lfcd function for bash, that makes it so that when quitting lf, the working dir will be the one you were in *in* lf. Add this to your config.fish file:  
+The lfcd function for bash, that makes it so that when quitting lf, the working dir will be the one you were in *in* lf. Add this to your config.fish file:
 
 https://github.com/gokcehan/lf/blob/master/etc/lfcd.fish
 
