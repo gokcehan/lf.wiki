@@ -741,7 +741,7 @@ Make sure your `PAGER` is set to be `less`.
 ```
 cmd select-type &{{
     set -f
-    [ "$#" -ge 1 ] || exit
+    [ "$#" -eq 0 ] && exit
     files="$(
         find "$PWD" -mindepth 1 -maxdepth 1 -type "$1" $([ "$lf_hidden" = false ] && printf '%s\n' -not -name '.*') -print0 |
         sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' |
