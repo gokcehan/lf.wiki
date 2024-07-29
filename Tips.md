@@ -681,9 +681,9 @@ The following commands each use xclip to copy file paths/names into your clipboa
 ```
 cmd yank-file $printf '%s' "$f" | xclip -i -selection clipboard
 cmd yank-paths $printf '%s' "$fx" | xclip -i -selection clipboard
-cmd yank-dirname $printf '%s' "$PWD" | xclip -i -selection clipboard
-cmd yank-basename $basename -a -- $fx | head -c-1 | xclip -i -selection clipboard
-cmd yank-basename-without-extension $basename -a -- $fx | sed -E 's/\.[^.]+$//' | head -c-1 | xclip -i -selection clipboard
+cmd yank-dirname &printf '%s' "$PWD" | xclip -i -selection clipboard
+cmd yank-basename &basename -a -- $fx | head -c-1 | xclip -i -selection clipboard
+cmd yank-basename-without-extension &basename -a -- $fx | sed -E 's/\.[^.]+$//' | head -c-1 | xclip -i -selection clipboard
 ```
 
 Here's an alternative implementation of `yank-basename-without-extension` which treats any character after the first "." as part of the extension.
