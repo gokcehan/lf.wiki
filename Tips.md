@@ -739,25 +739,19 @@ Make sure your `PAGER` is set to be `less`.
 # Select all files or directories in the current directory
 
 ```
-cmd select-files &{{
+cmd select-type &{{
     set -f
+    [ "$#" -ge 1 ] || exit
     files="$(
-        find "$PWD" -mindepth 1 -maxdepth 1 -type f $([ "$lf_hidden" = false ] && printf '%s\n' -not -name '.*') -print0 |
+        find "$PWD" -mindepth 1 -maxdepth 1 -type "$1" $([ "$lf_hidden" = false ] && printf '%s\n' -not -name '.*') -print0 |
         sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' |
         tr '\0' ' ')"
 
     lf -remote "send $id :unselect; toggle $files"
 }}
 
-cmd select-dirs &{{
-    set -f
-    dirs="$(
-        find "$PWD" -mindepth 1 -maxdepth 1 -type d $([ "$lf_hidden" = false ] && printf '%s\n' -not -name '.*') -print0 |
-        sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' |
-        tr '\0' ' ')"
-
-    lf -remote "send $id :unselect; toggle $dirs"
-}}
+cmd select-dirs select-type d
+cmd select-files select-type f
 ```
 
 # Show current directory in window title
