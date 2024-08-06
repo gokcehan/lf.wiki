@@ -761,13 +761,13 @@ This is useful if you e.g. want to use [rofi](https://github.com/davatorium/rofi
 Operating System Commands (OSC) offer an escape sequence for changing the title of the terminal. The following changes the title to current directory:
 
 ```sh
-printf '\033]0; %s\007' "$PWD"
+printf '\033]0;%s\007' "$PWD"
 ```
 
 However, it's not a standard, so it doesn't work in some terminals. It is confirmed to be working in [alacritty](https://github.com/alacritty/alacritty), [st](http://st.suckless.org/), [kitty](https://github.com/kovidgoyal/kitty) and [rxvt-unicode](http://software.schmorp.de/pkg/rxvt-unicode.html). KDE's [konsole](https://konsole.kde.org/) uses slightly a different escape sequence:
 
 ```sh
-printf '\033]30; %s\007' "$PWD"
+printf '\033]30;%s\007' "$PWD"
 ```
 
 We can use this in lf via special `on-cd` command, which runs when directory is changed.
@@ -776,7 +776,7 @@ We can use this in lf via special `on-cd` command, which runs when directory is 
 # '&' commands run silently in background (which is what we want here),
 # but are not connected to stdout.
 # To make sure our escape sequence still reaches stdout we pipe it to /dev/tty
-cmd on-cd &printf '\033]0; %s\007' "$PWD" > /dev/tty
+cmd on-cd &printf '\033]0;%s\007' "$PWD" > /dev/tty
 
 # also run at startup
 on-cd
@@ -785,19 +785,19 @@ on-cd
 If you want to show `~` instead of `/home/username`, change the printf line to
 
 ```sh
-printf '\033]0; %s\007' "${PWD/#$HOME/\~}" > /dev/tty
+printf '\033]0;%s\007' "${PWD/#$HOME/\~}" > /dev/tty
 ```
 
 Or to strictly match POSIX standard (compatible with more shells):
 
 ```sh
-printf '\033]0; %s\007' "$(pwd | sed "s|^$HOME|~|")" > /dev/tty
+printf '\033]0;%s\007' "$(pwd | sed "s|^$HOME|~|")" > /dev/tty
 ```
 
 It might also be useful to show a program name.
 
 ```sh
-printf '\033]0; lf - %s\007' "${PWD/#$HOME/\~}" > /dev/tty
+printf '\033]0;lf - %s\007' "${PWD/#$HOME/\~}" > /dev/tty
 ```
 
 <details>
