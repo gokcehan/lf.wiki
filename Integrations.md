@@ -63,7 +63,7 @@ cmd on-cd &{{
 trash-cli can be used as command line interface for [FreeDesktop.org Trash specification](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html). trash-cli already provides separate commands for trash operations (i.e. `trash-put`, `trash-empty`, `trash-list`, `trash-restore`, `trash-rm`) so you can simply map these commands to a key:
 
 ```shell
-cmd trash %trash-put $fx
+cmd trash %trash-put "$fx"
 ```
 
 Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
@@ -78,10 +78,10 @@ GIO is not available, it falls back to `mv`.
 cmd trash ${{
     set -f
     if gio trash 2>/dev/null; then
-        gio trash $fx
+        gio trash "$fx"
     else
         mkdir -p ~/.trash
-        mv -- $fx ~/.trash
+        mv -- "$fx" ~/.trash
     fi
 }}
 ```
@@ -118,10 +118,10 @@ when browsing the `Trash` folder, located at `~/.local/share/Trash/files/`:
 ```
 cmd trash-restore %{{
     set -f
-    ft="$(basename -a -- $fx | sed 's|^|trash:///|')"
+    ft="$(basename -a -- "$fx" | sed 's|^|trash:///|')"
     gio trash --restore $ft
     printf 'restored'
-    printf ' %s' $(basename -a -- $fx)
+    printf ' %s' $(basename -a -- "$fx")
 }}
 ```
 
@@ -692,7 +692,7 @@ Atool works as a simple frontend for various compression tools and can be used a
 ```shell
 cmd extract ${{
     set -f
-    atool -x $fx
+    atool -x "$fx"
 }}
 ```
 
