@@ -703,6 +703,13 @@ cmd extract ${{
 
 Since file extraction tools are occasionally affected by vulnerabilities that may allow overwriting files anywhere in the filesystem, it may be a good idea to sandbox the extraction process using this [script](https://github.com/valoq/bwscripts/blob/master/profiles/atool)
 
+Create an archive from selected files using atool:
+```conf
+# let lf type for you
+# what you need to do is simply decide the archive's name and extension
+map Z push :&apack<space>''<space><lt><lt><lt>"$fx"<left><left><left><left><left><left><left><left><left><left>
+```
+
 # [fish](https://fishshell.com/)
 
 The lfcd function for bash, that makes it so that when quitting lf, the working dir will be the one you were in *in* lf. Add this to your config.fish file:
