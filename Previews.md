@@ -79,12 +79,12 @@ case "$(file -Lb --mime-type -- "$file")" in
   image/*)
     if [ -n "$FIFO_UEBERZUG" ]; then
       # ueberzug doesn't handle image orientation correctly
-      orientation="$(magick identify -format '%[orientation]\n' -- "$file")"
+      orientation="$(magick identify -format '%[orientation]\n' -- "$file[0]")"
       if [ -n "$orientation" ] \
           && [ "$orientation" != Undefined ] \
           && [ "$orientation" != TopLeft ]; then
         hash "$file"
-        cache magick -- "$file" -auto-orient "$cache"
+        cache magick -- "$file[0]" -auto-orient "$cache"
       else
         draw "$file"
       fi
