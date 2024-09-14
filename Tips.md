@@ -996,6 +996,16 @@ ${{
 }}
 ```
 
+See https://github.com/gokcehan/lf/issues/707#issuecomment-2351044282 for a work-around for Windows:
+
+```
+${{
+    cd $HOME || lf -remote "send $id source ~/.config/lf/win32.lfrc" && exit
+                lf -remote "send $id source ~/.config/lf/unix.lfrc"
+}}
+
+``
+
 # Automatically complete partially typed commands
 
 When using the command line, it is possible to use `cmd-complete` to automatically complete the typed command (if unambiguous) just before running it. This allows for shorthands. For example, use `:del` as a shorthand for `:delete`, and `:setf foo` as a shorthand for `:setfilter foo`.
