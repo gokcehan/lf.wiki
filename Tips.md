@@ -1001,7 +1001,7 @@ Since `$id` seems unset on Windows, a work-around for Windows could be:
 ```
 ${{ lf -remote "send $id source ~/.config/lf/unix.lfrc" }}
 lf -remote "send $id source ~/.config/lf/win32.lfrc"                
-``
+```
 
 # Automatically complete partially typed commands
 
