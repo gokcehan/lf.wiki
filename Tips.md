@@ -996,14 +996,11 @@ ${{
 }}
 ```
 
-See https://github.com/gokcehan/lf/issues/707#issuecomment-2351044282 for a work-around for Windows:
+Since `$id` seems unset on Windows, a work-around for Windows could be:
 
 ```
-${{
-    cd $HOME || lf -remote "send $id source ~/.config/lf/win32.lfrc" && exit
-                lf -remote "send $id source ~/.config/lf/unix.lfrc"
-}}
-
+${{ lf -remote "send $id source ~/.config/lf/unix.lfrc" }}
+lf -remote "send $id source ~/.config/lf/win32.lfrc"                
 ``
 
 # Automatically complete partially typed commands
