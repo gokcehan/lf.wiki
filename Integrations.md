@@ -719,7 +719,7 @@ cmd extract ${{
     ouch decompress $f
 }}
 ```
-In order to avoid displaying outdated file strucures after decrompressing archives, it is possible to add the reload command to the key mapping for decrompression:
+In order to avoid displaying outdated file strucures after decrompressing archives, it is possible to add the reload command to the key mapping for extraction:
 ```
 map a : extract; reload
 ```
