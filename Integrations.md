@@ -710,6 +710,20 @@ Create an archive from selected files using atool:
 map Z push :&apack<space>''<space><lt><lt><lt>"$fx"<left><left><left><left><left><left><left><left><left><left>
 ```
 
+# [ouch](https://github.com/ouch-org/ouch)
+Ouch (Obvious Unified Compression Helper) provides a modern alternative to atool. It's a CLI tool for compressing and decompressing for various formats. Unlike atool is is still actively developed and implements the different (de)compression formats in rust, providing a safer alternative.
+
+```shell
+cmd extract ${{
+    set -f
+    ouch decompress $f
+}}
+```
+In order to avoid displaying outdated file strucures after decrompressing archives, it is possible to add the reload command to the key mapping for decrompression:
+```
+map a : extract; reload
+```
+
 # [fish](https://fishshell.com/)
 
 The lfcd function for bash, that makes it so that when quitting lf, the working dir will be the one you were in *in* lf. Add this to your config.fish file:
