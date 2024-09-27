@@ -363,6 +363,10 @@ There are a number of vim plugins providing more features which can be used in g
 * [lf.vim](https://github.com/ptzz/lf.vim)
 * [lf.nvim](https://github.com/lmburns/lf.nvim)
 
+`lfrc` syntax highlighting:
+
+* [lf-vim](https://github.com/andis-sprinkis/lf-vim)
+
 Here are some that aren't specific to lf:
 * [vim-floaterm](https://github.com/voldikss/vim-floaterm#use-as-a-ranger-plugin) (uses nvim's floating window)
 * [fm-nvim](https://github.com/is0n/fm-nvim)
