@@ -814,7 +814,7 @@ printf '\033]0;lf - %s\007' "${PWD/#$HOME/\~}" > /dev/tty
 
 ```shell
 # set pane_path when changing directory
-cmd on-cd &printf '\033]7;%s\033\\' "$PWD" > /dev/tty
+cmd on-cd &printf '\033]7;file://%s\033\\' "$PWD" > /dev/tty
 
 # unset pane_path when quitting
 cmd on-quit &printf '\033]7;\033\\' > /dev/tty
