@@ -380,6 +380,17 @@ cmd mkdir %{{
 }}
 ```
 
+Or to enter the newly created directory automatically:
+
+```
+cmd mkdir %{{
+    IFS=" "
+    file="$*"
+    mkdir -p -- "$file"
+    lf -remote "send $id cd '$file'"
+}}
+```
+
 Here's an example that uses `raku`:
 
 lf-mkdir
@@ -422,6 +433,18 @@ cmd touch %{{
     IFS=" "
     file="$*"
     touch -- "$file"
+    lf -remote "send $id select \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+}}
+```
+
+To first create a new file, edit it with `$EDITOR` and then select it after editing:
+
+```
+cmd touch %{{
+    IFS=" "
+    file="$*"
+    touch -- "$file"
+    lf -remote "send $id \$$EDITOR '$file'"
     lf -remote "send $id select \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 ```
