@@ -65,7 +65,7 @@ trash-cli can be used as command line interface for [FreeDesktop.org Trash speci
 ```shell
 cmd trash %{{
 	mapfile -t files <<< "$fx"
-	trash-put "${files[@]}"
+	trash-put -- "${files[@]}"
 }}
 ```
 
