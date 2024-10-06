@@ -63,10 +63,7 @@ cmd on-cd &{{
 trash-cli can be used as command line interface for [FreeDesktop.org Trash specification](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html). trash-cli already provides separate commands for trash operations (i.e. `trash-put`, `trash-empty`, `trash-list`, `trash-restore`, `trash-rm`) so you can simply map these commands to a key:
 
 ```shell
-cmd trash %{{
-	mapfile -t files <<< "$fx"
-	trash-put -- "${files[@]}"
-}}
+cmd trash %trash-put -- $fx
 ```
 
 Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
