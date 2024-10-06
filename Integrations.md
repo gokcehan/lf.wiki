@@ -720,12 +720,12 @@ Ouch (Obvious Unified Compression Helper) provides a modern alternative to atool
 ```shell
 cmd extract ${{
     set -f
-    ouch decompress $f
+    ouch decompress $fx
 }}
 ```
 In order to avoid displaying outdated file strucures after decrompressing archives, it is possible to add the reload command to the key mapping for extraction:
 ```
-map a : extract; reload
+map a :extract; reload
 ```
 
 # [fish](https://fishshell.com/)
