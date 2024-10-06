@@ -380,14 +380,14 @@ cmd mkdir %{{
 }}
 ```
 
-Or to enter the newly created directory automatically:
+Alternatively, if you want to enter the newly created directory automatically:
 
 ```
 cmd mkdir %{{
     IFS=" "
     file="$*"
     mkdir -p -- "$file"
-    lf -remote "send $id cd '$file'"
+    lf -remote "send $id cd \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 ```
 
@@ -437,15 +437,15 @@ cmd touch %{{
 }}
 ```
 
-To first create a new file, edit it with `$EDITOR` and then select it after editing:
+To create a new file, select it, and open it in your editor:
 
 ```
 cmd touch %{{
     IFS=" "
     file="$*"
     touch -- "$file"
-    lf -remote "send $id \$$EDITOR '$file'"
-    lf -remote "send $id select \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+    file="$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+    lf -remote "send $id :select \"$file\"; \$\$EDITOR \"$file\""
 }}
 ```
 
@@ -1022,9 +1022,12 @@ ${{
 Since `$id` seems unset on Windows, a work-around for Windows could be:
 
 ```
+source ~/.config/lf/win32.lfrc
+# Shouldn't execute since -u is set
 $lf -remote "send $id source ~/.config/lf/unix.lfrc"
-lf -remote "send $id source ~/.config/lf/win32.lfrc"
 ```
+
+Note that on UNIX OSs both files are sourced. Therefore, it is advised to override the relevant options in `unix.lfrc`.
 
 # Automatically complete partially typed commands
 
