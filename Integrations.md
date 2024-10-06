@@ -706,9 +706,8 @@ Since file extraction tools are occasionally affected by vulnerabilities that ma
 
 Create an archive from selected files using atool:
 ```conf
-# let lf type for you
-# what you need to do is simply decide the archive's name and extension
-map Z push :&apack<space>''<space><lt><lt><lt>"$fx"<left><left><left><left><left><left><left><left><left><left>
+# Let lf type for you; simply provide the archive's name and extension
+map Z push :&apack<space>''<space>$fx<left><left><left><left><left>
 ```
 
 # [ouch](https://github.com/ouch-org/ouch)
