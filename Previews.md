@@ -43,7 +43,7 @@ fi
 Now, make a file named `cleaner` in the `lf` configuration directory with the following contents:
 ```sh
 #!/bin/sh
-[ -n "$FIFO_UEBERZUG" ] && printf '{"action":"remove","identifier":"preview"}\n' >"$FIFO_UEBERZUG"
+[ -p "$FIFO_UEBERZUG" ] && printf '{"action":"remove","identifier":"preview"}\n' >"$FIFO_UEBERZUG"
 ```
 
 Next, make a file named `previewer` in the `lf` configuration directory. Your previewer script may look like this:
@@ -77,7 +77,7 @@ y="$5"
 
 case "$(file -Lb --mime-type -- "$file")" in
   image/*)
-    if [ -n "$FIFO_UEBERZUG" ]; then
+    if [ -p "$FIFO_UEBERZUG" ]; then
       # ueberzug doesn't handle image orientation correctly
       orientation="$(magick identify -format '%[orientation]\n' -- "$file[0]")"
       if [ -n "$orientation" ] \
@@ -91,7 +91,7 @@ case "$(file -Lb --mime-type -- "$file")" in
     fi
     ;;
   video/*)
-    if [ -n "$FIFO_UEBERZUG" ]; then
+    if [ -p "$FIFO_UEBERZUG" ]; then
       hash "$file"
       cache ffmpegthumbnailer -i "$file" -o "$cache" -s 0
     fi
