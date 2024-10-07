@@ -1023,7 +1023,6 @@ Since `$id` seems unset on Windows, a work-around for Windows could be:
 
 ```
 source ~/.config/lf/win32.lfrc
-# Shouldn't execute since -u is set
 $lf -remote "send $id source ~/.config/lf/unix.lfrc"
 ```
 
