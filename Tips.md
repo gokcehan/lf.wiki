@@ -754,10 +754,12 @@ The returned URL will be appended to the clipboard (Linux). Use `pbcopy` instead
 
 In `lf` the `i` key is the default mapping for previewing files. It is convenient to make `i` also quit the `less` pager. Hence you can use the same key to open a file and to close it.
 
-    $ echo "i quit" >> ~/.config/lf/less
-    $ lesskey -o ~/.config/lf/less.lesskey ~/.config/lf/less
+    $ echo "i quit" >> ~/.config/lesskey
 
-Make sure your `PAGER` is set to be `less`.
+This will create a lesskey config file for `less`.
+
+> [!WARNING]
+> Make sure your `PAGER` is set to `less`.
 
 # Select all files or directories in the current directory
 
