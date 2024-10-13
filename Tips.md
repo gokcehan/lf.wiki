@@ -147,7 +147,8 @@ By default `lf` saves the names of files to be copied or moved on the server fir
     map d %mv -i -- $fs .
     map p
 
-Note that GNU `cp` has the default option: `--reflink=auto`, which performs a lightweight copy when possible. Hence, these mappings (and some of the ones below) have the advantage of utilizing CoW when this feature is available on the filesystem.
+> [!NOTE]
+> GNU `cp` has the default option: `--reflink=auto`, which performs a lightweight copy when possible. Hence, these mappings (and some of the ones below) have the advantage of utilizing CoW when this feature is available on the filesystem.
 
 # Make backups when copying or moving
 
@@ -187,7 +188,8 @@ cmd paste &{{
 }}
 ```
 
-You can also define this command with a different name (e.g. `cmd paste-async &{{ .. }}`) and then bind it to a different key (e.g. `map P paste-async`) to use it selectively.
+> [!TIP]
+> You can also define this command with a different name (e.g. `cmd paste-async &{{ .. }}`) and then bind it to a different key (e.g. `map P paste-async`) to use it selectively.
 
 # Show progress for file copying
 
@@ -342,7 +344,8 @@ setlocal /mnt/movies/ sortby natural
 setlocal /mnt/movies/ noreverse
 ```
 
-(Note that `/` at the end of the path makes the option recursive, see `lf -doc` for more)
+> [!NOTE]
+> The `/` at the end of the path makes the option recursive, see `lf -doc` for more information.
 
 # Command/Mapping to create new directories
 
@@ -669,7 +672,7 @@ cmd newfold ${{
 
 # Add to cut/copied files
 
-Like rangers `da`, `dr`, and `dt`. Implementing this for copying files is mostly the same, simply rename `move` to `copy` where applicable.
+Like ranger's `da`, `dr`, and `dt`. Implementing this for copying files is mostly the same, simply rename `move` to `copy` where applicable.
 
 Note that this can also be used to switch a file selection from move to copy or vice versa.
 
@@ -715,7 +718,8 @@ Here's an alternative implementation of `yank-basename-without-extension` which 
 cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-1 | xclip -i -selection clipboard
 ```
 
-Feel free to substitute xclip for your clipboard manager of choice (`xsel -ib`, or even `pbcoby` for Mac OSX).
+> [!NOTE]
+> Substitute `xclip` for your clipboard manager of choice (e.g. `xsel -ib`, `wl-copy` or even `pbcoby` for Mac OSX).
 
 # Open with a specific application
 
@@ -795,7 +799,7 @@ cmd select-dirs select-type d
 cmd select-files select-type f
 ```
 
-# Show current directory in window title
+# Show the current directory in window title
 
 This is useful if you e.g. want to use [rofi](https://github.com/davatorium/rofi) to search for specific instance of lf.
 
@@ -1044,7 +1048,8 @@ source ~/.config/lf/win32.lfrc
 $lf -remote "send $id source ~/.config/lf/unix.lfrc"
 ```
 
-Note that on UNIX OSs both files are sourced. Therefore, it is advised to override the relevant options in `unix.lfrc`.
+> [!NOTE]
+> On UNIX OSes both files are sourced. Therefore, it is advised to override the relevant options in `unix.lfrc`.
 
 # Automatically complete partially typed commands
 
