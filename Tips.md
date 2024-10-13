@@ -761,6 +761,22 @@ This will create a lesskey config file for `less`.
 > [!WARNING]
 > Make sure your `PAGER` is set to `less`.
 
+# Custom pager command
+
+```
+cmd pager ${{
+    if [ -f "$f" ] ; then
+        $PAGER "$f"
+    elif [ -d "$f" ] ; then
+        tree "$f" | $PAGER
+    else
+        exit 0
+    fi
+}}
+```
+
+This will run the `$PAGER` when the cursor is on the file or run `tree` in `$PAGER` if it's a directory.
+
 # Select all files or directories in the current directory
 
 ```
