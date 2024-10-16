@@ -1074,3 +1074,17 @@ cmd complete-cmd :{{
     cmd-enter
 }}
 ```
+
+# Open a terminal with the lf directory
+
+Place this into your shell's `*rc` file:
+
+`cd $(tail -n 1 $XDG_DATA_HOME/lf/dir_history)`
+
+This will simply enter the last directory that any instance of lf entered in.
+
+> [!NOTE]
+> `XDG_DATA_HOME` defaults to `$HOME/.local/share/` or `~/.local/share/`. Replace it with either if `XDG_DATA_HOME` isn't set in your shell.
+
+> [!WARNING]
+> This will always enter the last directory provided by lf, so changing the directory with anything other than lf (e.g. `cd`) will omit your shell's CWD!
