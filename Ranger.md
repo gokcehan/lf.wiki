@@ -65,7 +65,7 @@ Also note that the example mapping overwrites the default `r` binding for `renam
 By default, the delete command is not enabled in lf, so we need to add it if we want to remove files or move it to the trash. One of the cool projects I found while experimenting with lf was trash-cli and how easy it integrates into lf:
 
 
-	cmd trash %trash-put $fx
+	cmd trash %trash-put "$fx"
 	map D trash
 
 
