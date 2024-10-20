@@ -25,7 +25,7 @@ Most of the following tips assume that `ifs` option is set to `"\n"` and `shell`
 
 It is possible to assign a keybinding for editing and reloading the config file. This is convenient especially when you are making config changes as a new user:
 
-```
+```shell
 cmd edit-config ${{
     $EDITOR ~/.config/lf/lfrc
     lf -remote "send $id source ~/.config/lf/lfrc"
@@ -38,21 +38,27 @@ map C edit-config
 
 It is possible to start `lf` with the default settings by passing a dummy blank file for the `-config` option, which will prevent the user config file `lfrc` from being loaded:
 
-    lf -config /dev/null
+```
+lf -config /dev/null
+```
 
 # Enable Borders
 
 If you want to have borders around the columns:
 
-    set drawbox
+```
+set drawbox
+```
 
 # Dual pane single column mode
 
 If you are used to file managers with single column directory views (e.g. midnight commander or far manager), there are a few settings you can use to get a similar feeling:
 
-    set nopreview
-    set ratios 1
-    set info size:time
+```
+set nopreview
+set ratios 1
+set info size:time
+```
 
 If you also want to have dual panes, you need to utilize a terminal multiplexer or your window manager. For `tmux` you may consider using a shell alias to automatically create dual panes:
 
@@ -60,15 +66,17 @@ If you also want to have dual panes, you need to utilize a terminal multiplexer 
 
 Alternatively, you can accomplish the same thing by dynamically defining lf's startup configuration like so:
 
-    mc() {
-        cmd='lf -config <(cat ~/.config/lf/lfrc - <<EOF
-    set nopreview
-    set ratios 1
-    set info size:time
-    EOF
+```shell
+mc() {
+    cmd='lf -config <(cat ~/.config/lf/lfrc - <<EOF
+        set nopreview
+        set ratios 1
+        set info size:time
+        EOF
     )'
-        tmux split -h "$cmd"; eval "$cmd"
-    }
+    tmux split -h "$cmd"; eval "$cmd"
+}
+```
 
 This has the advantage of not needing to modify your main lf configuration.
 
@@ -76,7 +84,7 @@ This has the advantage of not needing to modify your main lf configuration.
 
 You can configure the `on-redraw` hook command to set the number of columns based on the current terminal width:
 
-```
+```shell
 cmd on-redraw %{{
     if [ "$lf_width" -le 80 ]; then
         lf -remote "send $id set ratios 1:2"
@@ -92,7 +100,7 @@ cmd on-redraw %{{
 
 Although previews can be toggled using the `preview` option, the number of columns displayed remains the same, which results in the directories being shifted to a different column. To prevent the directories from being shifted, the number of columns also adjusted when toggling the preview:
 
-```
+```shell
 cmd toggle-preview %{{
     if [ "$lf_preview" = true ]; then
         lf -remote "send $id :set preview false; set ratios 1:5"
@@ -124,12 +132,14 @@ This uses ANSI codes, see for example [this reference](https://gist.github.com/f
 
 Although there is no native support for moving `up`/`down` in the parent directory, this can be achieved by chaining commands:
 
-    map J :updir; down; open
-    map K :updir; up; open
+```
+map J :updir; down; open
+map K :updir; up; open
+```
 
 There is a caveat where if the next entry in the parent directory is a file, then it will be selected and opened instead. However, the `dironly` option can be used to prevent a file from being selected:
 
-```
+```shell
 cmd move-parent &{{
     dironly="setlocal \"$(dirname -- "$PWD" | sed 's/\\/\\\\/g;s/"/\\"/g')\" dironly"
     lf -remote "send $id :updir; $dironly true; $1; $dironly false; open"
@@ -143,9 +153,11 @@ map K move-parent up
 
 By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and paste them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
 
-    map y %cp -ri -- $fs .
-    map d %mv -i -- $fs .
-    map p
+```
+map y %cp -ri -- $fs .
+map d %mv -i -- $fs .
+map p
+```
 
 > [!NOTE]
 > GNU `cp` has the default option: `--reflink=auto`, which performs a lightweight copy when possible. Hence, these mappings (and some of the ones below) have the advantage of utilizing CoW when this feature is available on the filesystem.
@@ -154,7 +166,7 @@ By default `lf` saves the names of files to be copied or moved on the server fir
 
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
 
-```
+```shell
 cmd paste %{{
     set -- $(cat ~/.local/share/lf/files)
     mode="$1"
@@ -174,7 +186,7 @@ See `man cp` or `man mv` for more information.
 
 You can define an asynchronous paste command to do file copying and moving asynchronously:
 
-```
+```shell
 cmd paste &{{
     set -- $(cat ~/.local/share/lf/files)
     mode="$1"
@@ -195,7 +207,7 @@ cmd paste &{{
 
 You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
 
-```
+```shell
 cmd paste &{{
     set -- $(cat ~/.local/share/lf/files)
     mode="$1"
@@ -222,7 +234,9 @@ Information is shown at the bottom of the screen every second but it is overwrit
 
 By default, the list of selected files is cleared after executing `cut` followed by `paste`, but the list is retained after `copy` followed by `paste`. This matches the behavior of a number of other file managers. To ensure the selected files are cleared after `copy`/`paste`, you can add the `clear` command:
 
-    map p :paste; clear
+```
+map p :paste; clear
+```
 
 # Alternate `paste` workflow (`select` then `move`/`copy`)
 
@@ -293,9 +307,11 @@ load-select
 
 Let's say you generally prefer your sorting to be
 
-    # latest modified first
-    set sortby time
-    set reverse
+```
+# latest modified first
+set sortby time
+set reverse
+```
 
 but for some selected directories (e.g. for movies / tv series) you would prefer natural sort.
 
@@ -306,7 +322,7 @@ lf doesn't remember options changed at runtime, but luckily we do have `on-cd` a
 
 Here is how the said example could be implemented using it:
 
-```sh
+```shell
 cmd on-cd &{{
     case "$PWD" in
         /mnt/movies*)
@@ -352,20 +368,26 @@ setlocal /mnt/movies/ noreverse
 You can use the underlying `mkdir` command to create new directories.
 It is possible to define a push mapping for such commands for easier typing as follows:
 
-    map a push %mkdir<space>
+```
+map a push %mkdir<space>
+```
 
 You can also create a custom command for this purpose
 
-    cmd mkdir %mkdir "$@"
-    map a push :mkdir<space>
+```
+cmd mkdir %mkdir "$@"
+map a push :mkdir<space>
+```
 
 This command creates a directory for each argument passed by lf.
 For example, `:mkdir foo 'bar baz'` creates two directories named `foo` and `bar baz`.
 
 You can also join arguments with space characters to avoid the need to quote arguments as such:
 
-    cmd mkdir %IFS=" "; mkdir -- "$*"
-    map a push :mkdir<space>
+```
+cmd mkdir %IFS=" "; mkdir -- "$*"
+map a push :mkdir<space>
+```
 
 This command creates a single directory with the given name.
 For example, `:mkdir foo bar` creates a single directory named `foo bar`.
@@ -374,7 +396,7 @@ You can also consider passing `-p` option to `mkdir` command to be able to creat
 
 If you want to select the new directory afterwards, you can call a remote `select` command as such:
 
-```
+```shell
 cmd mkdir %{{
     IFS=" "
     file="$*"
@@ -385,7 +407,7 @@ cmd mkdir %{{
 
 Alternatively, if you want to enter the newly created directory automatically:
 
-```
+```shell
 cmd mkdir %{{
     IFS=" "
     file="$*"
@@ -398,7 +420,7 @@ Here's an example that uses `raku`:
 
 lf-mkdir
 
-```
+```shell
 #!/usr/bin/env raku
 my $dir = prompt "Directory Name: ";
 mkdir $dir;
@@ -417,21 +439,27 @@ map Md %lf-mkdir
 You can use the underlying `touch` command to create new files.
 Simply replace occurrences of `mkdir` in the above section with `touch`.
 
-    map a push %touch<space>
+```
+map a push %touch<space>
+```
 
 As a custom command:
 
-    cmd touch %touch "$@"
-    map a push :touch<space>
+```
+cmd touch %touch "$@"
+map a push :touch<space>
+```
 
 With all arguments joined into a single one:
 
-    cmd touch %IFS=" "; touch -- "$*"
-    map a push :touch<space>
+```
+cmd touch %IFS=" "; touch -- "$*"
+map a push :touch<space>
+```
 
 With subsequent file selection:
 
-```
+```shell
 cmd touch %{{
     IFS=" "
     file="$*"
@@ -442,7 +470,7 @@ cmd touch %{{
 
 To create a new file, select it, and open it in your editor:
 
-```
+```shell
 cmd touch %{{
     IFS=" "
     file="$*"
@@ -456,7 +484,7 @@ Here's an example that uses `raku`:
 
 lf-mkfile
 
-```
+```shell
 #!/usr/bin/env raku
 my $file = prompt "Filename: ";
 open($file, :r, :create).close;
@@ -474,11 +502,13 @@ map Mf %lf-mkfile
 You can't use environment variables directly in mappings and internal commands.
 In order to utilize environment variables, `lf -remote` must be called. For example, here's a configuration line which maps `gG` to `cd $GOPATH`:
 
-    map gG $lf -remote "send $id cd $GOPATH"
+```
+map gG $lf -remote "send $id cd $GOPATH"
+```
 
 It is possible to wrap this in a utility command which uses `eval` to expand the environment variables and then invoke `lf -remote` to send the result back to `lf`:
 
-```
+```shell
 cmd eval &{{
     cmd="send $id"
     for arg; do
@@ -490,66 +520,78 @@ cmd eval &{{
 
 This makes it possible to use environment variables in settings:
 
-    eval set previewer "$XDG_CONFIG_HOME/lf/previewer"
-    eval set cleaner "$XDG_CONFIG_HOME/lf/cleaner"
+```
+eval set previewer "$XDG_CONFIG_HOME/lf/previewer"
+eval set cleaner "$XDG_CONFIG_HOME/lf/cleaner"
+```
 
 Environment variables can also be used in commands:
 
-    eval cd "$HOME/Documents"
+```
+eval cd "$HOME/Documents"
+```
 
 Command substitution works too:
 
-    eval echo "$(date)"
+```
+eval echo "$(date)"
+```
 
 # Split words by default in `zsh`
 
 `zsh` does not split words by default as described [here](http://zsh.sourceforge.net/FAQ/zshfaq03.html), which makes it difficult to work with `$fs` and `$fx` variables, but a compatibility option named `shwordsplit` (`-y` or `--sh-word-split`) is provided for this purpose.
 You can set this option for all commands as such:
 
-    set shell zsh
-    set shellopts '-euy'
-    set ifs "\n"
-    set filesep "\n"  # default already
+```
+set shell zsh
+set shellopts '-euy'
+set ifs "\n"
+set filesep "\n"  # default already
+```
 
 # Bulk rename multiple files
 
 You can define a command to rename multiple files at the same time using your text editor to change the names.
 
-    cmd bulk-rename ${{
-        old="$(mktemp)"
-        new="$(mktemp)"
-        if [ -n "$fs" ]; then
-            fs="$(basename -a -- $fs)"
-        else
-            fs="$(ls)"
+```shell
+cmd bulk-rename ${{
+    old="$(mktemp)"
+    new="$(mktemp)"
+    if [ -n "$fs" ]; then
+        fs="$(basename -a -- $fs)"
+    else
+        fs="$(ls)"
+    fi
+    printf '%s\n' "$fs" > "$old"
+    printf '%s\n' "$fs" > "$new"
+    $EDITOR "$new"
+    [ "$(wc -l < "$new")" -ne "$(wc -l < "$old")" ] && exit
+    paste "$old" "$new" | while IFS= read -r names; do
+        src="$(printf '%s' "$names" | cut -f1)"
+        dst="$(printf '%s' "$names" | cut -f2)"
+        if [ "$src" = "$dst" ] || [ -e "$dst" ]; then
+            continue
         fi
-        printf '%s\n' "$fs" > "$old"
-        printf '%s\n' "$fs" > "$new"
-        $EDITOR "$new"
-        [ "$(wc -l < "$new")" -ne "$(wc -l < "$old")" ] && exit
-        paste "$old" "$new" | while IFS= read -r names; do
-            src="$(printf '%s' "$names" | cut -f1)"
-            dst="$(printf '%s' "$names" | cut -f2)"
-            if [ "$src" = "$dst" ] || [ -e "$dst" ]; then
-                continue
-            fi
-            mv -- "$src" "$dst"
-        done
-        rm -- "$old" "$new"
-        lf -remote "send $id unselect"
-    }}
+        mv -- "$src" "$dst"
+    done
+    rm -- "$old" "$new"
+    lf -remote "send $id unselect"
+}}
+```
 
 This command either works on selected files or non-hidden files in the current directory if you don't have any selection.
 
 Another very compact possibility which renames the selected items only with ``vidir`` is:
 
-    map <f-2> $printf '%s\n' "$fx" | vidir -
+```
+map <f-2> $printf '%s\n' "$fx" | vidir -
+```
 
 Or, if you want more features, such as support for cyclic renames (A -> B, B -> A,...), for creating missing folders, `git mv`, and with safeguards against deleting / overwriting files, and without annoying numbers before filenames - consider using [dmulholl/vimv](https://github.com/dmulholl/vimv).
 
 (same name as another vimv, but this one is more feature rich and written in rust, don't forget to read its `--help`).
 
-```
+```shell
 cmd bulkrename ${{
     vimv -- $(basename -a -- $fx)
 
@@ -562,7 +604,7 @@ map R bulkrename
 
 Another option is [qmv](https://www.nongnu.org/renameutils/):
 
-```
+```shell
 cmd bulkrename ${{
     clear
     qmv -d -- $fx
@@ -574,7 +616,7 @@ map R bulkrename
 
 Yet another option is [File::Name::Editor](https://codeberg.org/amano.kenji/raku-File-Name-Editor) written in the raku language.
 
-```
+```shell
 cmd bulkrename ${{
   clear
   file-name-editor --confirm $(basename -a -- $fx)
@@ -612,7 +654,7 @@ This will give you the following behavior for the following keybindings:
 
 You can define a command to follow links:
 
-```
+```shell
 cmd follow-link %{{
   lf -remote "send $id select \"$(readlink -- "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
@@ -623,7 +665,7 @@ map gL follow-link
 
 Here's a config snippet that adds a soft / hard symlinking command and mapping:
 
-```
+```shell
 # y (select for copy) and P to paste soft-link
 # d (select for cut) and P to paste hard-link
 cmd link %{{
@@ -652,13 +694,15 @@ map P :link
 
 You might be missing the possibility to put the `lf` job into the background with the default `ctrl` and `z` keys.
 
-    map <c-z> $kill -STOP "$PPID"
+```
+map <c-z> $kill -STOP "$PPID"
+```
 
 # New folder with selected item(s)
 
 A function similar to macOS Finder.app
 
-```
+```shell
 map <a-n> newfold
 
 cmd newfold ${{
@@ -676,7 +720,7 @@ Like ranger's `da`, `dr`, and `dt`. Implementing this for copying files is mostl
 
 Note that this can also be used to switch a file selection from move to copy or vice versa.
 
-```
+```shell
 cmd cut-add %{{
     sed -i '1s/.*/move/' ~/.local/share/lf/files
     printf '%s\n' "$fx" >> ~/.local/share/lf/files
@@ -746,19 +790,25 @@ map \\ push :run-escaped<space>
 
 Press `.` to repeat the last command typed on the command line:
 
-    map . :read; cmd-history-prev; cmd-enter
+```
+map . :read; cmd-history-prev; cmd-enter
+```
 
 # Share any file w/ a 256MiB limit
 
 The returned URL will be appended to the clipboard (Linux). Use `pbcopy` instead for OSX.
 
-    cmd share $curl -F"file=@$fx" https://0x0.st | xclip -selection c
+```
+cmd share $curl -F"file=@$fx" https://0x0.st | xclip -selection c
+```
 
 # Toggle preview with the `i` key (with the `less` pager)
 
 In `lf` the `i` key is the default mapping for previewing files. It is convenient to make `i` also quit the `less` pager. Hence you can use the same key to open a file and to close it.
 
-    $ echo "i quit" >> ~/.config/lesskey
+```
+$ echo "i quit" >> ~/.config/lesskey
+```
 
 This will create a lesskey config file for `less`.
 
@@ -767,7 +817,7 @@ This will create a lesskey config file for `less`.
 
 # Custom pager command
 
-```
+```shell
 cmd pager ${{
     if [ -f "$f" ] ; then
         $PAGER "$f"
@@ -783,7 +833,7 @@ This will run the `$PAGER` when the cursor is on the file or run `tree` in `$PAG
 
 # Select all files or directories in the current directory
 
-```
+```shell
 cmd select-type &{{
     set -f
     [ "$#" -eq 0 ] && exit
@@ -805,19 +855,19 @@ This is useful if you e.g. want to use [rofi](https://github.com/davatorium/rofi
 
 Operating System Commands (OSC) offer an escape sequence for changing the title of the terminal. The following changes the title to current directory:
 
-```sh
+```shell
 printf '\033]0;%s\007' "$PWD"
 ```
 
 However, it's not a standard, so it doesn't work in some terminals. It is confirmed to be working in [alacritty](https://github.com/alacritty/alacritty), [st](http://st.suckless.org/), [kitty](https://github.com/kovidgoyal/kitty) and [rxvt-unicode](http://software.schmorp.de/pkg/rxvt-unicode.html). KDE's [konsole](https://konsole.kde.org/) uses slightly a different escape sequence:
 
-```sh
+```shell
 printf '\033]30;%s\007' "$PWD"
 ```
 
 We can use this in lf via special `on-cd` command, which runs when directory is changed.
 
-```sh
+```shell
 # '&' commands run silently in background (which is what we want here),
 # but are not connected to stdout.
 # To make sure our escape sequence still reaches stdout we pipe it to /dev/tty
@@ -829,19 +879,19 @@ on-cd
 
 If you want to show `~` instead of `/home/username`, change the printf line to
 
-```sh
+```shell
 printf '\033]0;%s\007' "${PWD/#$HOME/\~}" > /dev/tty
 ```
 
 Or to strictly match POSIX standard (compatible with more shells):
 
-```sh
+```shell
 printf '\033]0;%s\007' "$(pwd | sed "s|^$HOME|~|")" > /dev/tty
 ```
 
 It might also be useful to show a program name.
 
-```sh
+```shell
 printf '\033]0;lf - %s\007' "${PWD/#$HOME/\~}" > /dev/tty
 ```
 
