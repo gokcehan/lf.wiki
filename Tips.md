@@ -1079,9 +1079,16 @@ cmd complete-cmd :{{
 
 Place this into your shell's `*rc` file:
 
-`cd $(tail -n 1 $XDG_DATA_HOME/lf/dir_history)`
+```bash
+lastdir="$(tail -n 1 $HOME/.local/share/lf/dir_history)"
+if [ -d "$lastdir" ]; then
+    cd "$lastdir"
+else
+    cd "$OLDPWD"
+fi
+```
 
-This will simply enter the last directory that any instance of lf entered in.
+This will simply enter the last directory that any instance of lf entered in (if it exists).
 
 > [!NOTE]
 > `XDG_DATA_HOME` defaults to `$HOME/.local/share/` or `~/.local/share/`. Replace it with either if `XDG_DATA_HOME` isn't set in your shell.
