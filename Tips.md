@@ -38,7 +38,7 @@ map C edit-config
 
 It is possible to start `lf` with the default settings by passing a dummy blank file for the `-config` option, which will prevent the user config file `lfrc` from being loaded:
 
-```
+```shell
 lf -config /dev/null
 ```
 
@@ -62,18 +62,15 @@ set info size:time
 
 If you also want to have dual panes, you need to utilize a terminal multiplexer or your window manager. For `tmux` you may consider using a shell alias to automatically create dual panes:
 
-    alias mc='tmux split -h lf; lf'
+```shell
+alias mc='tmux split -h lf; lf'
+```
 
 Alternatively, you can accomplish the same thing by dynamically defining lf's startup configuration like so:
 
 ```shell
 mc() {
-    cmd='lf -config <(cat ~/.config/lf/lfrc - <<EOF
-        set nopreview
-        set ratios 1
-        set info size:time
-        EOF
-    )'
+    cmd='lf -config <(cat ~/.config/lf/lfrc; printf "set %s\n" nopreview "ratios 1" "info size:time")'
     tmux split -h "$cmd"; eval "$cmd"
 }
 ```
@@ -112,7 +109,8 @@ cmd toggle-preview %{{
 map zp toggle-preview
 ```
 
-Note that the order of commands can matter. For example, `preview` cannot be enabled if `ratios` contains only a single number, so if `ratios` is currently set to `1`, then you must use `set ratios 1:1; set preview true` instead of `set preview true; set ratios 1:1`.
+> [!NOTE]
+> The order of commands can matter. For example, `preview` cannot be enabled if `ratios` contains only a single number, so if `ratios` is currently set to `1`, then you must use `set ratios 1:1; set preview true` instead of `set preview true; set ratios 1:1`.
 
 # Changing the preview directory cursor
 
@@ -149,18 +147,31 @@ map J move-parent down
 map K move-parent up
 ```
 
+# Clear selected files after copying and pasting
+
+By default, the list of selected files is cleared after executing `cut` followed by `paste`, but the list is retained after `copy` followed by `paste`. This matches the behavior of a number of other file managers. To ensure the selected files are cleared after `copy`/`paste`, you can add the `clear` command:
+
+```
+map p :paste; clear
+```
+
 # Copy or move files on client instead of server
 
-By default `lf` saves the names of files to be copied or moved on the server first so that you can for instance copy files in one client and paste them in another. If you don't need such use cases then you may consider remapping existing keys to work with selected files on the client instead of saving them on the server in advance:
+GNU `cp` has the default option: `--reflink=auto`, which performs a lightweight copy when possible. Hence, these mappings (and some of the ones below) have the advantage of utilizing [CoW](https://en.wikipedia.org/wiki/Copy-on-write#In_computer_storage) when this feature is available on the filesystem.
 
+```shell
+cmd paste %{{
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+    case "$mode" in
+        copy) cp -ri -- "$@" .;;
+        move) mv -i -- "$@" .;;
+    esac
+    rm ~/.local/share/lf/files
+    lf -remote "send clear"
+}}
 ```
-map y %cp -ri -- $fs .
-map d %mv -i -- $fs .
-map p
-```
-
-> [!NOTE]
-> GNU `cp` has the default option: `--reflink=auto`, which performs a lightweight copy when possible. Hence, these mappings (and some of the ones below) have the advantage of utilizing CoW when this feature is available on the filesystem.
 
 # Make backups when copying or moving
 
@@ -230,19 +241,28 @@ cmd paste &{{
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also uses this part of the screen.
 
-# Clear selected files after copying and pasting
+# Alternative `paste` workflow (`select` then `move`/`copy`)
 
-By default, the list of selected files is cleared after executing `cut` followed by `paste`, but the list is retained after `copy` followed by `paste`. This matches the behavior of a number of other file managers. To ensure the selected files are cleared after `copy`/`paste`, you can add the `clear` command:
+By default the `lf` server saves the names of files to be copied or moved so that you can copy files in one client and paste them in another. If you don't need such functionality then you may consider remapping existing keys to operate on the file selection instead of the copy/cut buffer:
 
 ```
-map p :paste; clear
+map p %cp -ri -- $fs .
+map P %mv -i -- $fs .
+map y
+map d
 ```
 
-# Alternate `paste` workflow (`select` then `move`/`copy`)
+Or, if you prefer to use the `y`/`d` keys:
 
-This alternate workflow allows you to choose whether you want to cut or copy the
-files when pasting. The result is a two-step method where you select the files,
-then either move or copy the files to the destination.
+```
+map y %cp -ri -- $fs .
+map d %mv -i -- $fs .
+map p
+```
+
+This results in a two-step method where you select the files, then either move or copy the files to the destination.
+
+If you prefer to use lf's builtin paste mechanism, consider the bindings listed below. Do, however, take into consideration that using `cp` may be more performant.
 
 ```shell
 cmd alt-paste &{{
@@ -252,11 +272,11 @@ cmd alt-paste &{{
     lf -remote "send $id paste"
 }}
 
-map P alt-paste cut
 map p alt-paste copy
+map P alt-paste cut
 ```
 
-For multiple instances of `lf`, it is necessary to keep the file selection in sync.
+If you want the file selection to be synced between multiple instances of `lf` a more complex configuration can be used:
 
 ```shell
 cmd load-select &{{
@@ -295,15 +315,14 @@ cmd alt-paste &{{
     lf -remote "send $id paste"
 }}
 
-map P alt-paste cut
 map p alt-paste copy
+map P alt-paste cut
 
 # load selection on startup
 load-select
 ```
 
 # Persistent options (e.g. sorting) for some directories
-
 
 Let's say you generally prefer your sorting to be
 
@@ -420,7 +439,7 @@ Here's an example that uses `raku`:
 
 lf-mkdir
 
-```shell
+```raku
 #!/usr/bin/env raku
 my $dir = prompt "Directory Name: ";
 mkdir $dir;
@@ -484,7 +503,7 @@ Here's an example that uses `raku`:
 
 lf-mkfile
 
-```shell
+```raku
 #!/usr/bin/env raku
 my $file = prompt "Filename: ";
 open($file, :r, :create).close;
@@ -718,7 +737,8 @@ cmd newfold ${{
 
 Like ranger's `da`, `dr`, and `dt`. Implementing this for copying files is mostly the same, simply rename `move` to `copy` where applicable.
 
-Note that this can also be used to switch a file selection from move to copy or vice versa.
+> [!NOTE]
+> This can also be used to switch a file selection from move to copy or vice versa.
 
 ```shell
 cmd cut-add %{{
@@ -776,7 +796,7 @@ map o push :open-with-cli<space>
 
 # Run a command with spaces escaped
 
-```
+```shell
 cmd run-escaped %{{
   IFS=" "
   cmd="$1"
@@ -806,7 +826,7 @@ cmd share $curl -F"file=@$fx" https://0x0.st | xclip -selection c
 
 In `lf` the `i` key is the default mapping for previewing files. It is convenient to make `i` also quit the `less` pager. Hence you can use the same key to open a file and to close it.
 
-```
+```shell
 $ echo "i quit" >> ~/.config/lesskey
 ```
 
@@ -938,9 +958,11 @@ To show the current nesting level (`$LF_LEVEL`) in your prompt when using p10k, 
 
 1. Add the following function anywhere in the config file. Replace "📂" with whichever icon you want to use and is supported by your terminal/font.
 
-    function prompt_lf() {
-        p10k segment -f 208 -i '📂' -t "$LF_LEVEL" -c "$LF_LEVEL"
-    }
+```shell
+prompt_lf() {
+    p10k segment -f 208 -i '📂' -t "$LF_LEVEL" -c "$LF_LEVEL"
+}
+```
 
 2. Add `lf` to your prompt ( `POWERLEVEL9K_LEFT_PROMPT_ELEMENTS` or `POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS` at the top of the file)
 
@@ -950,7 +972,7 @@ This prompt segment will only be shown when the shell is "nested" in an lf insta
 
 First, set an environment variable called `LF_BOOKMARK_PATH` to an empty folder which will contain your bookmarks, then add the following to your `lfrc`.
 
-```sh
+```shell
 cmd bookmark-jump ${{
     res="$(cat -- "$LF_BOOKMARK_PATH/$(ls -- "$LF_BOOKMARK_PATH" | fzf)" | sed 's/\\/\\\\/g;s/"/\\"/g')"
     lf -remote "send $id cd \"$res\""
@@ -1001,15 +1023,19 @@ Although `lf` doesn't directly support profiles/themes, it is possible to emulat
 
 `~/.config/lf/profiles/foo`:
 
-    set info size
-    set promptfmt "\033[32m%u\033[34m%d\033[0m%f"
-    set ratios 1:1:1
+```
+set info size
+set promptfmt "\033[32m%u\033[34m%d\033[0m%f"
+set ratios 1:1:1
+```
 
 `~/.config/lf/profiles/bar`:
 
-    set info time
-    set promptfmt "\033[36m%d\033[33m%f"
-    set ratios 1:1:2
+```
+set info time
+set promptfmt "\033[36m%d\033[33m%f"
+set ratios 1:1:2
+```
 
 `lfrc` file:
 
@@ -1027,7 +1053,7 @@ Following allows to quit `lf` normally using `q` hotkey or cd to current directo
 
 Create script `lf.bash` in your `~/.config/lf` directory with following contents:
 
-```
+```shell
 lf() {
     export LF_CD_FILE="/var/tmp/.lfcd-$$"
     command lf "$@"
@@ -1049,7 +1075,7 @@ Source this file in your `.bashrc`:
 
 Then add following to your `lfrc` config file:
 
-```
+```shell
 cmd quit-and-cd &{{
     pwd > "$LF_CD_FILE"
     lf -remote "send $id quit"
@@ -1066,7 +1092,7 @@ You might want to check your `.lfrc` file into source control, or otherwise shar
 
 For example, `set cursorpreviewfmt` is not supported on lf prior to version 29. You can work around this with some code in your `.lfrc` like this:
 
-```
+```shell
 ${{
     if [ "$(lf --version)" -ge 29 ]; then
         # See https://github.com/gokcehan/lf/issues/1258
@@ -1081,7 +1107,7 @@ This will create a custom command which checks the version of `lf`, runs logic c
 
 Similarly to the tip above, you can also set configuration parameters based upon the operating system you are running on. As an example, this code snippet sets a mapping that yanks the current path differently, depending on whether you are using Linux or MacOS:
 
-```
+```shell
 ${{
     if [ "$(uname -s)" = Darwin ]; then
         lf -remote "send $id map Y \$printf '%s' \"\$fx\" | pbcopy"
@@ -1129,7 +1155,7 @@ cmd complete-cmd :{{
 
 Place this into your shell's `*rc` file:
 
-```bash
+```shell
 lastdir="$(tail -n 1 $HOME/.local/share/lf/dir_history)"
 if [ -d "$lastdir" ]; then
     cd "$lastdir"
