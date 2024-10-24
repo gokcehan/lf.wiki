@@ -155,7 +155,7 @@ By default, the list of selected files is cleared after executing `cut` followed
 map p :paste; clear
 ```
 
-# Copy or move files on client instead of server
+# Copy or move files on the client instead of the server
 
 GNU `cp` has the default option: `--reflink=auto`, which performs a lightweight copy when possible. Hence, these mappings (and some of the ones below) have the advantage of utilizing [CoW](https://en.wikipedia.org/wiki/Copy-on-write#In_computer_storage) when this feature is available on the filesystem.
 
@@ -193,7 +193,7 @@ cmd paste %{{
 
 See `man cp` or `man mv` for more information.
 
-# Copy and move files asynchronously
+# Copy or move files asynchronously
 
 You can define an asynchronous paste command to do file copying and moving asynchronously:
 
@@ -214,7 +214,7 @@ cmd paste &{{
 > [!TIP]
 > You can also define this command with a different name (e.g. `cmd paste-async &{{ .. }}`) and then bind it to a different key (e.g. `map P paste-async`) to use it selectively.
 
-# Show progress for file copying
+# Show progress when copying or moving
 
 You can use an alternative file copying program that provides progress information such as `rsync` and feed this information to `lf` to display progress while coping files:
 
@@ -241,7 +241,7 @@ cmd paste &{{
 
 Information is shown at the bottom of the screen every second but it is overwritten for each action that also uses this part of the screen.
 
-# Alternative `paste` workflow (`select` then `move`/`copy`)
+# Use the selection instead of the copy/cut buffer when when copying or moving
 
 By default the `lf` server saves the names of files to be copied or moved so that you can copy files in one client and paste them in another. If you don't need such functionality then you may consider remapping existing keys to operate on the file selection instead of the copy/cut buffer:
 
