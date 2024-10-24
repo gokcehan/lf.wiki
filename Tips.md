@@ -382,7 +382,7 @@ setlocal /mnt/movies/ noreverse
 > [!NOTE]
 > The `/` at the end of the path makes the option recursive, see `lf -doc` for more information.
 
-# Command/Mapping to create new directories
+# Creating new directories
 
 You can use the underlying `mkdir` command to create new directories.
 It is possible to define a push mapping for such commands for easier typing as follows:
