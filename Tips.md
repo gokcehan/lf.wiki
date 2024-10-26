@@ -168,7 +168,6 @@ cmd paste %{{
         copy) cp -ri -- "$@" .;;
         move) mv -i -- "$@" .;;
     esac
-    rm ~/.local/share/lf/files
     lf -remote "send clear"
 }}
 ```
@@ -186,7 +185,6 @@ cmd paste %{{
         copy) cp -r --backup=numbered -- "$@" .;;
         move) mv --backup=numbered -- "$@" .;;
     esac
-    rm ~/.local/share/lf/files
     lf -remote "send clear"
 }}
 ```
@@ -206,7 +204,6 @@ cmd paste &{{
         copy) cp -rn -- "$@" .;;
         move) mv -n -- "$@" .;;
     esac
-    rm ~/.local/share/lf/files
     lf -remote "send clear"
 }}
 ```
@@ -234,7 +231,6 @@ cmd paste &{{
             ;;
         move) mv -n -- "$@" .;;
     esac
-    rm ~/.local/share/lf/files
     lf -remote "send clear"
 }}
 ```
@@ -713,7 +709,6 @@ cmd link %{{
         # while a move mode is indicating a hard link
         move) ln -t . -- "$@";;
     esac
-    rm ~/.local/share/lf/files
     lf -remote "send clear"
 }}
 map P :link
