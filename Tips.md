@@ -250,18 +250,18 @@ Information is shown at the bottom of the screen every second but it is overwrit
 By default the `lf` server saves the names of files to be copied or moved so that you can copy files in one client and paste them in another. If you don't need such functionality then you may consider remapping existing keys to operate on the file selection instead of the copy/cut buffer:
 
 ```
+map y %cp -ri -- $fs .
+map d %mv -i -- $fs .
+map p
+```
+
+Or, if you prefer to use the `p` key:
+
+```
 map p %cp -ri -- $fs .
 map P %mv -i -- $fs .
 map y
 map d
-```
-
-Or, if you prefer to use the `y`/`d` keys:
-
-```
-map y %cp -ri -- $fs .
-map d %mv -i -- $fs .
-map p
 ```
 
 This results in a two-step method where you select the files, then either move or copy the files to the destination.
