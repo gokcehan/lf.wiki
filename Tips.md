@@ -270,9 +270,7 @@ If you prefer to use lf's builtin paste mechanism, consider the bindings listed 
 
 ```shell
 cmd alt-paste &{{
-    if [ -n "$fs" ]; then
-        lf -remote "send $id $1"
-    fi
+    [ -n "$fs" ] && lf -remote "send $id $1"
     lf -remote "send $id paste"
 }}
 
@@ -313,9 +311,7 @@ cmd globsel &{{
 }}
 
 cmd alt-paste &{{
-    if [ -n "$fs" ]; then
-        lf -remote "send $id :$1; save-select"
-    fi
+    [ -n "$fs" ] && lf -remote "send $id :$1; save-select"
     lf -remote "send $id paste"
 }}
 
