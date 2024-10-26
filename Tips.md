@@ -166,9 +166,11 @@ cmd paste %{{
     shift
     case "$mode" in
         copy) cp -ri -- "$@" .;;
-        move) mv -i -- "$@" .;;
+        move)
+            mv -i -- "$@" .
+            lf -remote "send clear"
+            ;;
     esac
-    lf -remote "send clear"
 }}
 ```
 
@@ -183,9 +185,11 @@ cmd paste %{{
     shift
     case "$mode" in
         copy) cp -r --backup=numbered -- "$@" .;;
-        move) mv --backup=numbered -- "$@" .;;
+        move)
+            mv --backup=numbered -- "$@" .
+            lf -remote "send clear"
+            ;;
     esac
-    lf -remote "send clear"
 }}
 ```
 
@@ -202,9 +206,11 @@ cmd paste &{{
     shift
     case "$mode" in
         copy) cp -rn -- "$@" .;;
-        move) mv -n -- "$@" .;;
+        move)
+            mv -n -- "$@" .
+            lf -remote "send clear"
+            ;;
     esac
-    lf -remote "send clear"
 }}
 ```
 
@@ -229,9 +235,11 @@ cmd paste &{{
                 lf -remote "send $id echo \"$line\""
             done
             ;;
-        move) mv -n -- "$@" .;;
+        move)
+            mv -n -- "$@" .
+            lf -remote "send clear"
+            ;;
     esac
-    lf -remote "send clear"
 }}
 ```
 
@@ -707,9 +715,11 @@ cmd link %{{
         # symbolically copy mode is indicating a soft link
         copy) ln -sr -t . -- "$@";;
         # while a move mode is indicating a hard link
-        move) ln -t . -- "$@";;
+        move)
+            ln -t . -- "$@"
+            lf -remote "send clear"
+            ;;
     esac
-    lf -remote "send clear"
 }}
 map P :link
 ```
