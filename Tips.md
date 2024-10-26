@@ -435,6 +435,18 @@ cmd mkdir %{{
 }}
 ```
 
+Or, if you also want to move selected items into the newly created directory:
+
+```shell
+cmd mkdir %{{
+    IFS=" "
+    file="$*"
+    mkdir -p -- "$file"
+    [ -n "$fs" ] && mv -- $fs "$file"
+    lf -remote "send $id :unselect; cd \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+}}
+```
+
 Here's an example that uses `raku`:
 
 lf-mkdir
@@ -715,22 +727,6 @@ You might be missing the possibility to put the `lf` job into the background wit
 
 ```
 map <c-z> $kill -STOP "$PPID"
-```
-
-# New folder with selected item(s)
-
-A function similar to macOS Finder.app
-
-```shell
-map <a-n> newfold
-
-cmd newfold ${{
-    set -f
-    printf 'Directory name: '
-    read -r newd
-    mkdir -- "$newd"
-    mv -- $fx "$newd"
-}}
 ```
 
 # Add to cut/copied files
