@@ -435,15 +435,17 @@ cmd mkdir %{{
 }}
 ```
 
-Or, if you also want to move selected items into the newly created directory:
+If you want to move selected items into the newly created directory:
 
 ```shell
 cmd mkdir %{{
     IFS=" "
     file="$*"
     mkdir -p -- "$file"
-    [ -n "$fs" ] && mv -- $fs "$file"
-    lf -remote "send $id :unselect; cd \"$(printf '%s' "$file" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+    if [ -n "$fs" ]; then
+        mv -- $fs "$file"
+        lf -remote "send $id unselect"
+    fi
 }}
 ```
 
