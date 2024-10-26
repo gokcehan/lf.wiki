@@ -840,12 +840,10 @@ This will create a lesskey config file for `less`.
 
 ```shell
 cmd pager ${{
-    if [ -f "$f" ] ; then
+    if [ -f "$f" ]; then
         $PAGER "$f"
-    elif [ -d "$f" ] ; then
+    elif [ -d "$f" ]; then
         tree "$f" | $PAGER
-    else
-        exit 0
     fi
 }}
 ```
@@ -952,22 +950,6 @@ bind s split-window -v -c '#{?pane_path,#{pane_path},#{pane_current_path}}'
 Add the following to your `lfrc` to show a warning on startup if `lf` is running as a nested instance:
 
     &[ "$LF_LEVEL" -eq 1 ] || lf -remote "send $id echoerr \"Warning: You're in a nested lf instance!\""
-
-# Show nesting level in [powerlevel10k](https://github.com/romkatv/powerlevel10k) zsh prompt
-
-To show the current nesting level (`$LF_LEVEL`) in your prompt when using p10k, add the following to your `p10k.zsh` config file:
-
-1. Add the following function anywhere in the config file. Replace "📂" with whichever icon you want to use and is supported by your terminal/font.
-
-```shell
-prompt_lf() {
-    p10k segment -f 208 -i '📂' -t "$LF_LEVEL" -c "$LF_LEVEL"
-}
-```
-
-2. Add `lf` to your prompt ( `POWERLEVEL9K_LEFT_PROMPT_ELEMENTS` or `POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS` at the top of the file)
-
-This prompt segment will only be shown when the shell is "nested" in an lf instance.
 
 # Searchable bookmarks
 
