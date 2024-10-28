@@ -563,7 +563,7 @@ The following command will set the file selection to the files specified in the 
 cmd select-buffer &{{
     files="$(sed -n 's/\\/\\\\/g;s/"/\\"/g;s/^/"/;s/$/"/;2,$p' ~/.local/share/lf/files | tr '\n' ' ')"
     if [ -z "$files" ]; then
-        lf -remote "send $id echoerr select-buffer: no files in copy/cut buffer"
+        lf -remote "send $id echoerr select-buffer: no file in copy/cut buffer"
         exit
     fi
     lf -remote "send $id :unselect; toggle $files"
