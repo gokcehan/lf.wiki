@@ -1,5 +1,5 @@
 > [!NOTE]
-> The following tips assume that the `ifs` option is set to `"\n"`, the `shell` option is set to a POSIX compatible shell, and the `XDG_DATA_HOME` environment variable is either unset or set to `~/.local/share`.
+> The following tips assume that the `ifs` option is set to `"\n"`, the `shell` option is set to a POSIX compatible shell, and the `XDG_CONFIG_HOME` and `XDG_DATA_HOME` environment variables are either unset or set to their default values (according to the XDG Base Directory Specification).
 > You may need to adjust these to your setup accordingly.
 
 > [!NOTE]
@@ -292,6 +292,28 @@ cmd select-dirs select-type d
 cmd select-files select-type f
 ```
 
+## Go to the first file in a directory
+
+```shell
+cmd goto-file &{{
+  if [ -n "$(find -mindepth 1 -maxdepth 1 -type d -print -quit)" ]; then
+    lf -remote "send $id :set dironly; bottom; set nodironly; down"
+  else
+    lf -remote "send $id top"
+  fi
+}}
+
+map M goto-file
+```
+
+This is useful on its own, however, it can also be combined with `invert-below` to accomplish something similar to the above [section](https://github.com/gokcehan/lf/wiki/Tips#select-all-files-or-directories-in-the-current-directory):
+
+```
+map V invert-below
+```
+
+Selecting all files can be accomplished by chaining `M` together with `V`. Then, you may invert the selection with `v` to select directories instead.
+
 ## Using `incfilter` to select and open files
 
 The `incfilter` option is normally used for providing a preview of filtered files for the `filter` modal command. However this can also be used as a file selector (similar to `fzf`) for opening files.
@@ -532,6 +554,23 @@ cmd cut-toggle %{{
     lf -remote "send $id :unselect; sync"
 }}
 ```
+
+## Select files in the copy/cut buffer
+
+The following command will set the file selection to the files specified in the copy/cut buffer.
+
+```shell
+cmd select-buffer &{{
+  args="$(cat ~/.local/share/lf/files)"
+  set -- $args
+  shift
+  [ "$#" -eq 0 ] && exec lf -remote "send $id echoerr select-buffer: no files in copy/cut buffer"
+  files="$(printf '%s\0' "$@" | sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' | tr '\0' ' ')"
+  lf -remote "send $id :unselect; toggle $files"
+}}
+```
+
+After running this command, you can use modify the selection the usual way, and finally issue either `d` or `y` again. This can be used as an alternative to ranger's `da`, `dr`, and `dt` keybinds (and the section above).
 
 # File operations
 
