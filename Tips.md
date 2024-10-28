@@ -530,6 +530,49 @@ lfrc
 map Mf %lf-mkfile
 ```
 
+# Follow symlinks
+
+You can define a command to follow links:
+
+```shell
+cmd follow-link %{{
+  lf -remote "send $id select \"$(readlink -- "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+}}
+
+map gL follow-link
+```
+
+# Creating symlinks
+
+Here's a config snippet that adds a soft/hard symlinking command and mapping:
+
+```shell
+# y (select for copy) and P to paste soft-link
+# d (select for cut) and P to paste hard-link
+cmd link %{{
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+    if [ "$#" -lt 1 ]; then
+        lf -remote "send $id echo no files to link"
+        exit
+    fi
+    case "$mode" in
+        # 'copy' mode indicates a soft link
+        copy) ln -sr -t . -- "$@";;
+        # while 'move' mode indicates a hard link
+        move)
+            ln -t . -- "$@"
+            lf -remote "send clear"
+            ;;
+    esac
+}}
+
+map P :link
+```
+
+`P` is used for both soft and hard linking. The "cut" mode of files denotes a hard link, while a "copy" mode denotes a soft link.
+
 # Use environment variables in command or mapping
 
 You can't use environment variables directly in mappings and internal commands.
@@ -581,6 +624,31 @@ set shellopts '-euy'
 set ifs "\n"
 set filesep "\n"  # default already
 ```
+
+# Enhancing the `rename` command
+
+Since [#1162](https://github.com/gokcehan/lf/pull/1162), `lf` by default places the cursor right before the extension when renaming a file. However you can add additional bindings for other renaming schemes with the following config:
+
+```
+# unmap the default rename keybinding
+map r
+
+map i rename
+map I :rename; cmd-home
+map A :rename; cmd-end
+map c :rename; cmd-delete-home
+map C :rename; cmd-end; cmd-delete-home
+```
+
+This will give you the following behavior for the following keybindings:
+
+| Keybinding | Description                                                          | Effect of renaming `foo.txt` |
+| :--------: | -------------------------------------------------------------------- | ---------------------------- |
+|    `i`     | `rename` with the cursor placed at the extension (original behavior) | `rename: foo\|.txt`          |
+|    `I`     | `rename` with the cursor placed at the beginning                     | `rename: \|foo.txt`          |
+|    `A`     | `rename` with the cursor placed at the end                           | `rename: foo.txt\|`          |
+|    `c`     | `rename` with the portion before the extension deleted               | `rename: \|.txt`             |
+|    `C`     | `rename` with the entire filename deleted                            | `rename: \|`                 |
 
 # Bulk rename multiple files
 
@@ -655,74 +723,9 @@ cmd bulkrename ${{
   file-name-editor --confirm $(basename -a -- $fx)
   lf -remote "send $id unselect"
 }}
+
 map R bulkrename
 ```
-
-# Enhancing the `rename` command
-
-Since [#1162](https://github.com/gokcehan/lf/pull/1162), `lf` by default places the cursor right before the extension when renaming a file. However you can add additional bindings for other renaming schemes with the following config:
-
-```
-# unmap the default rename keybinding
-map r
-
-map i rename
-map I :rename; cmd-home
-map A :rename; cmd-end
-map c :rename; cmd-delete-home
-map C :rename; cmd-end; cmd-delete-home
-```
-
-This will give you the following behavior for the following keybindings:
-
-| Keybinding | Description                                                          | Effect of renaming `foo.txt` |
-| :--------: | -------------------------------------------------------------------- | ---------------------------- |
-|    `i`     | `rename` with the cursor placed at the extension (original behavior) | `rename: foo\|.txt`          |
-|    `I`     | `rename` with the cursor placed at the beginning                     | `rename: \|foo.txt`          |
-|    `A`     | `rename` with the cursor placed at the end                           | `rename: foo.txt\|`          |
-|    `c`     | `rename` with the portion before the extension deleted               | `rename: \|.txt`             |
-|    `C`     | `rename` with the entire filename deleted                            | `rename: \|`                 |
-
-# Follow symlinks
-
-You can define a command to follow links:
-
-```shell
-cmd follow-link %{{
-  lf -remote "send $id select \"$(readlink -- "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
-}}
-map gL follow-link
-```
-
-# Create symlinks (soft / hard)
-
-Here's a config snippet that adds a soft / hard symlinking command and mapping:
-
-```shell
-# y (select for copy) and P to paste soft-link
-# d (select for cut) and P to paste hard-link
-cmd link %{{
-    set -- $(cat ~/.local/share/lf/files)
-    mode="$1"
-    shift
-    if [ "$#" -lt 1 ]; then
-        lf -remote "send $id echo no files to link"
-        exit
-    fi
-    case "$mode" in
-        # symbolically copy mode is indicating a soft link
-        copy) ln -sr -t . -- "$@";;
-        # while a move mode is indicating a hard link
-        move)
-            ln -t . -- "$@"
-            lf -remote "send clear"
-            ;;
-    esac
-}}
-map P :link
-```
-
-`P` is used for both soft and hard linking. The "cut" mode of files denotes a hard link, while a "copy" mode denotes a soft link.
 
 # Put lf in the background
 
@@ -787,8 +790,8 @@ cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-
 # Open with a specific application
 
 ```
-cmd open-with-gui &$@ $fx # opens asynchronously, intended for GUI applications
-cmd open-with-cli $$@ $fx # opens synchronously, intended for CLI/TUI applications
+cmd open-with-gui &"$@" $fx # opens asynchronously, intended for GUI applications
+cmd open-with-cli $"$@" $fx # opens synchronously, intended for CLI/TUI applications
 map O push :open-with-gui<space>
 map o push :open-with-cli<space>
 ```
@@ -802,6 +805,7 @@ cmd run-escaped %{{
   shift
   "$cmd" "$*"
 }}
+
 map \\ push :run-escaped<space>
 ```
 
