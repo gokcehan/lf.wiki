@@ -69,6 +69,80 @@ map a push :aj<space>
 
 Note that autojump relies on shell prompts to build and update its database, so it will only be updated when you run commands outside of lf or exit from `lfcd` function.
 
+# [fasd](https://github.com/clvv/fasd)
+
+fasd can be used to navigate directories:
+
+```shell
+cmd fasd_dir ${{
+    res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty)"
+    if [ -n "$res" ]; then
+        if [ -d "$res" ]; then
+            cmd="cd"
+        else
+            cmd="select"
+        fi
+        res="$(printf '%s' "$res" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+        lf -remote "send $id $cmd \"$res\""
+    fi
+}}
+
+map go :fasd_dir
+```
+
+# [fzf](https://github.com/junegunn/fzf)
+
+You can bind keys in lf to your usual fzf commands:
+
+```shell
+map f $$EDITOR $(fzf)
+```
+
+It is also possible to define commands with arguments to use with fzf:
+
+```shell
+cmd fzf $$EDITOR $(find . -name "$1" | fzf)
+map f push :fzf<space>
+```
+
+If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
+
+```shell
+cmd fzf_jump ${{
+    res="$(find . -maxdepth 1 | fzf --reverse --header="Jump to location")"
+    if [ -n "$res" ]; then
+        if [ -d "$res" ]; then
+            cmd="cd"
+        else
+            cmd="select"
+        fi
+        res="$(printf '%s' "$res" | sed 's/\\/\\\\/g;s/"/\\"/g')"
+        lf -remote "send $id $cmd \"$res\""
+    fi
+}}
+map <c-f> :fzf_jump
+```
+
+# [ripgrep](https://github.com/BurntSushi/ripgrep)
+
+Combining [fzf with ripgrep](https://github.com/junegunn/fzf#3-interactive-ripgrep-integration), you can interactively search in the contents of files under the current directory and select a file from the results:
+
+```shell
+cmd fzf_search ${{
+    cmd="rg --column --line-number --no-heading --color=always --smart-case"
+    fzf --ansi --disabled --layout=reverse --header="Search in files" --delimiter=: \
+        --bind="start:reload([ -n {q} ] && $cmd -- {q} || true)" \
+        --bind="change:reload([ -n {q} ] && $cmd -- {q} || true)" \
+        --bind='enter:become(lf -remote "send $id select \"$(printf "%s" {1} | sed '\''s/\\/\\\\/g;s/"/\\"/g'\'')\"")' \
+        --preview='cat -- {1}' # Use your favorite previewer here (bat, source-highlight, etc.), for example:
+        #--preview-window='+{2}-/2' \
+        #--preview='bat --color=always --highlight-line={2} -- {1}'
+        # Alternatively you can even use the same previewer you've configured for lf
+        #--preview='~/.config/lf/cleaner; ~/.config/lf/previewer {1} "$FZF_PREVIEW_COLUMNS" "$FZF_PREVIEW_LINES" "$FZF_PREVIEW_LEFT" "$FZF_PREVIEW_TOP"')"
+}}
+map gs :fzf_search
+```
+
 # [trash-cli](https://github.com/andreafrancia/trash-cli)
 
 trash-cli can be used as command line interface for [FreeDesktop.org Trash specification](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html). trash-cli already provides separate commands for trash operations (i.e. `trash-put`, `trash-empty`, `trash-list`, `trash-restore`, `trash-rm`) so you can simply map these commands to a key:
@@ -215,27 +289,6 @@ cmd on-select &{{
 }}
 ```
 
-# [fasd](https://github.com/clvv/fasd)
-
-fasd can be used to navigate directories:
-
-```shell
-cmd fasd_dir ${{
-    res="$(fasd -dl | grep -iv cache | fzf 2>/dev/tty)"
-    if [ -n "$res" ]; then
-        if [ -d "$res" ]; then
-            cmd="cd"
-        else
-            cmd="select"
-        fi
-        res="$(printf '%s' "$res" | sed 's/\\/\\\\/g;s/"/\\"/g')"
-        lf -remote "send $id $cmd \"$res\""
-    fi
-}}
-
-map go :fasd_dir
-```
-
 # [Git](https://git-scm.com)
 
 A couple of useful Git commands that can be run directly from LF if you're in a git project.
@@ -293,59 +346,6 @@ cmd on-cd &{{
 }}
 ```
 
-# [fzf](https://github.com/junegunn/fzf)
-
-You can bind keys in lf to your usual fzf commands:
-
-```shell
-map f $$EDITOR $(fzf)
-```
-
-It is also possible to define commands with arguments to use with fzf:
-
-```shell
-cmd fzf $$EDITOR $(find . -name "$1" | fzf)
-map f push :fzf<space>
-```
-
-If you want to jump to a file or directory in lf using fuzzy matching, you can utilize fzf for this purpose:
-
-```shell
-cmd fzf_jump ${{
-    res="$(find . -maxdepth 1 | fzf --reverse --header="Jump to location")"
-    if [ -n "$res" ]; then
-        if [ -d "$res" ]; then
-            cmd="cd"
-        else
-            cmd="select"
-        fi
-        res="$(printf '%s' "$res" | sed 's/\\/\\\\/g;s/"/\\"/g')"
-        lf -remote "send $id $cmd \"$res\""
-    fi
-}}
-map <c-f> :fzf_jump
-```
-
-# [ripgrep](https://github.com/BurntSushi/ripgrep)
-
-Combining [fzf with ripgrep](https://github.com/junegunn/fzf#3-interactive-ripgrep-integration), you can interactively search in the contents of files under the current directory and select a file from the results:
-
-```shell
-cmd fzf_search ${{
-    cmd="rg --column --line-number --no-heading --color=always --smart-case"
-    fzf --ansi --disabled --layout=reverse --header="Search in files" --delimiter=: \
-        --bind="start:reload([ -n {q} ] && $cmd -- {q} || true)" \
-        --bind="change:reload([ -n {q} ] && $cmd -- {q} || true)" \
-        --bind='enter:become(lf -remote "send $id select \"$(printf "%s" {1} | sed '\''s/\\/\\\\/g;s/"/\\"/g'\'')\"")' \
-        --preview='cat -- {1}' # Use your favorite previewer here (bat, source-highlight, etc.), for example:
-        #--preview-window='+{2}-/2' \
-        #--preview='bat --color=always --highlight-line={2} -- {1}'
-        # Alternatively you can even use the same previewer you've configured for lf
-        #--preview='~/.config/lf/cleaner; ~/.config/lf/previewer {1} "$FZF_PREVIEW_COLUMNS" "$FZF_PREVIEW_LINES" "$FZF_PREVIEW_LEFT" "$FZF_PREVIEW_TOP"')"
-}}
-map gs :fzf_search
-```
-
 # [sshfs](https://github.com/libfuse/sshfs)
 
 You can use `sshfs` to mount remote filesystems and then browse them in `lf`.
@@ -378,126 +378,6 @@ This also shows the speed and the ETA.
 cmd paste $cp-p --lf-paste "$id"
 ```
 
-# [archivemount](https://github.com/cybernoid/archivemount)
-
-`archivemount` can be used to browse archives like directories.
-To integrate `archivemount` with `lf`, define a mapping to invoke it on a selected archive file:
-
-```shell
-map am ${{
-    mntdir="$f.mnt"
-    mkdir -p -- "$mntdir"
-    archivemount "$f" "$mntdir"
-    lf -remote "send $id cd \"$(printf '%s' "$mntdir" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
-}}
-```
-
-To automatically unmount archives after exiting, it is necessary to invoke `lf` as a wrapper script. This is because archives cannot be unmounted while the user is currently inside them, which means that unmounting has to be performed after `lf` exits.
-
-```shell
-alias lf=lfwrapper
-
-lfwrapper() {
-    command lf "$@"
-
-    # cleanup
-    awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir; do
-        sanitized_input="$(printf "$mntdir")" # /etc/mtab uses octal representation of spaces (possible other symbols too), printf would convert octal representation, so that it can be used in the umount & rmdir commands.
-        umount "$sanitized_input"
-        rmdir "$sanitized_input"
-    done
-}
-```
-
-It is possible to integrate with `lfcd` as well. There is the possibility that the user might exit `lf` while inside an archive, in which case the destination can be set to the first existing parent directory.
-
-```shell
-lfcd() {
-    dir="$(lf -print-last-dir "$@")"
-    while ! cd "$dir" 2>/dev/null; do
-        dir="$(dirname -- "$dir")"
-    done
-}
-```
-
-# zsh file picker / directory changer
-
-This snippet adds a zsh key binding `Alt-k` that opens lf in a tmux split.
-Pressing `a` in lf adds the selected file(s) to the zsh command line as relative paths, `A` adds absolute paths. `.` changes the zsh directory.
-
-Add this to your `.zshrc`:
-
-```zsh
-_zlf() {
-    emulate -L zsh
-    local d=$(mktemp -d) || return 1
-    {
-        mkfifo -m 600 $d/fifo || return 1
-        tmux split -bf zsh -c "exec {ZLE_FIFO}>$d/fifo; export ZLE_FIFO; exec lf" || return 1
-        local fd
-        exec {fd}<$d/fifo
-        zle -Fw $fd _zlf_handler
-    } always {
-        rm -rf $d
-    }
-}
-zle -N _zlf
-bindkey '\ek' _zlf
-
-_zlf_handler() {
-    emulate -L zsh
-    local line
-    if ! read -r line <&$1; then
-        zle -F $1
-        exec {1}<&-
-        return 1
-    fi
-    eval $line
-    zle -R
-}
-zle -N _zlf_handler
-```
-
-If you don't use tmux, you can modify the command to open a terminal emulator window instead, but if it runs synchronously you need to add `&!` at the end to fork and disown the process.
-
-Finally, add this to `lfrc`:
-
-```zsh
-cmd zle-cd %printf 'cd %q && zle reset-prompt\n' "$PWD" >&$ZLE_FIFO
-
-cmd zle-insert-relative %{{
-    for f in $fx; do
-        printf 'LBUFFER+="${LBUFFER:+ }${(q)$(realpath %q --relative-to=$PWD)}"\n' "$f" >&$ZLE_FIFO
-    done
-}}
-
-cmd zle-insert-absolute %{{
-    for f in $fx; do
-        printf 'LBUFFER+="${LBUFFER:+ }%q"\n' "$f" >&$ZLE_FIFO
-    done
-}}
-
-cmd zle-init :{{
-    map . zle-cd
-    map a zle-insert-relative
-    map A zle-insert-absolute
-}}
-
-&[[ -n "$ZLE_FIFO" ]] && lf -remote "send $id zle-init"
-```
-
-## [ZSH Select with LF](https://github.com/chmouel/zsh-select-with-lf) plugin
-
-An alternative to this available as a plugin is located here: https://github.com/chmouel/zsh-select-with-lf
-
-# YouTube
-
-The following script allows you to use lf as a means to search, preview, and play videos hosted on YouTube:
-
-https://github.com/slavistan/lf-gadgets/tree/master/lf-yt
-
-Keep in mind, it requires a YouTube API key.
-
 # [QuickLook](https://github.com/QL-Win/QuickLook)
 
 On Windows, you can use QuickLook with lf to preview files just like with other file managers. Simply add
@@ -517,19 +397,6 @@ map <space> ${{
 
 then you can use <kbd>space</kbd> to preview any files. Notice that this mapping replaces the original function of <kbd>space</kbd>.
 
-# [lame](https://lame.sourceforge.io/)
-
-Convert audio files to mp3s using lame:
-
-```shell
-# convert to mp3 files using lame
-cmd mp3 ${{
-    set -f
-    outname="$(printf '%s' "$f" | cut -d. -f1)"
-    lame -V --preset standard $f "$outname.mp3"
-}}
-```
-
 # [Node.js](https://nodejs.org)
 
 Run `node` scripts in a directory
@@ -541,31 +408,25 @@ cmd node_script ${{
 }}
 ```
 
-# [7zip](https://www.7-zip.org/)
+# YouTube
 
-In Windows, you can easily integrate 7zip with lf as an archive extractor.
+The following script allows you to use lf as a means to search, preview, and play videos hosted on YouTube:
 
-In `lfrc`:
+https://github.com/slavistan/lf-gadgets/tree/master/lf-yt
 
-```
-cmd extract $%LOCALAPPDATA%/lf/extract.cmd %f%
-map x extract
-```
+Keep in mind, it requires a YouTube API key.
 
-Create a file named `extract.cmd` available to lf in your lf user settings:
+# [lame](https://lame.sourceforge.io/)
 
-```
-@ECHO OFF
-REM
-REM LF Archive Extract script
-REM
-REM Use 7zip for extractor
-REM
-REM Extract archive contents into destination folder
-REM with the same name as the archive file
-REM
+Convert audio files to mp3s using lame:
 
-7z x %1 -o%~n1 -y 1> %LOCALAPPDATA%\lf\extract.log 2>&1
+```shell
+# convert to mp3 files using lame
+cmd mp3 ${{
+    set -f
+    outname="$(printf '%s' "$f" | cut -d. -f1)"
+    lame -V --preset standard $f "$outname.mp3"
+}}
 ```
 
 # [FFmpeg](https://ffmpeg.org/)
@@ -692,6 +553,33 @@ cmd compressvideo ${{
 }}
 ```
 
+# [7zip](https://www.7-zip.org/)
+
+In Windows, you can easily integrate 7zip with lf as an archive extractor.
+
+In `lfrc`:
+
+```
+cmd extract $%LOCALAPPDATA%/lf/extract.cmd %f%
+map x extract
+```
+
+Create a file named `extract.cmd` available to lf in your lf user settings:
+
+```
+@ECHO OFF
+REM
+REM LF Archive Extract script
+REM
+REM Use 7zip for extractor
+REM
+REM Extract archive contents into destination folder
+REM with the same name as the archive file
+REM
+
+7z x %1 -o%~n1 -y 1> %LOCALAPPDATA%\lf\extract.log 2>&1
+```
+
 # [atool](https://www.nongnu.org/atool/)
 
 Atool works as a simple frontend for various compression tools and can be used as a simple extract solution for many formats:
@@ -723,6 +611,118 @@ In order to avoid displaying outdated file strucures after decrompressing archiv
 ```
 map a :extract; reload
 ```
+
+# [archivemount](https://github.com/cybernoid/archivemount)
+
+`archivemount` can be used to browse archives like directories.
+To integrate `archivemount` with `lf`, define a mapping to invoke it on a selected archive file:
+
+```shell
+map am ${{
+    mntdir="$f.mnt"
+    mkdir -p -- "$mntdir"
+    archivemount "$f" "$mntdir"
+    lf -remote "send $id cd \"$(printf '%s' "$mntdir" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+}}
+```
+
+To automatically unmount archives after exiting, it is necessary to invoke `lf` as a wrapper script. This is because archives cannot be unmounted while the user is currently inside them, which means that unmounting has to be performed after `lf` exits.
+
+```shell
+alias lf=lfwrapper
+
+lfwrapper() {
+    command lf "$@"
+
+    # cleanup
+    awk '$1 == "archivemount" { print $2 }' /etc/mtab | while read -r mntdir; do
+        sanitized_input="$(printf "$mntdir")" # /etc/mtab uses octal representation of spaces (possible other symbols too), printf would convert octal representation, so that it can be used in the umount & rmdir commands.
+        umount "$sanitized_input"
+        rmdir "$sanitized_input"
+    done
+}
+```
+
+It is possible to integrate with `lfcd` as well. There is the possibility that the user might exit `lf` while inside an archive, in which case the destination can be set to the first existing parent directory.
+
+```shell
+lfcd() {
+    dir="$(lf -print-last-dir "$@")"
+    while ! cd "$dir" 2>/dev/null; do
+        dir="$(dirname -- "$dir")"
+    done
+}
+```
+
+# zsh file picker / directory changer
+
+This snippet adds a zsh key binding `Alt-k` that opens lf in a tmux split.
+Pressing `a` in lf adds the selected file(s) to the zsh command line as relative paths, `A` adds absolute paths. `.` changes the zsh directory.
+
+Add this to your `.zshrc`:
+
+```zsh
+_zlf() {
+    emulate -L zsh
+    local d=$(mktemp -d) || return 1
+    {
+        mkfifo -m 600 $d/fifo || return 1
+        tmux split -bf zsh -c "exec {ZLE_FIFO}>$d/fifo; export ZLE_FIFO; exec lf" || return 1
+        local fd
+        exec {fd}<$d/fifo
+        zle -Fw $fd _zlf_handler
+    } always {
+        rm -rf $d
+    }
+}
+zle -N _zlf
+bindkey '\ek' _zlf
+
+_zlf_handler() {
+    emulate -L zsh
+    local line
+    if ! read -r line <&$1; then
+        zle -F $1
+        exec {1}<&-
+        return 1
+    fi
+    eval $line
+    zle -R
+}
+zle -N _zlf_handler
+```
+
+If you don't use tmux, you can modify the command to open a terminal emulator window instead, but if it runs synchronously you need to add `&!` at the end to fork and disown the process.
+
+Finally, add this to `lfrc`:
+
+```zsh
+cmd zle-cd %printf 'cd %q && zle reset-prompt\n' "$PWD" >&$ZLE_FIFO
+
+cmd zle-insert-relative %{{
+    for f in $fx; do
+        printf 'LBUFFER+="${LBUFFER:+ }${(q)$(realpath %q --relative-to=$PWD)}"\n' "$f" >&$ZLE_FIFO
+    done
+}}
+
+cmd zle-insert-absolute %{{
+    for f in $fx; do
+        printf 'LBUFFER+="${LBUFFER:+ }%q"\n' "$f" >&$ZLE_FIFO
+    done
+}}
+
+cmd zle-init :{{
+    map . zle-cd
+    map a zle-insert-relative
+    map A zle-insert-absolute
+}}
+
+&[[ -n "$ZLE_FIFO" ]] && lf -remote "send $id zle-init"
+```
+
+## [ZSH Select with LF](https://github.com/chmouel/zsh-select-with-lf) plugin
+
+An alternative to this available as a plugin is located here: https://github.com/chmouel/zsh-select-with-lf
 
 # [fish](https://fishshell.com/)
 
