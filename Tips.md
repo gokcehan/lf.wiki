@@ -767,6 +767,8 @@ cmd bulk-rename ${{
     rm -- "$old" "$new"
     lf -remote "send $id unselect"
 }}
+
+map R bulk-rename
 ```
 
 This command either works on selected files or non-hidden files in the current directory if you don't have any selection.
@@ -774,7 +776,7 @@ This command either works on selected files or non-hidden files in the current d
 Another very compact possibility which renames the selected items only with ``vidir`` is:
 
 ```
-map <f-2> $printf '%s\n' "$fx" | vidir -
+cmd bulk-rename $printf '%s\n' "$fx" | vidir -
 ```
 
 Or, if you want more features, such as support for cyclic renames (A -> B, B -> A,...), for creating missing folders, `git mv`, and with safeguards against deleting / overwriting files, and without annoying numbers before filenames - consider using [dmulholl/vimv](https://github.com/dmulholl/vimv).
@@ -782,38 +784,30 @@ Or, if you want more features, such as support for cyclic renames (A -> B, B -> 
 (same name as another vimv, but this one is more feature rich and written in rust, don't forget to read its `--help`).
 
 ```shell
-cmd bulkrename ${{
+cmd bulk-rename ${{
     vimv -- $(basename -a -- $fx)
-
-    lf -remote "send $id load"
-    lf -remote "send $id unselect"
+    lf -remote "send $id :load; unselect"
 }}
-
-map R bulkrename
 ```
 
 Another option is [qmv](https://www.nongnu.org/renameutils/):
 
 ```shell
-cmd bulkrename ${{
+cmd bulk-rename ${{
     clear
     qmv -d -- $fx
     lf -remote "send $id unselect"
 }}
-
-map R bulkrename
 ```
 
 Yet another option is [File::Name::Editor](https://codeberg.org/amano.kenji/raku-File-Name-Editor) written in the raku language.
 
 ```shell
-cmd bulkrename ${{
+cmd bulk-rename ${{
   clear
   file-name-editor --confirm $(basename -a -- $fx)
   lf -remote "send $id unselect"
 }}
-
-map R bulkrename
 ```
 
 # Executing commands
