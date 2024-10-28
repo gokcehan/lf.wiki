@@ -296,11 +296,11 @@ cmd select-files select-type f
 
 ```shell
 cmd goto-file &{{
-  if [ -n "$(find -mindepth 1 -maxdepth 1 -type d -print -quit)" ]; then
-    lf -remote "send $id :set dironly; bottom; set nodironly; down"
-  else
-    lf -remote "send $id top"
-  fi
+    if [ -n "$(find -mindepth 1 -maxdepth 1 -type d -print -quit)" ]; then
+        lf -remote "send $id :set dironly; bottom; set nodironly; down"
+    else
+        lf -remote "send $id top"
+    fi
 }}
 
 map M goto-file
@@ -561,12 +561,15 @@ The following command will set the file selection to the files specified in the 
 
 ```shell
 cmd select-buffer &{{
-  args="$(cat ~/.local/share/lf/files)"
-  set -- $args
-  shift
-  [ "$#" -eq 0 ] && exec lf -remote "send $id echoerr select-buffer: no files in copy/cut buffer"
-  files="$(printf '%s\0' "$@" | sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' | tr '\0' ' ')"
-  lf -remote "send $id :unselect; toggle $files"
+    args="$(cat ~/.local/share/lf/files)"
+    set -- $args
+    shift
+    if [ "$#" -eq 0 ]; then
+        lf -remote "send $id echoerr select-buffer: no files in copy/cut buffer"
+        exit
+    fi
+    files="$(printf '%s\0' "$@" | sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' | tr '\0' ' ')"
+    lf -remote "send $id :unselect; toggle $files"
 }}
 ```
 
@@ -734,7 +737,7 @@ cmd link %{{
     mode="$1"
     shift
     if [ "$#" -lt 1 ]; then
-        lf -remote "send $id echo no files to link"
+        lf -remote "send $id echoerr no files to link"
         exit
     fi
     case "$mode" in
