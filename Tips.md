@@ -946,6 +946,8 @@ Place this in your `lfrc`:
 cmd on-cd &{{
     printf '%s\n' "$PWD" >> ~/.local/share/lf/dir_history
 }}
+
+on-cd
 ```
 
 And this in your shell's `*rc` file:
