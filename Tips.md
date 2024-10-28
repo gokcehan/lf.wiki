@@ -822,9 +822,11 @@ map R bulkrename
 
 ```
 cmd open-with-gui &"$@" $fx # opens asynchronously, intended for GUI applications
-cmd open-with-cli $"$@" $fx # opens synchronously, intended for CLI/TUI applications
+cmd open-with-tui $"$@" $fx # opens synchronously, intended for TUI applications
+cmd open-with-cli %"$@" $fx # opens synchronously and prints to the bottom statline, intended for CLI applications
 map O push :open-with-gui<space>
-map o push :open-with-cli<space>
+map o push :open-with-tui<space>
+map <c-o> push :open-with-cli<space>
 ```
 
 ## Run a command with spaces escaped
