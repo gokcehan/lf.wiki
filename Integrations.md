@@ -58,6 +58,17 @@ cmd on-cd &{{
 }}
 ```
 
+# [autojump](https://github.com/wting/autojump)
+
+autojump can be used to jump to a directory in lf that contains a given string:
+
+```shell
+cmd aj %lf -remote "send $id cd \"$(autojump "$1" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+map a push :aj<space>
+```
+
+Note that autojump relies on shell prompts to build and update its database, so it will only be updated when you run commands outside of lf or exit from `lfcd` function.
+
 # [trash-cli](https://github.com/andreafrancia/trash-cli)
 
 trash-cli can be used as command line interface for [FreeDesktop.org Trash specification](https://specifications.freedesktop.org/trash-spec/trashspec-latest.html). trash-cli already provides separate commands for trash operations (i.e. `trash-put`, `trash-empty`, `trash-list`, `trash-restore`, `trash-rm`) so you can simply map these commands to a key:
@@ -124,17 +135,6 @@ cmd trash-restore %{{
     printf ' %s' $(basename -a -- $fx)
 }}
 ```
-
-# [autojump](https://github.com/wting/autojump)
-
-autojump can be used to jump to a directory in lf that contains a given string:
-
-```shell
-cmd aj %lf -remote "send $id cd \"$(autojump "$1" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
-map a push :aj<space>
-```
-
-Note that autojump relies on shell prompts to build and update its database, so it will only be updated when you run commands outside of lf or exit from `lfcd` function.
 
 # [D-Bus](https://www.freedesktop.org/wiki/Specifications/file-manager-interface/)
 
