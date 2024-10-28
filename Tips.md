@@ -561,14 +561,11 @@ The following command will set the file selection to the files specified in the 
 
 ```shell
 cmd select-buffer &{{
-    args="$(cat ~/.local/share/lf/files)"
-    set -- $args
-    shift
-    if [ "$#" -eq 0 ]; then
+    files="$(sed -n 's/\\/\\\\/g;s/"/\\"/g;s/^/"/;s/$/"/;2,$p' ~/.local/share/lf/files | tr '\n' ' ')"
+    if [ -z "$files" ]; then
         lf -remote "send $id echoerr select-buffer: no files in copy/cut buffer"
         exit
     fi
-    files="$(printf '%s\0' "$@" | sed -z 's/\\/\\\\/g;s/"/\\"/g;s/\n/\\n/g;s/^/"/;s/$/"/' | tr '\0' ' ')"
     lf -remote "send $id :unselect; toggle $files"
 }}
 ```
