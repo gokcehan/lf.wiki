@@ -573,7 +573,7 @@ cmd select-buffer &{{
 }}
 ```
 
-After running this command, you can modify the selection the usual way, and finally issue either `d` or `y` again. This can be used as an alternative to ranger's `da`, `dr`, and `dt` keybinds (and the section above).
+After running this command, you can modify the selection the usual way, and finally issue either `d` or `y` again. This can be used as an alternative to ranger's `da`, `dr`, and `dt` keybinds (and the section above). You can also this to switch from move to copy or vice versa.
 
 # File operations
 
