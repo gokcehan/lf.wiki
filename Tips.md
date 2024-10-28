@@ -804,9 +804,9 @@ Yet another option is [File::Name::Editor](https://codeberg.org/amano.kenji/raku
 
 ```shell
 cmd bulk-rename ${{
-  clear
-  file-name-editor --confirm $(basename -a -- $fx)
-  lf -remote "send $id unselect"
+    clear
+    file-name-editor --confirm $(basename -a -- $fx)
+    lf -remote "send $id unselect"
 }}
 ```
 
