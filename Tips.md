@@ -1,9 +1,6 @@
-Most of the following tips assume that `ifs` option is set to `"\n"` and `shell` option is set to a POSIX compatible shell. You may need to adjust these to your setup accordingly.
-
-> [!TIP]
-> For shell scripting, you can use https://shellcheck.net/ to check for common errors.
-> - Use a shebang of `#!/bin/sh` for POSIX `sh` scripts.
-> - Use a shebang of `#!/bin/bash` for `bash` scripts.
+> [!NOTE]
+> The following tips assume that the `ifs` option is set to `"\n"`, the `shell` option is set to a POSIX compatible shell, and the `XDG_DATA_HOME` environment variable is either unset or set to `~/.local/share`.
+> You may need to adjust these to your setup accordingly.
 
 > [!NOTE]
 > Because of the nature of `lf -remote`, in many of the examples below `sed` is used as a means of escaping special characters.
@@ -20,6 +17,11 @@ Most of the following tips assume that `ifs` option is set to `"\n"` and `shell`
 > This has the advantage (over the command used in many of the examples) of correctly escaping newlines and automatically adding quotes around the given argument.
 > This was omitted from the `sed` commands below for the sake of brevity.
 > If, for whatever reason, you have filenames containing newlines on your system (unlikely but possible), consider using the above script.
+
+> [!TIP]
+> For shell scripting, you can use https://shellcheck.net/ to check for common errors.
+> - Use a shebang of `#!/bin/sh` for POSIX `sh` scripts.
+> - Use a shebang of `#!/bin/bash` for `bash` scripts.
 
 # Configuration
 
@@ -940,26 +942,25 @@ map Q quit-and-cd
 
 Then you just run `lf` normally and quit with `q` or `Q`.
 
-## Start a shell in the last directory lf visited
+## Start your shell in the last directory lf visited
 
-Place this into your shell's `*rc` file:
+Place this in your `lfrc`:
 
-```shell
-lastdir="$(tail -n 1 $HOME/.local/share/lf/dir_history)"
-if [ -d "$lastdir" ]; then
-    cd "$lastdir"
-else
-    cd "$OLDPWD"
-fi
+```
+cmd on-cd &{{
+    printf '%s\n' "$PWD" >> ~/.local/share/lf/dir_history
+}}
 ```
 
-This will simply enter the last directory that any instance of lf entered in (if it exists).
+And this in your shell's `*rc` file:
 
-> [!NOTE]
-> `XDG_DATA_HOME` defaults to `$HOME/.local/share/` or `~/.local/share/`. Replace it with either if `XDG_DATA_HOME` isn't set in your shell.
+```shell
+lastdir="$(tail -n1 ~/.local/share/lf/dir_history)"
+[ -d "$lastdir" ] && cd "$lastdir"
+```
 
 > [!WARNING]
-> This will always enter the last directory provided by lf, so changing the directory with anything other than lf (e.g. `cd`) will omit your shell's CWD!
+> This will always enter the last directory provided by lf, so changing the directory with anything other than lf (e.g. `cd`) will not affect your shell's CWD.
 
 ## Show the current directory in the window title
 
