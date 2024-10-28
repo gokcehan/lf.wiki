@@ -292,7 +292,7 @@ cmd select-dirs select-type d
 cmd select-files select-type f
 ```
 
-## Go to the first file in a directory
+## Go to the first file in the current directory
 
 ```shell
 cmd goto-file &{{
