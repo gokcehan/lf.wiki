@@ -712,6 +712,8 @@ cmd link %{{
 map P :link
 ```
 
+`P` is used for both symbolic and hard linking. The "cut" mode of files denotes a hard link, while a "copy" mode denotes a symlink.
+
 ## Enhancing the `rename` command
 
 Since [#1162](https://github.com/gokcehan/lf/pull/1162), `lf` by default places the cursor right before the extension when renaming a file. However you can add additional bindings for other renaming schemes with the following config:
@@ -813,8 +815,6 @@ cmd bulkrename ${{
 
 map R bulkrename
 ```
-
-`P` is used for both soft and hard linking. The "cut" mode of files denotes a hard link, while a "copy" mode denotes a soft link.
 
 # Executing commands
 
