@@ -898,7 +898,7 @@ Here's an alternative implementation of `yank-basename-without-extension` which 
 cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-1 | xclip -i -selection clipboard
 ```
 
-> [!NOTE]
+> [!TIP]
 > Substitute `xclip` for your clipboard manager of choice (e.g. `xsel -ib`, `wl-copy` or even `pbcoby` for Mac OSX).
 
 ## cd to the current directory on quit
