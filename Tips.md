@@ -376,6 +376,51 @@ cmd paste %{{
 }}
 ```
 
+The following snippet has the additional advantage of gracefully handling name collisions, and falling back onto lf's native `:paste` when CoW isn't available (so that the progress printout is kept).
+
+```shell
+cmd paste-cow &{{
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+    case "$mode" in
+        copy)
+            first="true"
+            for file in "$@"; do
+                name="$(basename -- "$file")"
+                orig="$name"
+
+                count="0"
+                while [ -e "$name" ]; do
+                    name="$orig.~$((count += 1))~"
+                done
+
+                # Use -n instead of --update=none-fail for now (in case of TOCTOU)
+                # Upstream bug: https://bugs.gnu.org/70727
+                # The fix is unreleased as of writing
+                if ! out="$(cp -an --reflink=always -- "$file" "./$name" 2>&1)"; then
+                    if [ -n "$first" ]; then
+                        # It's only safe to fallback to lf's own paste on the first iteration
+                        lf -remote "send $id paste"
+                    elif [ -n "$out" ]; then
+                        lf -remote "send $id echoerr \"$(printf '%s' "$out" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+                    else
+                        lf -remote "send $id echoerr cp: failed"
+                    fi
+                    exit
+                fi
+                first=""
+            done
+            lf -remote "send $id echo \"\\033[0;32mCopied successfully (reflinked)\\033[0m\""
+            ;;
+        move) lf -remote "send $id paste";;
+    esac
+}}
+
+# use a different command name no avoid shadowing :paste
+map p paste-cow
+```
+
 ## Make backups when copying or moving
 
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
@@ -1076,7 +1121,7 @@ bind v split-window -h -c '#{?pane_path,#{pane_path},#{pane_current_path}}'
 bind s split-window -v -c '#{?pane_path,#{pane_path},#{pane_current_path}}'
 ```
 
-## Put lf in the background
+## Put lf into the background
 
 You might be missing the possibility to put the `lf` job into the background with the default `ctrl` and `z` keys.
 
