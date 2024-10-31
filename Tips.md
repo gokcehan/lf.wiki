@@ -376,7 +376,7 @@ cmd paste %{{
 }}
 ```
 
-The following snippet has the additional advantage of gracefully handling name collisions, and falling back onto lf's native `:paste` when CoW isn't available (so that the progress printout is kept).
+The following snippet has the additional advantage of handling name collisions, and gracefully falling back onto lf's native `:paste` when CoW isn't available (so that the progress printout is kept).
 
 ```shell
 cmd paste-cow &{{
