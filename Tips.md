@@ -421,6 +421,44 @@ cmd paste-cow &{{
 map p paste-cow
 ```
 
+Here's yet another version which will selectively fallback to lf's native `:paste` command on a file-by-file basis:
+
+```shell
+cmd paste-cow &{{
+    set -- $(cat ~/.local/share/lf/files)
+    mode="$1"
+    shift
+    case "$mode" in
+        copy)
+            fallback=""
+            printf 'copy\n' > ~/.local/share/lf/files
+            for file in "$@"; do
+                name="$(basename -- "$file")"
+                orig="$name"
+
+                count="0"
+                while [ -e "$name" ]; do
+                    name="$orig.~$((count += 1))~"
+                done
+
+                if ! out="$(cp -an --reflink=always -- "$file" "./$name" 2>&1)"; then
+                    fallback="true"
+                    printf '%s\n' "$file" >> ~/.local/share/lf/files
+                    # this line may spam your screen, if so comment it out
+                    [ -n "$out" ] && lf -remote "send $id echoerr \"$(printf '%s' "$out" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+                fi
+            done
+            if [ -n "$fallback" ]; then
+                lf -remote "send $id :sync; paste; clear"
+            else
+                lf -remote "send $id echo \"\\033[0;32mCopied successfully (reflinked)\\033[0m\""
+            fi
+            ;;
+        move) lf -remote "send $id paste";;
+    esac
+}}
+```
+
 ## Make backups when copying or moving
 
 Unfortunately POSIX `cp` and `mv` commands do not define an option to backup existing files, but if you have the GNU implementation, you can define a custom `paste` command to use `--backup` option with these commands:
