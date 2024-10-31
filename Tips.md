@@ -385,6 +385,11 @@ cmd paste-cow &{{
     shift
     case "$mode" in
         copy)
+            if [ "$#" -eq 0 ]; then
+                lf -remote "send $id echoerr paste-cow: no file in copy/cut buffer"
+                exit
+            fi
+
             first="true"
             for file in "$@"; do
                 name="$(basename -- "$file")"
@@ -411,6 +416,7 @@ cmd paste-cow &{{
                 fi
                 first=""
             done
+
             lf -remote "send $id echo \"\\033[0;32mCopied successfully (reflinked)\\033[0m\""
             ;;
         move) lf -remote "send $id paste";;
@@ -430,6 +436,11 @@ cmd paste-cow &{{
     shift
     case "$mode" in
         copy)
+            if [ "$#" -eq 0 ]; then
+                lf -remote "send $id echoerr paste-cow: no file in copy/cut buffer"
+                exit
+            fi
+
             fallback=""
             printf 'copy\n' > ~/.local/share/lf/files
             for file in "$@"; do
@@ -448,10 +459,11 @@ cmd paste-cow &{{
                     [ -n "$out" ] && lf -remote "send $id echoerr \"$(printf '%s' "$out" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
                 fi
             done
+
             if [ -n "$fallback" ]; then
                 lf -remote "send $id :sync; paste; clear"
             else
-                lf -remote "send $id echo \"\\033[0;32mCopied successfully (reflinked)\\033[0m\""
+                lf -remote "send $id :clear; echo \"\\033[0;32mCopied successfully (reflinked)\\033[0m\""
             fi
             ;;
         move) lf -remote "send $id paste";;
