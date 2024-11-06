@@ -423,7 +423,7 @@ cmd paste-cow &{{
     esac
 }}
 
-# use a different command name no avoid shadowing :paste
+# use a different command name to avoid shadowing :paste
 map p paste-cow
 ```
 
