@@ -24,6 +24,22 @@ If `lf` crashes, it will not restore the terminal settings, resulting in the pri
 lf 2> /path/to/lf.err
 ```
 
+## Displaying current settings
+
+The values of each option are exported as environment variables in the form `lf_<option>`. These can be displayed using the following command:
+
+```
+$env | grep ^lf_ | sort | less
+```
+
+This can also be saved as a command in the config file:
+
+```
+cmd settings ${{
+    env | grep ^lf_ | sort | $PAGER
+}}
+```
+
 # Known issues
 
 ## There is CJK text residue on Windows
