@@ -29,7 +29,7 @@ lf 2> /path/to/lf.err
 The values of each option are exported as environment variables in the form `lf_<option>`. These can be displayed using the following command:
 
 ```
-$env | grep ^lf_ | sort | less
+$env | grep ^lf_ | sort | $PAGER
 ```
 
 This can also be saved as a command in the config file:
