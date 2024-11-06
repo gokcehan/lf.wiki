@@ -675,8 +675,7 @@ cmd select-buffer &{{
         lf -remote "send $id echoerr select-buffer: no file in copy/cut buffer"
         exit
     fi
-    set -- "$@" $fs
-    files="$(printf '%s\n' "$@" | sort -u | sed 's/\\/\\\\/g;s/"/\\"/g;s/^/"/;s/$/"/' | tr '\n' ' ')"
+    files="$(printf '%s\n' "$@" $fs | sort -u | sed 's/\\/\\\\/g;s/"/\\"/g;s/^/"/;s/$/"/' | tr '\n' ' ')"
     lf -remote "send $id :unselect; toggle $files"
 }}
 ```
