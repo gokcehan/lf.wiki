@@ -665,6 +665,22 @@ cmd select-buffer &{{
 }}
 ```
 
+Use this version if you want to add to the current selection instead of entirely replacing it:
+
+```shell
+cmd select-buffer &{{
+    set -- $(cat ~/.local/share/lf/files)
+    shift
+    if [ "$#" -eq 0 ]; then
+        lf -remote "send $id echoerr select-buffer: no file in copy/cut buffer"
+        exit
+    fi
+    set -- "$@" $fs
+    files="$(printf '%s\n' "$@" | sort -u | sed 's/\\/\\\\/g;s/"/\\"/g;s/^/"/;s/$/"/' | tr '\n' ' ')"
+    lf -remote "send $id :unselect; toggle $files"
+}}
+```
+
 After running this command, you can modify the selection the usual way, and finally issue either `d` or `y` again. This can be used as an alternative to ranger's `da`, `dr`, and `dt` keybinds (and the section above). You can also this to switch from move to copy or vice versa.
 
 # File operations
