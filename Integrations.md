@@ -138,7 +138,7 @@ cmd fzf_search ${{
         #--preview-window='+{2}-/2' \
         #--preview='bat --color=always --highlight-line={2} -- {1}'
         # Alternatively you can even use the same previewer you've configured for lf
-        #--preview='~/.config/lf/cleaner; ~/.config/lf/previewer {1} "$FZF_PREVIEW_COLUMNS" "$FZF_PREVIEW_LINES" "$FZF_PREVIEW_LEFT" "$FZF_PREVIEW_TOP"')"
+        #--preview='~/.config/lf/cleaner; ~/.config/lf/previewer {1} "$FZF_PREVIEW_COLUMNS" "$FZF_PREVIEW_LINES" "$FZF_PREVIEW_LEFT" "$FZF_PREVIEW_TOP"'
 }}
 map gs :fzf_search
 ```
