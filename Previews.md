@@ -139,7 +139,7 @@ The cleaner script is `~/.config/lf/cleaner`:
 
 ```sh
 #!/bin/sh
-exec kitty +kitten icat --clear --stdin no --silent --transfer-mode file </dev/null >/dev/tty
+exec kitten icat --clear --stdin no --transfer-mode file </dev/null >/dev/tty
 ```
 
 And the previewer is `~/.config/lf/previewer`:
@@ -147,7 +147,7 @@ And the previewer is `~/.config/lf/previewer`:
 ```sh
 #!/bin/sh
 draw() {
-  kitty +kitten icat --silent --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
+  kitten icat --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
   exit 1
 }
 
