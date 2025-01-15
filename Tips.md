@@ -225,6 +225,37 @@ map zp toggle-preview
 > [!NOTE]
 > The order of commands can matter. For example, `preview` cannot be enabled if `ratios` contains only a single number, so if `ratios` is currently set to `1`, then you must use `set ratios 1:1; set preview true` instead of `set preview true; set ratios 1:1`.
 
+## Switching between different types of previews
+
+Sometimes you want to have more than one way to display the preview for a file, and also be able to switch between them dynamically. The following example uses a user-defined variable to toggle between text view and hex view:
+
+`lfrc`:
+
+```shell
+cmd toggle_hex_view &{{
+    # reload is used to clear any previews that have been cached
+    if [ "$lf_user_hex_view" != true ]; then
+        lf -remote "send $id :set user_hex_view true; reload"
+    else
+        lf -remote "send $id :set user_hex_view false; reload"
+    fi
+}}
+
+map X toggle_hex_view
+```
+
+`previewer` script:
+
+```shell
+#!/bin/sh
+
+if [ "$lf_user_hex_view" = true ]; then
+    hexdump -C "$1"
+else
+    cat "$1"
+fi
+```
+
 ## Changing the preview directory cursor
 
 Since release r29, `lf` defaults to using an underline for the cursor in the preview pane, in order to distinguish it from the active cursor.
