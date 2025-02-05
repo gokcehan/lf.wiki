@@ -40,7 +40,7 @@ export OPENER='rifle'
 Alternatively you can configure the file opener in lf by changing the open command in your lfrc file:
 
 ```
-cmd open $set -f; rifle -p 0 "$fx"
+cmd open $set -f; rifle -p 0 $fx
 ```
 
 You can also list all possible ways to open a file with a command/mapping as follows:
@@ -65,7 +65,7 @@ Also note that the example mapping overwrites the default `r` binding for `renam
 By default, the delete command is not enabled in lf, so we need to add it if we want to remove files or move it to the trash. One of the cool projects I found while experimenting with lf was trash-cli and how easy it integrates into lf:
 
 
-	cmd trash %trash-put "$fx"
+	cmd trash %trash-put $fx
 	map D trash
 
 
