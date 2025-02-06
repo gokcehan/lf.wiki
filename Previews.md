@@ -126,7 +126,7 @@ More extensive examples are available at the following repositories:
 
 ### With Kitty and Pistol
 
-The following setup will use [kitty](https://sw.kovidgoyal.net/kitty/) to display images, and fall back to [pistol](https://github.com/doronbehar/pistol) for everything else. Other terminals like [wezterm](https://github.com/wez/wezterm) and Konsole also implement Kitty's image protocol, so those can be substituted if desired.
+The following setup will use [kitty](https://sw.kovidgoyal.net/kitty/) to display images, and fall back to [pistol](https://github.com/doronbehar/pistol) for everything else. Other terminals like [wezterm](https://github.com/wez/wezterm), Konsole, and Ghostty also implement Kitty's image protocol, so those can be substituted if desired.
 
 As usual, we'll specify a previewer and a cleaner in `~/.config/lf/lfrc`:
 
@@ -139,7 +139,7 @@ The cleaner script is `~/.config/lf/cleaner`:
 
 ```sh
 #!/bin/sh
-exec kitten icat --clear --stdin no --transfer-mode file </dev/null >/dev/tty
+exec kitten icat --clear --stdin no --transfer-mode memory </dev/null >/dev/tty
 ```
 
 And the previewer is `~/.config/lf/previewer`:
@@ -147,7 +147,7 @@ And the previewer is `~/.config/lf/previewer`:
 ```sh
 #!/bin/sh
 draw() {
-  kitten icat --stdin no --transfer-mode file --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
+  kitten icat --stdin no --transfer-mode memory --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
   exit 1
 }
 
