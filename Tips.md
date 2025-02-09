@@ -1075,48 +1075,26 @@ cmd yank-basename-without-extension &basename -a -- $fx | cut -d. -f1 | head -c-
 > [!TIP]
 > Substitute `xclip` for your clipboard manager of choice (e.g. `xsel -ib`, `wl-copy` or even `pbcoby` for Mac OSX).
 
-## cd to the current directory on quit
+## Quit without changing directories when using `lfcd`
 
-`lf` provides a function `lfcd` to cd into `lf` current directory on quit.
+`lf` provides a function `lfcd` to change to the current `lf` directory upon quitting.
 
-This implies you must execute either `lf` or `lfcd` and cannot change your mind about whether to cd to the current directory on quit after running one or the other.
-
-Following allows to quit `lf` normally using `q` hotkey or cd to current directory on quit using `Q` hotkey.
-
-Create script `lf.bash` in your `~/.config/lf` directory with following contents:
+To quit without changing the directory, you can add a keybinding which makes `lf` change back to the original directory just before quitting:
 
 ```shell
-lf() {
-    export LF_CD_FILE="/var/tmp/.lfcd-$$"
-    command lf "$@"
-    if [ -s "$LF_CD_FILE" ]; then
-        local DIR="$(realpath -- "$(cat -- "$LF_CD_FILE")")"
-        if [ "$DIR" != "$PWD" ]; then
-            printf 'cd to %s\n' "$DIR"
-            cd "$DIR"
-        fi
-        rm "$LF_CD_FILE"
-    fi
-    unset LF_CD_FILE
-}
+map Q %lf -remote "send $id :cd \"$OLDPWD\"; quit"
 ```
 
-Source this file in your `.bashrc`:
-
-`source ~/.config/lf/lf.bash`
-
-Then add following to your `lfrc` config file:
+If you use `zsh`, `$OLDPWD` cannot be used as it is set automatically by the shell, but it is possible to work around this by using a user-defined variable:
 
 ```shell
-cmd quit-and-cd &{{
-    pwd > "$LF_CD_FILE"
-    lf -remote "send $id quit"
-}}
+set shell zsh
 
-map Q quit-and-cd
+map Q %lf -remote "send $id :cd \"$lf_user_OLDPWD\"; quit"
+
+# set $lf_user_OLDPWD upon startup
+&lf -remote "send $id set user_OLDPWD \"$PWD\""
 ```
-
-Then you just run `lf` normally and quit with `q` or `Q`.
 
 ## Start your shell in the last directory lf visited
 
