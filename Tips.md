@@ -192,19 +192,29 @@ This has the advantage of not needing to modify your main lf configuration.
 
 ## Dynamically set number of columns
 
-You can configure the `on-redraw` hook command to set the number of columns based on the current terminal width:
+You can configure the `on-redraw` hook command to set the number of columns based on the current terminal width.
+
+This is best done inside `on-init`, so that the `lf -remote` commands happen after the server is initialized:
 
 ```shell
-cmd on-redraw %{{
-    if [ "$lf_width" -le 80 ]; then
-        lf -remote "send $id set ratios 1:2"
-    elif [ "$lf_width" -le 160 ]; then
-        lf -remote "send $id set ratios 1:2:3"
-    else
-        lf -remote "send $id set ratios 1:2:3:5"
-    fi
+cmd on-init %{{
+    cmd on-redraw %{{
+        if [ "$lf_width" -le 80 ]; then
+            lf -remote "send $id set ratios 1:2"
+        elif [ "$lf_width" -le 160 ]; then
+            lf -remote "send $id set ratios 1:2:3"
+        else
+            lf -remote "send $id set ratios 1:2:3:5"
+        fi
+    }}
+
+    on-redraw
 }}
 ```
+
+This might result in a delay before the first redraw if `lf` is started without an `lf` server already running.
+If this is unpleasant to you, consider using `set noautoquit` to ensure this problem only occurs once per reboot.
+See also [this issue](https://github.com/gokcehan/lf/issues/1916#issuecomment-2655081447) for potential discussion.
 
 ## Toggling the preview column
 
