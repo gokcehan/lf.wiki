@@ -197,7 +197,7 @@ You can configure the `on-redraw` hook command to set the number of columns base
 This is best done inside `on-init`, so that the `lf -remote` commands happen after the server is initialized:
 
 ```shell
-cmd on-init %{{
+cmd on-init :{{
     cmd on-redraw %{{
         if [ "$lf_width" -le 80 ]; then
             lf -remote "send $id set ratios 1:2"
