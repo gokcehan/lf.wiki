@@ -213,7 +213,8 @@ cmd on-init :{{
 ```
 
 This might result in a very brief delay before the first redraw if `lf` is started without an `lf` server already running.
-If this is unpleasant to you, consider starting the server beforehand as part of your system startup/login and `set autoquit false`.
+If this is unpleasant to you, consider `set autoquit false`.
+If this problem happening even just once per reboot is too much, consider also starting the server beforehand as part of your system startup/login.
 See also [this issue](https://github.com/gokcehan/lf/issues/1916#issuecomment-2655081447) for potential discussion.
 
 ## Toggling the preview column
