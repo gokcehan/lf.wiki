@@ -363,6 +363,7 @@ There are a number of vim plugins providing more features which can be used in g
 `lfrc` syntax highlighting:
 
 * [lf-vim](https://github.com/andis-sprinkis/lf-vim)
+  * Now part of Vim (9.1.0778 and newer) and Neovim (0.11 and newer).
 
 Here are some that aren't specific to lf:
 * [vim-floaterm](https://github.com/voldikss/vim-floaterm#use-as-a-ranger-plugin) (uses nvim's floating window)
