@@ -334,6 +334,66 @@ cmd select-dirs select-type d
 cmd select-files select-type f
 ```
 
+## Select files matching recursive glob
+
+Although there is a builtin `glob-select` command which can select files matching a glob pattern, it can only select files in the current directory and does not handle recursive globs. However it is possible to write a custom command to do this, which passes the glob pattern to the shell for evaluation:
+
+For `sh`:
+
+```sh
+cmd select-glob &{{
+    select_glob() {
+        files="$(printf '%s\0' "$@" | sed 's/ /\\ /g;s/\x00/ /g')"
+        lf -remote "send $id :unselect; toggle $files"
+    }
+
+    [ "$#" -eq 1 ] || exit
+
+    # recursive glob and failglob are not supported in POSIX sh
+    select_glob $1
+}}
+```
+
+For `bash`:
+
+```sh
+cmd select-glob &{{
+    select_glob() {
+        files="$(printf '%s\0' "$@" | sed 's/ /\\ /g;s/\x00/ /g')"
+        lf -remote "send $id :unselect; toggle $files"
+    }
+
+    [ "$#" -eq 1 ] || exit
+
+    # enable recursive glob and failglob
+    shopt -s globstar failglob
+
+    select_glob $1
+}}
+
+set shell zsh
+```
+
+For `zsh`:
+
+```sh
+cmd select-glob &{{
+    select_glob() {
+        files="$(printf '%s\0' "$@" | sed 's/ /\\ /g;s/\x00/ /g')"
+        lf -remote "send $id :unselect; toggle $files"
+    }
+
+    [ "$#" -eq 1 ] || exit
+
+    # recursive glob and failglob are enabled by default in zsh
+
+    # use `$~1` instead of `$1` to expand glob
+    select_glob $~1
+}}
+```
+
+For example, run `:select-glob **/*.txt` to select all `.txt` files recursively.
+
 ## Go to the first file in the current directory
 
 ```shell
