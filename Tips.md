@@ -1301,6 +1301,37 @@ cmd pager ${{
 
 This will run the `$PAGER` when the cursor is on the file or run `tree` in `$PAGER` if it's a directory.
 
+## Scrollable previews
+
+This can be done by storing the preview offset as a user-defined variable and then using it in the `previewer` script:
+
+`lfrc`:
+
+```sh
+cmd on-select set user_preview_offset 1
+
+# `set preview true` is a hack used to reload the preview
+cmd scroll-preview &{{
+    offset=$((lf_user_preview_offset + $1))
+    [ $offset -lt 1 ] && offset=1
+    lf -remote "send $id :set user_preview_offset $offset; set preview true"
+}}
+
+map <a-j> scroll-preview 1
+map <a-k> scroll-preview -1
+```
+
+`previewer` script:
+
+```sh
+#!/bin/sh
+
+tail -n "+$lf_user_preview_offset" "$1"
+exit 1
+```
+
+Note that the `exit 1` is required for the `previewer` script, otherwise the output will be cached and the `previewer` script will not run again when the preview offset is changed. Although this example is used for previewing text files, the preview offset is actually an abstract value and is applicable to other types of files - for example it can represent the page of a PDF file, or the timestamp of a video.
+
 ## Warn about nested instances
 
 Add the following to your `lfrc` to show a warning on startup if `lf` is running as a nested instance:
