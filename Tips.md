@@ -1205,34 +1205,33 @@ However, it's not a standard, so it doesn't work in some terminals. It is confir
 printf '\033]30;%s\007' "$PWD"
 ```
 
-We can use this in lf via special `on-cd` command, which runs when directory is changed.
+We can use this in `lf` via special `on-cd` command, which runs when directory is changed.
 
 ```shell
-# '&' commands run silently in background (which is what we want here),
-# but are not connected to stdout.
-# To make sure our escape sequence still reaches stdout we pipe it to /dev/tty
-cmd on-cd &printf '\033]0;%s\007' "$PWD" > /dev/tty
+cmd on-cd &{{
+    lf -remote "send $id tty-write \"\033]0;$PWD\007\""
+}}
 
 # also run at startup
 on-cd
 ```
 
-If you want to show `~` instead of `/home/username`, change the printf line to
+If you want to show `~` instead of `/home/username`, change the `tty-write` call to
 
 ```shell
-printf '\033]0;%s\007' "${PWD/#$HOME/\~}" > /dev/tty
+lf -remote "send $id tty-write \"\033]0;${PWD/#$HOME/\~}\007\""
 ```
 
 Or to strictly match POSIX standard (compatible with more shells):
 
 ```shell
-printf '\033]0;%s\007' "$(pwd | sed "s|^$HOME|~|")" > /dev/tty
+lf -remote "send $id tty-write \"\033]0;$(pwd | sed "s|^$HOME|~|")\007\""
 ```
 
 It might also be useful to show a program name.
 
 ```shell
-printf '\033]0;lf - %s\007' "${PWD/#$HOME/\~}" > /dev/tty
+lf -remote "send $id tty-write \"\033]0;lf - ${PWD/#$HOME/\~}\007\""
 ```
 
 <details>
@@ -1249,10 +1248,10 @@ printf '\033]0;lf - %s\007' "${PWD/#$HOME/\~}" > /dev/tty
 
 ```shell
 # set pane_path when changing directory
-cmd on-cd &printf '\033]7;file://%s\033\\' "$PWD" > /dev/tty
+cmd on-cd &lf -remote "send $id tty-write \"\033]7;file://$PWD\033\\\""
 
 # unset pane_path when quitting
-cmd on-quit &printf '\033]7;\033\\' > /dev/tty
+cmd on-quit tty-write "\033]7;\033\\"
 
 # trigger on-cd upon startup
 on-cd
