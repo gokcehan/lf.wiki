@@ -1205,7 +1205,7 @@ However, it's not a standard, so it doesn't work in some terminals. It is confir
 printf '\033]30;%s\007' "$PWD"
 ```
 
-We can use this in `lf` via special `on-cd` command, which runs when directory is changed.
+We can send this escape sequence in `lf` via the special `on-cd` command, which runs when directory is changed.
 
 ```shell
 cmd on-cd &{{
@@ -1215,6 +1215,9 @@ cmd on-cd &{{
 # also run at startup
 on-cd
 ```
+
+> [!WARNING]
+> Writing directly to `/dev/tty` via a shell-async (`&`) command is not recommended, as it is not synchronized and can interfere with `lf` when it is drawing the UI.
 
 If you want to show `~` instead of `/home/username`, change the `tty-write` call to
 
