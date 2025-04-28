@@ -185,14 +185,16 @@ If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can di
 #!/bin/sh
 case "$(file -Lb --mime-type -- "$1")" in
   image/*)
-    chafa -f sixel -s "$2x$3" --animate off --polite on "$1"
-    exit 1
+    chafa -f sixel -s "$2x$3" --animate off --polite on -t 1 --bg black "$1"
     ;;
   text/*)
     cat "$1"
     ;;
 esac
 ```
+
+> [!IMPORTANT]
+> `lf` reserves **entire cells** for drawing the sixel image. However since the dimensions of an image may not fall exactly on cell boundaries, some cells will only be partially filled with sixel content and the rest of the cell will need to be cleared. Such clearing is actually done by `chafa` extending the sixel image with the color of the terminal (replace `--bg black` with the actual background color of your terminal) so that it fits cleanly on cell boundaries.
 
 > [!NOTE]
 > This only works partially for KDE konsole (images can't be cleaned up automatically, only by redrawing the screen with `ctrl+l`).
