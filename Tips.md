@@ -294,6 +294,8 @@ map K :updir; up; open
 
 There is a caveat where if the next entry in the parent directory is a file, then it will be selected and opened instead. However, the `dironly` option can be used to prevent a file from being selected:
 
+For `sh`:
+
 ```shell
 cmd move-parent &{{
     dironly="setlocal \"$(dirname -- "$PWD" | sed 's/\\/\\\\/g;s/"/\\"/g')\" dironly"
@@ -304,6 +306,19 @@ map J move-parent down
 map K move-parent up
 ```
 
+For `pwsh`:
+
+```powershell
+set shellflag "-cwa"
+
+cmd move-parent &{{
+    $dironly = "setlocal '$(Split-Path $env:PWD)' dironly"
+    lf -remote "send $env:id :updir; $dironly true; $($args[0]); $dironly false; open"
+}}
+
+map J move-parent down
+map K move-parent up
+```
 ## Follow symbolic links
 
 You can define a command to follow symbolic links:
