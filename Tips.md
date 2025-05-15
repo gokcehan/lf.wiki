@@ -29,10 +29,23 @@
 
 It is possible to assign a keybinding for editing and reloading the config file. This is convenient especially when you are making config changes as a new user:
 
+For `sh`:
+
 ```shell
 cmd edit-config ${{
     $EDITOR ~/.config/lf/lfrc
     lf -remote "send $id source ~/.config/lf/lfrc"
+}}
+
+map C edit-config
+```
+
+For `pwsh`:
+
+```powershell
+cmd edit-config ${{
+    & $env:EDITOR $env:LOCALAPPDATA\lf\lfrc
+    lf -remote "send $env:id source '$env:LOCALAPPDATA\lf\lfrc'"
 }}
 
 map C edit-config
