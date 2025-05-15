@@ -242,6 +242,8 @@ See also [this issue](https://github.com/gokcehan/lf/issues/1916#issuecomment-26
 
 Although previews can be toggled using the `preview` option, the number of columns displayed remains the same, which results in the directories being shifted to a different column. To prevent the directories from being shifted, the number of columns also adjusted when toggling the preview:
 
+for `sh`:
+
 ```shell
 cmd toggle-preview %{{
     if [ "$lf_preview" = true ]; then
@@ -249,6 +251,20 @@ cmd toggle-preview %{{
     else
         lf -remote "send $id :set preview true; set ratios 1:2:3"
     fi
+}}
+
+map zp toggle-preview
+```
+
+for `pwsh`:
+
+```powershell
+cmd toggle-preview %{{
+    if ( $env:lf_preview -eq "true") {
+        lf -remote "send $env:id :set preview false; set ratios 1:5"
+    } else {
+        lf -remote "send $env:id :set preview true; set ratios 1:2:3"
+    }
 }}
 
 map zp toggle-preview
