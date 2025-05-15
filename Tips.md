@@ -55,8 +55,16 @@ map C edit-config
 
 It is possible to start `lf` with the default settings by passing a dummy blank file for the `-config` option, which will prevent the user config file `lfrc` from being loaded:
 
+For `sh`:
+
 ```shell
 lf -config /dev/null
+```
+
+For `pwsh`:
+
+```powershell
+lf -config NUL
 ```
 
 ## Use environment variables in command or mapping
