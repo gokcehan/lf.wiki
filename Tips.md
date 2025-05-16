@@ -448,6 +448,8 @@ For example, run `:select-glob **/*.txt` to select all `.txt` files recursively.
 
 ## Go to the first file in the current directory
 
+for `sh`:
+
 ```shell
 cmd goto-file &{{
     if [ -n "$(find -mindepth 1 -maxdepth 1 -type d -print -quit)" ]; then
@@ -455,6 +457,20 @@ cmd goto-file &{{
     else
         lf -remote "send $id top"
     fi
+}}
+
+map M goto-file
+```
+
+for `pwsh`:
+
+```powershell
+cmd goto-file &{{
+    if ((Get-ChildItem -Directory | Select-Object -First 1) -ne $null) {
+        lf -remote "send $env:id :set dironly; bottom; set nodironly; down"
+    } else {
+        lf -remote "send $env:id top"
+    }
 }}
 
 map M goto-file
