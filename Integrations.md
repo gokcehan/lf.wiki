@@ -291,7 +291,7 @@ cmd on-select &{{
 
 # [Git](https://git-scm.com)
 
-A couple of useful Git commands that can be run directly from LF if you're in a git project.
+A couple of useful Git commands that can be run directly from LF if you're in a git project:
 
 ```shell
 cmd git_branch ${{
@@ -305,7 +305,36 @@ map gs $clear; git status; echo "press ENTER"; read ENTER
 map gl $clear; git log --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit
 ```
 
-An example on-cd command to show some git related information:
+An example `on-load` command to show the git status of files inside the info column:
+
+```shell
+set info custom
+
+cmd on-load &{{
+    cd "$(dirname "$1")" || exit 1
+    [ "$(git rev-parse --is-inside-git-dir 2>/dev/null)" = false ] || exit 0
+
+    cmds=""
+
+    for file in "$@"; do
+        case "$file" in
+            */.git|*/.git/*) continue;;
+        esac
+
+        status=$(git status --porcelain --ignored -- "$file" | cut -c1-2 | head -n1)
+
+        if [ -n "$status" ]; then
+            cmds="${cmds}addcustominfo ${file} \"$status\"; "
+        else
+            cmds="${cmds}addcustominfo ${file} ''; "
+        fi
+    done
+
+    lf -remote "send $id :$cmds"
+}}
+```
+
+An example `on-cd` command to show some git related information inside your prompt:
 
 ```shell
 cmd on-cd &{{
