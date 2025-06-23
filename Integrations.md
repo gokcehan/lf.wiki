@@ -408,11 +408,15 @@ This also shows the speed and the ETA.
 cmd paste $cp-p --lf-paste "$id"
 ```
 
-# [QuickLook](https://github.com/QL-Win/QuickLook)
+# Quick Look
 
-On Windows, you can use QuickLook with lf to preview files just like with other file managers. Simply add
-
+On MacOS, you can use the builtin command `qlmanage` to use Finders `Quick Look` feature from within `lf`.
+```shell
+map <space> &qlmanage -p "$f" 2>/dev/null 1>/dev/null
 ```
+
+On Windows, you can use [QuickLook](https://github.com/QL-Win/QuickLook) with lf to preview files just like with other file managers.
+```bat
 map <space> $your/path/to/QuickLook.exe %f%
 ```
 
