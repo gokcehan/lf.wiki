@@ -790,3 +790,14 @@ prompt_lf() {
 2. Add `lf` to your prompt ( `POWERLEVEL9K_LEFT_PROMPT_ELEMENTS` or `POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS` at the top of the file)
 
 This prompt segment will only be shown when the shell is "nested" in an lf instance.
+
+# batch rename using `vidir`
+
+Using `vidir`, you can easily batch rename files. First, install `vidir` (usually the `moreutils` package). Once installed, you can add this to your config:
+
+```
+cmd brename $vidir -- $PWD
+map <a-r> brename
+```
+
+This will open the filenames of the current directory in your text editor. Apply your modifications, save and quit the editor, and you'll see your files renamed.
