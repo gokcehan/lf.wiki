@@ -800,4 +800,4 @@ cmd brename $vidir -- $PWD
 map <a-r> brename
 ```
 
-This will open the filenames of the current directory in your text editor. Apply your modifications, save and quit the editor, and you'll see your files renamed.
+This will open the filenames of the current directory in your text editor. Apply your modifications, save and quit the editor, and you'll see your files renamed. You can also replace `$PWD` with `$fx` to batch rename selections/current-file only and not the entire directory.
