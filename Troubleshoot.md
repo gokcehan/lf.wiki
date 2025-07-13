@@ -113,7 +113,7 @@ echo bar
 cmd foobar !foobar.bat
 ```
 
-An alternative solution is to use a more modern shell like PowerShell instead of Windows:
+An alternative solution is to use a more modern shell like `PowerShell` instead of `CMD`:
 
 ```
 set shell pwsh
