@@ -1213,7 +1213,7 @@ cmd open &{{
 }}
 ```
 
-Command for toggling in Visual mode:
+## Command for toggling in Visual mode:
 
 ```sh
 cmd visual-toggle &{{
