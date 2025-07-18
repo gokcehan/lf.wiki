@@ -1191,6 +1191,39 @@ cmd complete-cmd :{{
 }}
 ```
 
+#  Visual mode
+
+## Some useful remaps for Visual mode:
+
+```sh
+# Unmapped by default
+vmap U visual-unselect
+
+# Make `copy`, `cut` and `open` work on visual selection
+vmap y :visual-accept; copy
+vmap d :visual-accept; cut
+
+cmd open &{{
+    if [ "$lf_mode" = "visual" ]; then
+        open $fv
+    else
+        # Use normal selection in `Normal mode`
+        open $fx
+    fi
+}}
+```
+
+Command for toggling in Visual mode:
+
+```sh
+cmd visual-toggle &{{
+    while read -r file; do
+        lf -remote "send $id toggle \"$file\""
+    done <<< "$fv"
+    lf -remote "send $id visual-discard"
+}}
+```
+
 # Integrations
 
 More elaborate examples can be found [here](https://github.com/gokcehan/lf/wiki/Integrations).
