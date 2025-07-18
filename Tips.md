@@ -484,6 +484,8 @@ map V invert-below
 
 Selecting all files can be accomplished by chaining `M` together with `V`. Then, you may invert the selection with `v` to select directories instead.
 
+**Note:** As of `r36`, the experimental `invert-below` command has been removed in favour of a standalone `Visual mode`.
+
 ## Using `incfilter` to select and open files
 
 The `incfilter` option is normally used for providing a preview of filtered files for the `filter` modal command. However this can also be used as a file selector (similar to `fzf`) for opening files.
