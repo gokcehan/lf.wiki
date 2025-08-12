@@ -174,6 +174,31 @@ $lf -remote "send $id source ~/.config/lf/unix.lfrc"
 > [!NOTE]
 > On UNIX OSes both files are sourced. Therefore, it is advised to override the relevant options in `unix.lfrc`.
 
+## Enabling log files by default
+
+By default log files are disabled. However you can write a wrapper script which runs `lf` with the `-log` option enabled:
+
+```sh
+#!/bin/sh
+
+logfile="$(mktemp --tmpdir lf_XXXXXXXXX.log)"
+lf -log "$logfile" "$@"
+
+# remove the log file afterwards (optional)
+rm -f "$logfile" 
+```
+
+> [!NOTE]
+> Using a fixed path instead of `mktemp` will mean that running multiple instances of `lf` will all write to the same log file.
+
+It is also possible to add a custom command to view the contents of the log file:
+
+```sh
+cmd log ${{
+    "$PAGER" "$lf_flag_log"
+}}
+```
+
 # Appearance
 
 ## Enable Borders
