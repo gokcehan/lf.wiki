@@ -1490,6 +1490,48 @@ The returned URL will be appended to the clipboard (Linux). Use `pbcopy` instead
 cmd share $curl -F"file=@$fx" https://0x0.st | xclip -selection c
 ```
 
+## Sorting files by a custom method
+
+The `addcustominfo` command can be used to add a sort key to each file, for the purposes of sorting via `set sortby custom`. This is best done inside the `on-load` hook command, which is automatically invoked when a directory is loaded.
+
+Below is an example of ignoring the leading `.` for hidden files when sorting:
+
+```sh
+set hidden
+set sortby custom
+
+cmd on-load &{{
+    cmds=""
+    for f in "$@"; do
+        name=${f##*/}
+        cmds="${cmds}addcustominfo \"$f\" \"${name#.}\"; "
+    done
+    lf -remote "send $id :$cmds"
+}}
+```
+
+It is also possible to delegate the sorting to an external program and use that as a basis for generating the sort key. Below is an example of using `sort` to sort by a different locale:
+
+```sh
+set sortby custom
+
+cmd on-load &{{
+    cmds() {
+        find "$(dirname "$1")" -mindepth 1 -maxdepth 1 \
+            | LC_ALL=zh_CN.utf8 sort \
+            | nl -n rz -s '|' \
+            | while IFS='|' read -r index file; do
+            printf 'addcustominfo "%s" "%s"; ' "$file" "$index"
+        done
+    }
+
+    lf -remote "send $id :$(cmds "$@")"
+}}
+```
+
+> [!TIP]
+> Use `set info custom` to view the custom sort key when debugging.
+
 # Directory specific configuration
 
 ## Persistent options (e.g. sorting) for some directories
