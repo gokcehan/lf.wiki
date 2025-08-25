@@ -178,7 +178,7 @@ Note that this example uses the [vidthumb](https://raw.githubusercontent.com/dug
 If your terminal has [Sixel support](https://www.arewesixelyet.com/), you can display image previews in Sixel format:
 
 1. Install [`chafa`](https://github.com/hpjansson/chafa) or any similar program that can convert images to Sixel.
-2. Set the `sixel` and `previewer` options in your config file.
+2. Set the `previewer` option in your config file.
 3. Add the following `previewer` script:
 
 ```shell
