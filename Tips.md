@@ -1619,7 +1619,6 @@ cmd on-cd ${{
             ;;
     esac
 }}
-
 ```
 This is especially useful if you share your config across many machines.
 
