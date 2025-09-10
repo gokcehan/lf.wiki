@@ -1594,6 +1594,35 @@ setlocal /mnt/movies/ noreverse
 > [!NOTE]
 > The `/` at the end of the path makes the option recursive, see `lf -doc` for more information.
 
+## Persistent options for tagged directories
+Here is an example of how to attach options to tags instead of directly to directories. In this example, dirs tagged with d (for download) will display newest files on top.
+```
+cmd on-cd ${{
+    TAGFILE="$HOME/.local/share/lf/tags"
+    cwd=$(pwd)
+    tag=""
+
+    while IFS= read -r line; do
+        dir=${line%:*}
+        t=${line##*:}
+        if [ "$dir" = "$cwd" ]; then
+            tag=$t
+            break
+        fi
+    done <"$TAGFILE"
+
+    case "$tag" in
+        d)
+            lf -remote "send $id set sortby time"
+            lf -remote "send $id set reverse"
+            lf -remote "send $id top"
+            ;;
+    esac
+}}
+
+```
+This is especially useful if you share your config across many machines.
+
 ## Searchable bookmarks
 
 First, set an environment variable called `LF_BOOKMARK_PATH` to an empty folder which will contain your bookmarks, then add the following to your `lfrc`.
