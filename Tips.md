@@ -1596,7 +1596,7 @@ setlocal /mnt/movies/ noreverse
 
 ## Persistent options for tagged directories
 Here is an example of how to attach options to tags instead of directly to directories. In this example, dirs tagged with d (for download) will display newest files on top.
-```
+```shell
 cmd on-cd ${{
     TAGFILE="$HOME/.local/share/lf/tags"
     cwd=$(pwd)
