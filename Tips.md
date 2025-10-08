@@ -3,7 +3,7 @@
 > You may need to adjust these to your setup accordingly.
 
 > [!NOTE]
-> In order to use `$args` inside `Powershell` commands, you need to add the following to your config (requires `Powershell 7.5` or later):
+> In order to use `$args` inside `Powershell` commands, you need to add the following to your config (requires `Powershell 7.4` or later):
 > ```Powershell
 > set shellflag "-cwa" # short for -CommandWithArgs
 > ```
