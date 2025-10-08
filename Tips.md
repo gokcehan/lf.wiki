@@ -3,6 +3,11 @@
 > You may need to adjust these to your setup accordingly.
 
 > [!NOTE]
+> In order to use `$args` inside `Powershell` commands, you need to add the following to your config:
+```Powershell
+set shellflag "-cwa"
+```
+> [!NOTE]
 > Because of the nature of `lf -remote`, in many of the examples below `sed` is used as a means of escaping special characters.
 > This is necessary for arguments which contain single or double quotes, a backslash, or even a newline.
 > If you find yourself with repeated uses of `sed` in your configuration, consider using the following script instead:
