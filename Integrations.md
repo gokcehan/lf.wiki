@@ -7,14 +7,14 @@ In Windows, you can easily integrate 7zip with lf as an archive extractor.
 
 In `lfrc`:
 
-```
+```shell
 cmd extract $%LOCALAPPDATA%/lf/extract.cmd %f%
 map x extract
 ```
 
 Create a file named `extract.cmd` available to lf in your lf user settings:
 
-```
+```dos
 @ECHO OFF
 REM
 REM LF Archive Extract script
@@ -220,7 +220,7 @@ It also checks for videos without an audio layer (via [ffprobe](https://ffmpeg.o
 
 If an argument passes into this command/function, it also deletes the original video files.
 
-```shell
+```sh
 cmd stripvideolayer ${{
     clear
     set -f
@@ -233,8 +233,11 @@ cmd stripvideolayer ${{
 
     for pickedFilepath in $fx; do
         case $pickedFilepath in
-	    *.mp4 | *.webm | *.mkv) ;;
-	    *) echo "Skipping $pickedFilepath" && continue 1;;
+            *.mp4 | *.webm | *.mkv)
+                ;;
+            *) 
+                echo "Skipping $pickedFilepath" && continue 1
+                ;;
         esac
 
         parsed_MP3="$(printf '%s' "$pickedFilepath" | sed 's/\(.mp4\|.webm\|.mkv\)/.mp3/' | sed 's|.*\/||')"
