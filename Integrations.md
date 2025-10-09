@@ -83,7 +83,7 @@ cmd extract ${{
 Since file extraction tools are occasionally affected by vulnerabilities that may allow overwriting files anywhere in the filesystem, it may be a good idea to sandbox the extraction process using this [script](https://github.com/valoq/bwscripts/blob/master/profiles/atool)
 
 Create an archive from selected files using atool:
-```conf
+```shell
 # Let lf type for you; simply provide the archive's name and extension
 map Z push :&apack<space>''<space>$fx<left><left><left><left><left>
 ```
@@ -104,7 +104,7 @@ Note that autojump relies on shell prompts to build and update its database, so 
 Yet another way to copy and move showing progress but using only cp, mv, and cp-p magic.
 This also shows the speed and the ETA.
 
-```
+```shell
 cmd paste $cp-p --lf-paste "$id"
 ```
 
@@ -381,7 +381,7 @@ On systems that use GIO (Gnome Input/Output), such as Ubuntu, this will use the 
 trash` command to move the currently selected items (files and dirs) to the trashcan. If
 GIO is not available, it falls back to `mv`.
 
-```
+```shell
 cmd trash ${{
     set -f
     if gio trash 2>/dev/null; then
@@ -394,7 +394,7 @@ cmd trash ${{
 ```
 
 Basic use of `mv` to implement a trashcan located in the user's home dir, as in the
-fallback option here, has some noteable disadvantages:
+fallback option here, has some notable disadvantages:
 
   - If the items being moved to trash are not on the same filesystem as the user's home
   dir, they are moved between filesystems with potentially lengthy copy+delete operations.
@@ -414,7 +414,7 @@ fallback option here, has some noteable disadvantages:
 
 `gio trash`, however, implements a trashcan without any of the disadvantages listed
 above. Instead of moving items across filesystems, it creates trash dirs as required on
-the filesystems where the items alread are. Items are stored with metadata containing
+the filesystems where the items already are. Items are stored with metadata containing
 original names and locations, preventing overwrites. The OS suggests deleting items from
 the trash when running low on space. Functionality for finding files that were moved to
 trash and restoring them to their original locations is available.
@@ -422,7 +422,7 @@ trash and restoring them to their original locations is available.
 Assuming `gio trash` is in use the next command provides a way to restore selected files
 when browsing the `Trash` folder, located at `~/.local/share/Trash/files/`:
 
-```
+```shell
 cmd trash-restore %{{
     set -f
     ft="$(basename -a -- $fx | sed 's|^|trash:///|')"
@@ -551,8 +551,8 @@ cmd extract ${{
     ouch decompress $fx
 }}
 ```
-In order to avoid displaying outdated file strucures after decrompressing archives, it is possible to add the reload command to the key mapping for extraction:
-```
+In order to avoid displaying outdated file structures after decompressing archives, it is possible to add the reload command to the key mapping for extraction:
+```shell
 map a :extract; reload
 ```
 
@@ -574,7 +574,7 @@ This prompt segment will only be shown when the shell is "nested" in an lf insta
 
 # Quick Look
 
-On MacOS, you can use the builtin command `qlmanage` to use Finders `Quick Look` feature from within `lf`.
+On MacOS, you can use the builtin command `qlmanage` to use Finder's `Quick Look` feature from within `lf`.
 ```shell
 map <space> &qlmanage -p "$f" 2>/dev/null 1>/dev/null
 ```
@@ -584,8 +584,8 @@ On Windows, you can use [QuickLook](https://github.com/QL-Win/QuickLook) with lf
 map <space> $your/path/to/QuickLook.exe %f%
 ```
 
-If using WSL on windows, you can convert file paths using `wslpath -w` and execute them with powershell
-```
+When using WSL On windows, you can convert file paths using `wslpath -w` and execute them with powershell
+```shell
 map <space> ${{
     QL_EXE='C:\PATH_TO\QuickLook.exe'
     QL_FILE=$(wslpath -w $f)
@@ -644,11 +644,11 @@ cmd trash %trash-put -- $fx
 Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
 
 
-# batch rename using `vidir`
+# [vidir](https://joeyh.name/code/moreutils/)
 
 Using `vidir`, you can easily batch rename files. First, install `vidir` (usually the `moreutils` package). Once installed, you can add this to your config:
 
-```
+```shell
 cmd brename $vidir -- $PWD
 map <a-r> brename
 ```
