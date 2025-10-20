@@ -1597,6 +1597,21 @@ setlocal /mnt/movies/ sortby natural
 setlocal /mnt/movies/ noreverse
 ```
 
+## Revert local settings
+
+```sh
+cmd unsetlocal ${{
+    dir="$1"
+    opt="${2#no}"
+    if [ $# -ge 2 ] && [ -n "$dir" ] && [ -n "$opt" ]; then
+        global="$(printenv "lf_${opt}" 2>/dev/null)"
+        lf -remote "send $id setlocal \"$dir\" \"$opt\" \"$global\""
+    else
+        lf -remote "send $id echoerr unsetlocal: requires 2 arguments"
+    fi
+}}
+```
+
 > [!NOTE]
 > The `/` at the end of the path makes the option recursive, see `lf -doc` for more information.
 
