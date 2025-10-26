@@ -101,6 +101,14 @@ In lf, files that have been copied are marked and stay marked after being pasted
 	map p : paste; clear
 	
 
+### Ruler
+
+Show free space and scrolling percentage in your ruler:
+
+	set rulerfmt  "%a| %p| \033[7;31m %m \033[0m| \033[7;33m %c \033[0m| \033[7;35m %s \033[0m| \033[7;36m %v \033[0m|f=`%f',| %d|  %i/%t  %P"
+
+
+
 ### colors ###
 
 Lf uses GNU dircolors defaults to display different file types. This can be changed by adapting the colors file in the lf configuration directory.
