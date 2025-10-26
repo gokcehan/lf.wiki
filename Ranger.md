@@ -108,6 +108,12 @@ Show free space and scrolling percentage in your ruler:
 	set rulerfmt  "%a| %p| \033[7;31m %m \033[0m| \033[7;33m %c \033[0m| \033[7;35m %s \033[0m| \033[7;36m %v \033[0m|f=`%f',| %d|  %i/%t  %P"
 
 
+### Menu
+
+Match `rangers` menu  design:
+
+	set menuheaderfmt "\033[1;4m"
+
 
 ### colors ###
 
