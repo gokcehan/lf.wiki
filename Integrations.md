@@ -361,7 +361,7 @@ If you want to jump to a file or directory in lf using fuzzy matching, you can u
 
 ```shell
 cmd fzf_jump ${{
-    res="$(find . -maxdepth 1 | fzf --reverse --header="Jump to location")"
+    res="$(find . -maxdepth 1 | fzf --reverse --header="Jump to location" || true)"
     if [ -n "$res" ]; then
         if [ -d "$res" ]; then
             cmd="cd"
