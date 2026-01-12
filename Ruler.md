@@ -30,7 +30,7 @@ The ruler (statusbar) at the bottom can be customized by setting `rulerfile` to 
 ### Display options
 
 ```handlebars
-hidden={{.Options.hidden}}
+sizeunits={{.Options.sizeunits}}
 ```
 
 ### Display user options
@@ -73,6 +73,14 @@ left{{.SPACER}}middle{{.SPACER}}right
     {{.Path}}{{if .Target}} -> {{.Target}}{{end}}
 {{else -}}
     empty directory
+{{end -}}
+```
+
+### Display option if set
+
+```handlebars
+{{if eq .Options.hidden "true" -}}
+    hidden
 {{end -}}
 ```
 
