@@ -1,7 +1,4 @@
-The ruler (statusbar) at the bottom can be customized using the `ruler` config file. The file is a [Go template](https://pkg.go.dev/text/template) and follows its syntax. More details about the syntax can be found in the [documentation](https://github.com/gokcehan/lf/blob/master/doc.md#ruler).
-
-> [!IMPORTANT]
-> **This feature is currently experimental**, and must be enabled using `set rulerfile true`.
+The ruler (statusbar) at the bottom can be customized by setting `rulerfile` to the path of a ruler file. The file is a [Go template](https://pkg.go.dev/text/template) and follows its syntax. More details about the syntax can be found in the [documentation](https://github.com/gokcehan/lf/blob/master/doc.md#ruler).
 
 ## Examples
 
