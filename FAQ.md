@@ -99,11 +99,6 @@ Learning curve of these features should be minimum, so users familiar with shell
 `ranger` also comes with many predefined commands for common operations such as creating a directory whereas `lf` users are expected to directly use corresponding shell commands for these operations or define their own commands.
 While these things may not be direct advantages or disadvantages for all, they may provide a better out-of-the-box experience to `ranger` users.
 
-- **`ranger` is more mature whereas `lf` is still in development.**
-
-    Many things still change frequently in `lf` which may require users to modify their configurations.
-There may also be occasional obvious bugs in `lf` especially in newer features.
-
 # Why are there no builtin commands for file operations in `lf`?
 
 Builtin commands for most file operations are left out in favor of their shell counterparts.
