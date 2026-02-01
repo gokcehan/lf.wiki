@@ -204,7 +204,7 @@ esac
 > Sixel previews will appear distorted if `chafa` is run in a new session (e.g. `bwrap` sandbox with the `--new-session` option). This is because `chafa` is unable to obtain the terminal cell size in pixels, which is necessary to calculate the pixel size of the Sixel image.
 
 > [!NOTE]
-> tmux does not display Sixel images over 1MB by default but you can change the limit with `INPUT_BUF_LIMIT` in `input.c`.
+> tmux does not display Sixel images over 1MB by default but you can change the limit by setting the `input-buffer-size` option.
 
 ### With stpv and ctpv
 
