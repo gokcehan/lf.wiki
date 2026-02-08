@@ -208,6 +208,9 @@ esac
 
 ### With stpv and ctpv
 
+> [!NOTE]
+> stpv and ctpv are no longer maintained and due to them using `lf`'s api in an unendorsed way that [actively breaks newer versions of `lf`](https://github.com/gokcehan/lf/issues/2304), their usage is no longer recommended.
+
 [stpv](https://github.com/Naheel-Azawy/stpv) and [ctpv](https://github.com/NikitaIvanovV/ctpv) are previewer utilities made for integrating into lf.
 No wrapper scripts are needed. You only need to add 4 lines in lf config to make either one of them work.
 
