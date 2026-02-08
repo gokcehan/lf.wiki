@@ -3,7 +3,7 @@ The ruler (statusbar) at the bottom can be customized by setting `rulerfile` to 
 > [!NOTE]  
 > A non-empty `rulerfmt` makes `lf` ignore `rulerfile` and render the ruler using legacy format strings (i.e. `statfmt` and `rulerfmt`).
 
-## Examples
+## Basics
 
 ### Default ruler
 
@@ -128,6 +128,8 @@ left{{.SPACER}}middle{{.SPACER}}right
 {{/* this is a comment */ -}}
 this will be shown
 ```
+
+## Community themes
 
 ### Vim-like statusline
 
