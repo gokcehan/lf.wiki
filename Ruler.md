@@ -27,6 +27,12 @@ The ruler (statusbar) at the bottom can be customized by setting `rulerfile` to 
 {{printf "  %d/%d" .Index .Total}}
 ```
 
+Equivalent `statfmt`+`rulerfmt` configuration:
+```sh
+set statfmt "\033[36m%p\033[0m| %c| %u| %g| %S| %t| -> %l"
+set rulerfmt "  %a|  %p|  \033[7;31m %m \033[0m|  \033[7;33m %c \033[0m|  \033[7;35m %s \033[0m|  \033[7;36m %v \033[0m|  \033[7;34m %f \033[0m|  %i/%t"
+```
+
 ### Display options
 
 ```handlebars
