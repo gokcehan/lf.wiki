@@ -22,4 +22,5 @@ Apologies for all the pain this change has caused.
 
 # Troubleshoot
 
+In order to show custom icons for specific directories, you have to add a slash (`/`) after the name, even on Windows.
 If you have question marks or strange symbols showing up as icons, first make sure you have [nerd fonts](https://www.nerdfonts.com/) installed and your terminal is configured to use this font. If the icons can be displayed in the terminal but they do not show up in `lf`, then make sure you have a proper setup for your locale. You can type `locale` in your terminal to show your configuration. Make sure your locale configuration is set to use utf-8 encoding (e.g. `en_US.UTF-8`).
