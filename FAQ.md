@@ -44,7 +44,7 @@ As an alternative workflow, you can also launch a shell from inside the terminal
 In addition, terminal file managers can be integrated to your editor to preview or open files besides other file operations.
 This way, you would be using the same file manager in your shell and editor.
 
-# How is `lf` different than `ranger`?
+# How is `lf` different from `ranger`?
 
 `ranger` is the main influence for `lf` so they should look and feel very similar. Having said that, `lf` is not a `ranger` clone and there are many differences under the hood. Below are some of the major differences between `lf` and `ranger`. Note that this answer is highly likely to be biased towards `lf` and also some of the things mentioned here about `ranger` may not be fully accurate or up to date.
 
