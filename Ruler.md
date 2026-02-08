@@ -1,5 +1,8 @@
 The ruler (statusbar) at the bottom can be customized by setting `rulerfile` to the path of a ruler file. The file is a [Go template](https://pkg.go.dev/text/template) and follows its syntax. More details about the syntax can be found in the [documentation](https://github.com/gokcehan/lf/blob/master/doc.md#ruler).
 
+> [!NOTE]  
+> A non-empty `rulerfmt` makes `lf` ignore `rulerfile` and render the ruler using legacy format strings (i.e. `statfmt` and `rulerfmt`).
+
 ## Examples
 
 ### Default ruler
