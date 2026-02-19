@@ -662,6 +662,7 @@ There are a number of vim plugins providing more features which can be used in g
 
 * [lf.vim](https://github.com/ptzz/lf.vim)
 * [lf.nvim](https://github.com/lmburns/lf.nvim)
+* [filepicker.vim](https://github.com/Konfekt/filepicker.vim)
 
 `lfrc` syntax highlighting:
 
