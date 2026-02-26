@@ -180,3 +180,40 @@ this will be shown
 {{end -}}
 {{printf "\033[30;%dm %d/%d " $color .Index .Total}}
 ```
+
+### Vim classic
+
+![github3](https://github.com/user-attachments/assets/df0c74cc-684e-4a46-8166-35186d46ce30)
+
+```handlebars
+{{if .Message -}}
+    {{.Message -}}
+{{else if eq $.Mode "VISUAL" -}}
+    {{printf "-- %s -- " $.Mode -}}
+{{else -}}
+    {{with .Stat -}}
+        {{with .Name}}{{.}}{{end -}}
+        {{with .Target}} -> {{.}}{{end -}}
+        {{if ne (substr .Permissions 2 1) "w"}} [RO]{{end -}}
+        {{.Size | humanize | printf " %5s" -}}
+    {{end -}}
+{{end -}}
+
+{{.SPACER -}}
+
+{{with .Keys}}  {{.}}{{end -}}
+{{with .Progress}}  {{join . " "}}{{end -}}
+{{with .Copy}}  {{len . | printf "%s %d \033[0m" $.Options.copyfmt}}{{end -}}
+{{with .Cut}}  {{len . | printf "%s %d \033[0m" $.Options.cutfmt}}{{end -}}
+{{with .Select}}  {{len . | printf "%s %d \033[0m" $.Options.selectfmt}}{{end -}}
+{{with .Visual}}  {{len . | printf "%s %d \033[0m" $.Options.visualfmt}}{{end -}}
+{{with .Filter}}  {{join . " " | printf "\033[7;34m %s \033[0m"}}{{end -}}
+
+{{- $pos := printf "%d,%d" .Index .Total -}}
+{{- if gt .Hidden 0 -}}
+  {{- $pos = printf "%d,%d-%d" .Index .Total .All -}}
+{{- end -}}
+{{printf "  %-14.14s %3s" $pos .ScrollPercentage}}
+```
+
+
