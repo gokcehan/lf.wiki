@@ -311,6 +311,8 @@ Sometimes you want to have more than one way to display the preview for a file, 
 `lfrc`:
 
 ```shell
+set user_hex_view false
+
 cmd toggle_hex_view &{{
     # reload is used to clear any previews that have been cached
     if [ "$lf_user_hex_view" != true ]; then
