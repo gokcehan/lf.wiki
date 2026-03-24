@@ -97,7 +97,7 @@ case "$(file -Lb --mime-type -- "$file")" in
     fi
     ;;
   text/*)
-    exec cat "$file"
+    exec cat -v "$file"
     ;;
 esac
 
@@ -188,7 +188,7 @@ case "$(file -Lb --mime-type -- "$1")" in
     chafa -f sixel -s "$2x$3" --animate off --polite on -t 1 --bg black "$1"
     ;;
   text/*)
-    cat "$1"
+    cat -v "$1"
     ;;
 esac
 ```
