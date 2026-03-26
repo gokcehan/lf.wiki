@@ -51,8 +51,7 @@ case "$FILE_EXTENSION_LOWER" in
         ;;
 
     # Common audio and video formats
-    mkv|mka|mks|webm|avi|mpg|mpeg|mp4|m4v|m4a|mp2|mp3|aac|flac|wav|aiff|aifc|au|\
-    ogg|oga|ogm|ogv|opus|wv|mod|ifo|flv|mov|3gp|3g2)
+    aac|aifc|aiff|avi|au|flac|flv|m4a|m4v|mka|mks|mkv|mov|mp2|mp3|mp4|mpg|mpeg|oga|ogg|ogm|ogv|opus|wav|webm|wv)
     mediainfo -- "$FILE_PATH"
         exit $?
         ;;
