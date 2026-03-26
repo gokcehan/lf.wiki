@@ -1,7 +1,8 @@
 # Text Previews
 
 ### Simple text preview and metadata for media files
-This covers most common use cases for users who want to use text only in their terminal
+This covers most common use cases for users who want to use text only in their terminal.
+All common text files are supported with syntax highlighting via `bat`, archive content listings and metadata for media files.
 ```sh
 #!/usr/bin/env bash
 
