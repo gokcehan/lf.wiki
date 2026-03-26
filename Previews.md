@@ -1,3 +1,94 @@
+# Text Previews
+
+### Simple text preview and metadata for media files
+This covers most common use cases for users who want to use text only in their terminal
+```sh
+#!/usr/bin/env bash
+
+set -o pipefail
+IFS=$'\n'
+
+FILE_PATH="$1"              # Full path to the file being previewed
+PV_WIDTH="$2"               # Width of preview pane in columns
+PV_HEIGHT="$3"              # Height of preview pane in lines
+PV_X="$4"                   # Horizontal position of preview pane
+PV_Y="$5"                   # Vertical position of preview pane
+PV_MODE="$6"                # Preview mode: "preview" or "preload"
+
+FILENAME="${FILE_PATH##*/}"                    # Filename without directory path
+FILE_EXTENSION="${FILENAME##*.}"               # File extension (e.g., "PDF", "TXT")
+FILE_EXTENSION_LOWER="${FILE_EXTENSION,,}"     # File extension in lowercase
+
+# Try multiple commands until one succeeds
+try() {
+    "$@" 2>/dev/null && return 0
+    return 1
+}
+
+# Check extension first
+case "$FILE_EXTENSION_LOWER" in
+    bash|c|cc|cfg|cjs|conf|cpp|css|csv|cxx|env|go|h|hh|hpp|html|htm|ini|java|js|json|ksh|kt|\
+    log|md|mjs|patch|php|pl|prop|properties|py|rb|rs|rst|service|sh|sql|swift|timer|toml|\
+    ts|tsv|txt|xhtml|xml|yaml|yml|zsh)
+        try bat --strip-ansi=always --color=always --style=plain --paging=never --wrap=never --line-range=:200 -- "$FILE_PATH" ||
+        cat -v "$FILE_PATH"
+        exit $?
+        ;;
+
+    # Archive formats supported by ouch
+    # Base formats: tar, zip, bz, bz2, gz, lz4, xz, lzma, lz, sz, zst, rar, 7z, br
+    # Aliases: tgz, tbz, txz, tzst, tlz, cbt, cbz, cb7, cbr
+    7z|br|bz|bz2|bz3|cbr|cb7|cbt|cbz|gz|lz|lz4|lzma|rar|sz|tar|tbz|tgz|tlz|txz|tzst|xz|zst|zip)
+        try ouch list -t -- "$FILE_PATH" ||
+        try atool --list -- "$FILE_PATH" ||
+        try bsdtar --list --file "$FILE_PATH"
+        exit $?
+        ;;
+
+    pdf)
+        pdfinfo -- "$FILE_PATH"
+        exit $?
+        ;;
+
+    # Common audio and video formats (open standards and widely-used)
+    mkv|mka|mks|webm|avi|mpg|mpeg|mp4|m4v|m4a|mp2|mp3|aac|flac|wav|aiff|aifc|au|\
+    ogg|oga|ogm|ogv|opus|wv|mod|ifo|flv|mov|3gp|3g2)
+    mediainfo -- "$FILE_PATH"
+        exit $?
+        ;;
+esac
+
+# Fall back to MIME type
+MIMETYPE=$(file --mime-type -b "$FILE_PATH")    # MIME type from file command
+
+case "$MIMETYPE" in
+    text/*|\
+        try bat --strip-ansi=always --color=always --style=plain --paging=never --wrap=never --line-range=:200 -- "$FILE_PATH" ||
+        cat -v "$FILE_PATH"
+        exit $?
+        ;;
+
+    image/*|video/*|audio/*)
+        mediainfo -- "$FILE_PATH"
+        exit $?
+        ;;
+
+    application/pdfsh)
+        pdfinfo -- "$FILE_PATH"
+        exit $?
+        ;;
+
+esac
+
+
+# Fallback: show file info
+echo '----- File Type Classification -----'
+file --dereference --brief -- "$FILE_PATH"
+exit 0
+```
+
+
+
 # Image Previews
 ### With Überzug
 
@@ -362,3 +453,115 @@ Set your previewer to the sandbox script and have your real preview script at `~
 ```
 set previewer ~/.config/lf/previewer_sandbox
 ```
+
+
+# Full preview with image support
+
+### Ranger scope.sh with sixel support
+This is the original scope.sh from ranger with coverage for many different formats and their optimized previews
+The example image previewers above can be used as well instead of sixel in this script.
+
+
+```
+                            SELECT * FROM (
+                                SELECT * FROM ${SQLITE_TABLE}
+                                LIMIT (${SQLITE_ROW_LIMIT} - 1)
+                                OFFSET (
+                                    ${SQLITE_ROWCOUNT}
+                                    - (${SQLITE_ROW_LIMIT} - 1)
+                                )
+                            );"
+                    else
+                        echo "${SQLITE_TABLE} [${SQLITE_ROWCOUNT}]:"
+                        sqlite_show_query "SELECT * FROM ${SQLITE_TABLE};"
+                    fi
+                done
+            fi
+
+            exit 0
+            ;;
+
+        ## Plain text and XML — syntax-highlighted
+        text/*|*/xml)
+            if [[ "$(stat --printf='%s' -- "${FILE_PATH}")" -gt "${HIGHLIGHT_SIZE_MAX}" ]]; then
+                ## File too large for highlighting — let lf display it raw
+                exit 2
+            fi
+
+            if [[ "$(tput colors)" -ge 256 ]]; then
+                local PYGMENTIZE_FORMAT='terminal256'
+                local HIGHLIGHT_FORMAT='xterm256'
+            else
+                local PYGMENTIZE_FORMAT='terminal'
+                local HIGHLIGHT_FORMAT='ansi'
+            fi
+
+            ## highlight may not respond to SIGPIPE gracefully; '|| true'
+            ## ensures exit 0 so lf can cache the partial output.
+            env HIGHLIGHT_OPTIONS="${HIGHLIGHT_OPTIONS}" highlight \
+                --out-format="${HIGHLIGHT_FORMAT}" \
+                --force -- "${FILE_PATH}" || true && exit 0
+
+            bat --color=always --strip-ansi=always --style="${BAT_STYLE}" \
+                -- "${FILE_PATH}" || true && exit 0
+
+            ## pygmentize may not respond to SIGPIPE gracefully; '|| true'
+            ## ensures exit 0 so lf can cache the partial output.
+            pygmentize -f "${PYGMENTIZE_FORMAT}" \
+                -O "style=${PYGMENTIZE_STYLE}" \
+                -- "${FILE_PATH}" || true && exit 0
+
+            exit 2
+            ;;
+
+        ## DjVu — text conversion
+        image/vnd.djvu)
+            djvutxt "${FILE_PATH}" | fmt -w "${PV_WIDTH}" && exit 0
+            exiftool "${FILE_PATH}" && exit 0
+            exit 1
+            ;;
+
+        ## The previewer shows metadata by default, but will render the image if $SIXEL is true.
+        image/*)
+            if [ $SIXEL ]; then
+                chafa -f sixel -s "$PV_WIDTH"x"$PV_HEIGHT" --animate off --polite on "${FILE_PATH}" && exit 0
+            fi
+            exiftool "${FILE_PATH}" && exit 0
+            exit 1
+            ;;
+
+        ## Video and audio
+        video/*|audio/*)
+            mediainfo "${FILE_PATH}" && exit 0
+            exiftool "${FILE_PATH}" && exit 0
+            exit 1
+            ;;
+
+        ## ELF binaries and shared objects
+        application/x-executable|application/x-pie-executable|application/x-sharedlib)
+            readelf -WCa "${FILE_PATH}" && exit 0
+            exit 1
+            ;;
+
+    esac
+}
+
+handle_fallback() {
+    echo '----- File Type Classification -----'
+    file --dereference --brief -- "${FILE_PATH}" && exit 0
+}
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+MIMETYPE="$(file --dereference --brief --mime-type -- "${FILE_PATH}")"
+
+handle_extension
+handle_mime "${MIMETYPE}"
+handle_fallback
+
+exit 1
+```
+
+
+
