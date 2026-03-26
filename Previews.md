@@ -28,6 +28,7 @@ try() {
 
 # Check extension first
 case "$FILE_EXTENSION_LOWER" in
+    # various text files, supported with syntax highlighting via bat
     bash|c|cc|cfg|cjs|conf|cpp|css|csv|cxx|env|go|h|hh|hpp|html|htm|ini|java|js|json|ksh|kt|\
     log|md|mjs|patch|php|pl|prop|properties|py|rb|rs|rst|service|sh|sql|swift|timer|toml|\
     ts|tsv|txt|xhtml|xml|yaml|yml|zsh)
