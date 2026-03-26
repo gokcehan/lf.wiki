@@ -462,7 +462,7 @@ This is the original scope.sh from ranger with coverage for many different forma
 The example image previewers above can be used as well instead of sixel in this script.
 
 
-```
+```sh
                             SELECT * FROM (
                                 SELECT * FROM ${SQLITE_TABLE}
                                 LIMIT (${SQLITE_ROW_LIMIT} - 1)
