@@ -36,9 +36,7 @@ case "$FILE_EXTENSION_LOWER" in
         exit $?
         ;;
 
-    # Archive formats supported by ouch
-    # Base formats: tar, zip, bz, bz2, gz, lz4, xz, lzma, lz, sz, zst, rar, 7z, br
-    # Aliases: tgz, tbz, txz, tzst, tlz, cbt, cbz, cb7, cbr
+    # Common archive formats 
     7z|br|bz|bz2|bz3|cbr|cb7|cbt|cbz|gz|lz|lz4|lzma|rar|sz|tar|tbz|tgz|tlz|txz|tzst|xz|zst|zip)
         try ouch list -t -- "$FILE_PATH" ||
         try atool --list -- "$FILE_PATH" ||
@@ -51,7 +49,7 @@ case "$FILE_EXTENSION_LOWER" in
         exit $?
         ;;
 
-    # Common audio and video formats (open standards and widely-used)
+    # Common audio and video formats
     mkv|mka|mks|webm|avi|mpg|mpeg|mp4|m4v|m4a|mp2|mp3|aac|flac|wav|aiff|aifc|au|\
     ogg|oga|ogm|ogv|opus|wv|mod|ifo|flv|mov|3gp|3g2)
     mediainfo -- "$FILE_PATH"
