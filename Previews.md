@@ -74,7 +74,7 @@ case "$MIMETYPE" in
         exit $?
         ;;
 
-    application/pdfsh)
+    application/pdf)
         pdfinfo -- "$FILE_PATH"
         exit $?
         ;;
