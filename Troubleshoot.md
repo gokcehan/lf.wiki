@@ -79,12 +79,6 @@ However this is not always possible, and as an alternative you can suppress the 
 cmd open $nvim "$f" || true
 ```
 
-## Mapping `ctrl+i` results in mapping `tab`
-
-Many terminal emulators send the same terminal sequence when pressing `ctrl+i` or `tab`, which means programs like `lf` cannot distinguish between the two inputs. There are various other key combinations that cannot be distinguished, `ctrl+i`/`tab` is just one such example.
-
-It is possible to check what key event is received by just pressing a key combination - if it is not bound to an action then an error message saying `unknown mapping ...` will show up.
-
 ## Multiline shell commands don't work on Windows
 
 On Windows, the default interpreter for shell commands is Windows CMD, which doesn't support multiline commands. So the following definition won't work:
