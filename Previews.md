@@ -33,7 +33,7 @@ case "$FILE_EXTENSION_LOWER" in
     log|md|mjs|patch|php|pl|prop|properties|py|rb|rs|rst|service|sh|sql|swift|timer|toml|\
     ts|tsv|txt|xhtml|xml|yaml|yml|zsh)
         try bat --strip-ansi=always --color=always --style=plain --line-range=:200 -- "$FILE_PATH" ||
-        cat -v "$FILE_PATH"
+        cat -v -- "$FILE_PATH"
         exit $?
         ;;
 
@@ -63,7 +63,7 @@ MIMETYPE=$(file --mime-type -b "$FILE_PATH")    # MIME type from file command
 case "$MIMETYPE" in
     text/*)
         try bat --strip-ansi=always --color=always --style=plain --line-range=:200 -- "$FILE_PATH" ||
-        cat -v "$FILE_PATH"
+        cat -v -- "$FILE_PATH"
         exit $?
         ;;
 
