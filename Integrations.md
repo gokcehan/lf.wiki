@@ -649,11 +649,13 @@ Note that trash-cli uses the same trashcan used by KDE, GNOME, and XFCE.
 Using `vidir`, you can easily batch rename files. First, install `vidir` (usually the `moreutils` package). Once installed, you can add this to your config:
 
 ```shell
-cmd brename $vidir -- $PWD
+cmd brename ${{
+    [ -n "$fs" ] && vidir -- $fs || vidir
+}}
 map <a-r> brename
 ```
 
-This will open the filenames of the current directory in your text editor. Apply your modifications, save and quit the editor, and you'll see your files renamed. You can also replace `$PWD` with `$fx` to batch rename selections/current-file only and not the entire directory.
+This will open the filenames of the current directory in your text editor. Apply your modifications, save and quit the editor, and you'll see your files renamed.
 
 # [vim](https://www.vim.org/) / [neovim](https://neovim.io/)
 
