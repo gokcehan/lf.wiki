@@ -946,7 +946,6 @@ If you want to move selected items into the newly created directory:
 
 ```shell
 cmd mkdir %{{
-    IFS=" "
     file="$*"
     mkdir -p -- "$file"
     if [ -n "$fs" ]; then
