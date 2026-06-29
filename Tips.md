@@ -946,8 +946,11 @@ If you want to move selected items into the newly created directory:
 
 ```shell
 cmd mkdir %{{
+    oldifs="$IFS"; IFS=" "
     file="$*"
     mkdir -p -- "$file"
+
+    IFS="$oldifs"
     if [ -n "$fs" ]; then
         mv -- $fs "$file"
         lf -remote "send $id unselect"
