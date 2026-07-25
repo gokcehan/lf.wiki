@@ -1665,7 +1665,7 @@ cmd bookmark-create ${{
 
 ## Search function patterns
 
-Lf supports several search modes that are accessible thorugh the `/` shortcut. See [searchmethod](https://github.com/gokcehan/lf/blob/master/doc.md#searchmethod-string-default-text).
+Lf supports several search modes that are accessible through the `/` shortcut. See [searchmethod](https://github.com/gokcehan/lf/blob/master/doc.md#searchmethod-string-default-text).
 The glob and regex options provide a wide variety of options that can be added as command to lfrc for easy access.
 For example, when instead of finding string patterns in file names regardless of position (default) the user wants to find files that start with a specific pattern (e.g "py" when looking for a filename staring with "python"), the glob method can be used like this: `py*`. in combination with the smartcase or ignorecase option, this also finds files gregardless of capital or lower case letters.
 To avoid having to enter *, this can be intergrated into lfrc like this:
