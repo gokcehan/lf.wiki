@@ -179,12 +179,19 @@ Then set the `TERMINAL` environment variable to configure which terminal is used
 
 # [eza](https://eza.rocks/)
 
-`eza` can be used to provide the file information shown in the bottom left corner:
+`eza` can be used to provide the file information shown in the bottom left corner.
 
+In `lfrc`:
 ```shell
+set rulerfile ruler
+
 cmd on-select &{{
-    lf -remote "send $id set statfmt \"$(eza -ld --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
+    lf -remote "send $id set user_statfmt \"$(eza -ld --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
+```
+and in `ruler`:
+```shell
+{{with $.UserOptions.statfmt}} {{printf "%s" .}}{{end -}}
 ```
 
 # [fasd](https://github.com/clvv/fasd)
