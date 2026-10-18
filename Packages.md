@@ -5,7 +5,7 @@
 Simply moving `lf` binary to an executable path should be enough in most cases (e.g. `/usr/bin/lf`).
 Optionally, you may also want to consider the followings:
 
-- Documentation is already bundled in the binary and it can be viewed either using `lf -doc` from the command line or using `doc` command (default `<f-1>`) inside `lf`.
+- Documentation is already bundled in the binary and it can be viewed either using `lf -doc` from the command line or using the `help` command (default `<f-1>`) inside `lf`.
 If you like to also make it available with `man` command (i.e. `man lf`), you can move `lf.1` file to an appropriate man folder (e.g. `/usr/share/man/man1/lf.1`).
 
 - The example configuration `etc/lfrc.example` contains useful settings which can be used as defaults.
