@@ -649,6 +649,9 @@ esac
 
 > [!NOTE]
 > tmux does not display Sixel images over 1MB by default but you can change the limit by setting the `input-buffer-size` option.
+> [!TIP]
+> On Linux, terminals without Sixel support (e.g. Alacritty) can show these previews too by running `lf` under [termimg](https://github.com/thebanri/limoni/tree/main/apps/termimg) (`termimg lf`), which draws the Sixel output in a window over the terminal on X11 or Xwayland.
+> It can be installed with `go install github.com/thebanri/limoni/apps/termimg@latest`.
 
 ### With stpv and ctpv
 
